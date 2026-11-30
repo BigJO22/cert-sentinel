@@ -1,0 +1,4 @@
+# Cert Sentinel — one domain per line
+github.com
+expired.badssl.com
+# add your own below:

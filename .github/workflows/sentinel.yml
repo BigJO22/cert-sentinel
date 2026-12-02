@@ -1,8 +1,13 @@
 name: cert-sentinel
+
 on:
   schedule:
     - cron: '0 */12 * * *'
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -12,16 +17,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
       - run: npm ci
+      - name: Run automated tests
+        run: npm test
       - name: Run Cert Sentinel
-        continue-on-error: true
-        run: npx tsx src/test.ts
+        run: npm run scan
         env:
           ANJOMAN_API_KEY: ${{ secrets.ANJOMAN_API_KEY }}
+          ANJOMAN_API_URL: ${{ vars.ANJOMAN_API_URL }}
           WARN_DAYS: '21'
-      - name: Upload report
+      - name: Upload scan outputs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cert-report
-          path: report.md
+          name: cert-sentinel-report
+          path: |
+            report.md
+            data/certificate-history.json
+            reports/statseeker-metrics.json
+            reports/statseeker-metrics.csv
+          if-no-files-found: warn

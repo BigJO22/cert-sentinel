@@ -1,16 +1,23 @@
 {
-  "name": "cve-sentinel",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "go": "tsx src/test.ts"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "name": "cert-sentinel",
+  "version": "1.2.0",
+  "description": "Telegraph-powered TLS certificate intelligence with historical risk tracking and Statseeker-oriented exports",
   "type": "module",
+  "scripts": {
+    "start": "tsx src/test.ts",
+    "go": "tsx src/test.ts",
+    "scan": "tsx src/test.ts",
+    "test": "tsx --test src/intelligence/risk-engine.test.ts src/statseeker/metrics.test.ts"
+  },
+  "keywords": [
+    "ssl",
+    "tls",
+    "certificate-monitoring",
+    "telegraph",
+    "infrastructure-monitoring",
+    "statseeker"
+  ],
+  "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",

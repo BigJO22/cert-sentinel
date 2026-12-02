@@ -1,0 +1,3 @@
+# One hostname per line. This root file takes priority when non-empty.
+# github.com
+# expired.badssl.com

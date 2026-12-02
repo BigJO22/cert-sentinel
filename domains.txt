@@ -1,3 +1,9 @@
 # One hostname per line. This root file takes priority when non-empty.
 # github.com
 # expired.badssl.com
+google.com
+cloudflare.com
+microsoft.com
+amazon.com
+binance.com
+ethereum.org

@@ -6,27 +6,131 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   monitor:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+
       - run: npm ci
+
       - name: Run automated tests
         run: npm test
+
       - name: Run Cert Sentinel
+        id: scan
+        continue-on-error: true
         run: npm run scan
         env:
           ANJOMAN_API_KEY: ${{ secrets.ANJOMAN_API_KEY }}
           ANJOMAN_API_URL: ${{ vars.ANJOMAN_API_URL }}
           WARN_DAYS: '21'
+
+      - name: Generate dashboard data
+        if: steps.scan.outcome == 'success'
+        run: |
+          mkdir -p docs/reports
+
+          node <<'NODE'
+          const fs = require('fs');
+
+          const history = JSON.parse(
+            fs.readFileSync('data/certificate-history.json', 'utf8')
+          );
+
+          const latest = new Map();
+
+          for (const record of history) {
+            latest.set(record.domain, record);
+          }
+
+          const domains = [...latest.values()];
+
+          const summary = {
+            total: domains.length,
+            OK: 0,
+            EXPIRING: 0,
+            INVALID: 0,
+            UNVERIFIED: 0,
+            CRITICAL: 0,
+            HIGH: 0
+          };
+
+          for (const domain of domains) {
+            if (summary[domain.status] !== undefined) {
+              summary[domain.status]++;
+            }
+
+            if (domain.riskLevel === 'CRITICAL') {
+              summary.CRITICAL++;
+            }
+
+            if (domain.riskLevel === 'HIGH') {
+              summary.HIGH++;
+            }
+          }
+
+          const dashboard = {
+            generatedAt: new Date().toISOString(),
+            historyAvailable: true,
+            summary,
+            domains: domains.map(domain => ({
+              domain: domain.domain,
+              status: domain.status,
+              riskLevel: domain.riskLevel,
+              riskScore: domain.riskScore,
+              daysRemaining: domain.daysRemaining ?? null,
+              validTo: domain.validTo ?? null,
+              issuer: domain.issuer ?? '',
+              verificationSource: domain.verificationSource,
+              message: domain.status === 'INVALID'
+                ? 'Certificate reported invalid or expired.'
+                : domain.status === 'UNVERIFIED'
+                ? 'Certificate could not be fully verified.'
+                : domain.status === 'EXPIRING'
+                ? 'Certificate is approaching expiry.'
+                : 'Certificate verified as valid.'
+            }))
+          };
+
+          fs.writeFileSync(
+            'docs/dashboard-data.json',
+            JSON.stringify(dashboard, null, 2) + '\n'
+          );
+
+          console.log('Dashboard data generated for', domains.length, 'domains.');
+          NODE
+
+          cp report.md docs/report.md
+          cp reports/statseeker-metrics.json docs/reports/
+          cp reports/statseeker-metrics.csv docs/reports/
+
+      - name: Publish dashboard updates
+        if: steps.scan.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add docs/dashboard-data.json
+          git add docs/report.md
+          git add docs/reports/
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Cert Sentinel dashboard data"
+            git push
+          else
+            echo "No dashboard changes to publish."
+          fi
+
       - name: Upload scan outputs
         if: always()
         uses: actions/upload-artifact@v4
@@ -37,4 +141,11 @@ jobs:
             data/certificate-history.json
             reports/statseeker-metrics.json
             reports/statseeker-metrics.csv
+            docs/dashboard-data.json
           if-no-files-found: warn
+
+      - name: Report scan failure
+        if: steps.scan.outcome == 'failure'
+        run: |
+          echo "Cert Sentinel encountered request errors."
+          exit 1

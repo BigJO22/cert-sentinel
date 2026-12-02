@@ -88,34 +88,52 @@ async function ask(host: string): Promise<NormalizedResult> {
     throw new Error('ANJOMAN_API_KEY is missing. Configure it in .env or GitHub Actions secrets.');
   }
 
-  const response = await fetch(API_URL, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${API_KEY}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      intent: 'SSL_VERIFICATION_CERT',
-      params: { host }
-    }),
-    signal: AbortSignal.timeout(30_000)
-  });
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        intent: 'SSL_VERIFICATION_CERT',
+        params: { host }
+      }),
+      signal: AbortSignal.timeout(30_000)
+    });
 
-  const body = await response.text();
+    const body = await response.text();
 
-  if (!response.ok) {
-    throw new Error(`Telegraph request failed (HTTP ${response.status}): ${body.slice(0, 300)}`);
+    if (response.status === 429 && attempt < 3) {
+      const retryAfter = Number(response.headers.get('retry-after'));
+      const delay = Number.isFinite(retryAfter) && retryAfter > 0
+        ? retryAfter * 1000
+        : 3000 * (2 ** attempt);
+
+      console.warn(
+        `Telegraph rate limit for ${host}. Retrying in ${Math.ceil(delay / 1000)} seconds...`
+      );
+
+      await sleep(Math.min(delay, 30_000));
+      continue;
+    }
+
+    if (!response.ok) {
+      throw new Error(`Telegraph request failed (HTTP ${response.status}): ${body.slice(0, 300)}`);
+    }
+
+    let payload: TelegraphResponse;
+
+    try {
+      payload = JSON.parse(body) as TelegraphResponse;
+    } catch {
+      throw new Error('Telegraph returned a non-JSON response.');
+    }
+
+    return normalizeResponse(payload);
   }
 
-  let payload: TelegraphResponse;
-
-  try {
-    payload = JSON.parse(body) as TelegraphResponse;
-  } catch {
-    throw new Error('Telegraph returned a non-JSON response.');
-  }
-
-  return normalizeResponse(payload);
+  throw new Error(`Telegraph rate limit persisted after retries for ${host}.`);
 }
 
 async function check(host: string): Promise<NormalizedResult> {
@@ -266,7 +284,7 @@ async function main(): Promise<void> {
         ? 'telegraph-specialist'
         : 'telegraph-unverified';
 
-      const history = recordCertificate({
+      recordCertificate({
         domain,
         status: classification.status,
         checkedAt,
@@ -313,6 +331,9 @@ async function main(): Promise<void> {
         `| ${markdownCell(domain)} | UNVERIFIED | UNKNOWN | N/A | N/A | ${markdownCell(message)} | | Not returned |`
       );
     }
+
+    // Pause between domains to reduce Telegraph rate limiting.
+    await sleep(2000);
   }
 
   mkdirSync('reports', { recursive: true });

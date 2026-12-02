@@ -236,4 +236,156 @@ async function main(): Promise<void> {
   }
 
   console.log(`\nCERT SENTINEL - ${domains.length} domain(s)`);
-  console.log('Tele
+  console.log('Telegraph specialist verification + certificate risk intelligence\n');
+
+  const summary = { OK: 0, EXPIRING: 0, INVALID: 0, UNVERIFIED: 0 };
+  const rows: string[] = [];
+  let requestErrors = 0;
+
+  for (const domain of domains) {
+    const checkedAt = new Date().toISOString();
+
+    try {
+      const result = await check(domain);
+      const classification = classify(result);
+      const validTo = classification.validTo;
+
+      const daysRemaining = validTo && Number.isFinite(Date.parse(validTo))
+        ? Math.floor((Date.parse(validTo) - Date.now()) / 86400000)
+        : undefined;
+
+      const risk = assessCertificateRisk(domain, classification.status, validTo);
+
+      summary[classification.status]++;
+
+      const issuer = typeof result.findings.issuer === 'string'
+        ? result.findings.issuer
+        : '';
+
+      const verificationSource = result.delivery === 'specialist'
+        ? 'telegraph-specialist'
+        : 'telegraph-unverified';
+
+      const history = recordCertificate({
+        domain,
+        status: classification.status,
+        checkedAt,
+        validTo,
+        daysRemaining,
+        riskLevel: risk.riskLevel,
+        riskScore: risk.riskScore,
+        issuer,
+        minerRank: result.rank,
+        costUsd: result.cost,
+        receiptHash: result.receipt,
+        verificationSource
+      });
+
+      console.log(`${classification.status.padEnd(10)} ${domain} - ${classification.message}`);
+
+      console.log(
+        `           Risk: ${risk.riskLevel} (${risk.riskScore ?? 'not scored'})`
+      );
+
+      rows.push(
+        `| ${markdownCell(domain)} | ${classification.status} | ${risk.riskLevel} | ${risk.riskScore ?? 'N/A'} | ${daysRemaining ?? 'N/A'} | ${markdownCell(classification.message)} | ${markdownCell(issuer)} | ${result.receipt ?? 'Not returned'} |`
+      );
+
+    } catch (error) {
+      requestErrors++;
+      summary.UNVERIFIED++;
+
+      const message = error instanceof Error ? error.message : String(error);
+      const risk = assessCertificateRisk(domain, 'UNVERIFIED');
+
+      recordCertificate({
+        domain,
+        status: 'UNVERIFIED',
+        checkedAt,
+        riskLevel: risk.riskLevel,
+        riskScore: risk.riskScore,
+        verificationSource: 'request-error'
+      });
+
+      console.error(`UNVERIFIED ${domain} - ${message}`);
+
+      rows.push(
+        `| ${markdownCell(domain)} | UNVERIFIED | UNKNOWN | N/A | N/A | ${markdownCell(message)} | | Not returned |`
+      );
+    }
+  }
+
+  mkdirSync('reports', { recursive: true });
+
+  const latest = getLatestHistory();
+  const metrics = toStatseekerMetrics(latest);
+
+  writeFileSync(
+    'reports/statseeker-metrics.json',
+    JSON.stringify({
+      generatedAt: new Date().toISOString(),
+      source: 'Cert Sentinel',
+      integrationStatus: 'export-only',
+      metrics
+    }, null, 2) + '\n'
+  );
+
+  writeFileSync(
+    'reports/statseeker-metrics.csv',
+    toStatseekerCsv(metrics)
+  );
+
+  const report = [
+    '# Cert Sentinel - Infrastructure Certificate Intelligence',
+    '',
+    `Generated: ${new Date().toISOString()}`,
+    '',
+    '## Current scan summary',
+    '',
+    '| Status | Domains |',
+    '|---|---:|',
+    `| OK | ${summary.OK} |`,
+    `| EXPIRING | ${summary.EXPIRING} |`,
+    `| INVALID | ${summary.INVALID} |`,
+    `| UNVERIFIED | ${summary.UNVERIFIED} |`,
+    '',
+    '## Domain results',
+    '',
+    '| Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Telegraph receipt |',
+    '|---|---|---|---:|---:|---|---|---|',
+    ...rows,
+    '',
+    '## Integration outputs',
+    '',
+    '- Historical records: data/certificate-history.json',
+    '- Statseeker JSON export: reports/statseeker-metrics.json',
+    '- Statseeker CSV export: reports/statseeker-metrics.csv',
+    '',
+    'Risk scores are Cert Sentinel heuristics, not official Statseeker scores.',
+    'UNKNOWN means insufficient verification data, not zero risk.',
+    'Receipt hashes are included only when returned by Telegraph.'
+  ].join('\n');
+
+  writeFileSync('report.md', report);
+
+  console.log('\nSCAN COMPLETE');
+  console.log(
+    `Healthy: ${summary.OK} | Expiring: ${summary.EXPIRING} | Invalid: ${summary.INVALID} | Unverified: ${summary.UNVERIFIED}`
+  );
+
+  console.log('Reports generated successfully.');
+
+  if (requestErrors > 0) {
+    console.error(`SCAN WARNING: ${requestErrors} domain request(s) failed.`);
+    process.exitCode = 1;
+  } else {
+    console.log('SCAN EXECUTION SUCCESSFUL.');
+  }
+}
+
+main().catch(error => {
+  console.error(
+    `Cert Sentinel failed: ${error instanceof Error ? error.message : String(error)}`
+  );
+  process.exitCode = 1;
+});

@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-02T17:15:58.909Z",
+  "source": "Cert Sentinel",
+  "integrationStatus": "export-only",
+  "metrics": [
+    {
+      "domain": "github.com",
+      "certificate_status": "OK",
+      "certificate_valid": 1,
+      "certificate_days_remaining": null,
+      "certificate_risk_score": null,
+      "certificate_risk_level": "UNKNOWN",
+      "certificate_expiry_timestamp": null,
+      "certificate_last_checked": "2026-12-02T17:14:34.887Z",
+      "certificate_issuer": "",
+      "verification_source": "telegraph-specialist"
+    },
+    {
+      "domain": "expired.badssl.com",
+      "certificate_status": "INVALID",
+      "certificate_valid": 0,
+      "certificate_days_remaining": null,
+      "certificate_risk_score": 100,
+      "certificate_risk_level": "CRITICAL",
+      "certificate_expiry_timestamp": null,
+      "certificate_last_checked": "2026-12-02T17:14:43.066Z",
+      "certificate_issuer": "",
+      "verification_source": "telegraph-specialist"
+    },
+    {
+      "domain": "google.com",
+      "certificate_status": "OK",
+      "certificate_valid": 1,
+      "certificate_days_remaining": null,
+      "certificate_risk_score": null,
+      "certificate_risk_level": "UNKNOWN",
+      "certificate_expiry_timestamp": null,
+      "certificate_last_checked": "2026-12-02T17:14:51.144Z",
+      "certificate_issuer": "",
+      "verification_source": "telegraph-specialist"
+    },
+    {
+      "domain": "cloudflare.com",
+      "certificate_status": "OK",
+      "certificate_valid": 1,
+      "certificate_days_remaining": null,
+      "certificate_risk_score": null,
+      "certificate_risk_level": "UNKNOWN",
+      "certificate_expiry_timestamp": null,
+      "certificate_last_checked": "2026-12-02T17:14:59.883Z",
+      "certificate_issuer": "",
+      "verification_source": "telegraph-specialist"
+    },
+    {
+      "domain": "microsoft.com",
+      "certificate_status": "OK",
+      "certificate_valid": 1,
+      "certificate_days_remaining": null,
+      "certificate_risk_score": null,
+      "certificate_risk_level": "UNKNOWN",
+      "certificate_expiry_timestamp": null,
+      "certificate_last_checked": "2026-12-02T17:15:08.058Z",
+      "certificate_issuer": "",
+      "verification_source": "telegraph-specialist"
+    },
+    {
+      "domain": "amazon.com",
+      "certificate_status": "OK",
+      "certificate_valid": 1,
+      "certificate_days_remaining": null,
+      "certificate_risk_score": null,
+      "certificate_risk_level": "UNKNOWN",
+      "certificate_expiry_timestamp": null,
+      "certificate_last_checked": "2026-12-02T17:15:16.149Z",
+      "certificate_issuer": "",
+      "verification_source": "telegraph-specialist"
+    },
+    {
+      "domain": "binance.com",
+      "certificate_status": "OK",
+      "certificate_valid": 1,
+      "certificate_days_remaining": null,
+      "certificate_risk_score": null,
+      "certificate_risk_level": "UNKNOWN",
+      "certificate_expiry_timestamp": null,
+      "certificate_last_checked": "2026-12-02T17:15:44.289Z",
+      "certificate_issuer": "",
+      "verification_source": "telegraph-specialist"
+    },
+    {
+      "domain": "ethereum.org",
+      "certificate_status": "OK",
+      "certificate_valid": 1,
+      "certificate_days_remaining": null,
+      "certificate_risk_score": null,
+      "certificate_risk_level": "UNKNOWN",
+      "certificate_expiry_timestamp": null,
+      "certificate_last_checked": "2026-12-02T17:15:51.694Z",
+      "certificate_issuer": "",
+      "verification_source": "telegraph-specialist"
+    }
+  ]
+}

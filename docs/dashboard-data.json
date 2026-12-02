@@ -1,0 +1,103 @@
+{
+  "generatedAt": "2026-12-02T17:15:58.971Z",
+  "historyAvailable": true,
+  "summary": {
+    "total": 8,
+    "OK": 7,
+    "EXPIRING": 0,
+    "INVALID": 1,
+    "UNVERIFIED": 0,
+    "CRITICAL": 1,
+    "HIGH": 0
+  },
+  "domains": [
+    {
+      "domain": "github.com",
+      "status": "OK",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "daysRemaining": null,
+      "validTo": null,
+      "issuer": "",
+      "verificationSource": "telegraph-specialist",
+      "message": "Certificate verified as valid."
+    },
+    {
+      "domain": "expired.badssl.com",
+      "status": "INVALID",
+      "riskLevel": "CRITICAL",
+      "riskScore": 100,
+      "daysRemaining": null,
+      "validTo": null,
+      "issuer": "",
+      "verificationSource": "telegraph-specialist",
+      "message": "Certificate reported invalid or expired."
+    },
+    {
+      "domain": "google.com",
+      "status": "OK",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "daysRemaining": null,
+      "validTo": null,
+      "issuer": "",
+      "verificationSource": "telegraph-specialist",
+      "message": "Certificate verified as valid."
+    },
+    {
+      "domain": "cloudflare.com",
+      "status": "OK",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "daysRemaining": null,
+      "validTo": null,
+      "issuer": "",
+      "verificationSource": "telegraph-specialist",
+      "message": "Certificate verified as valid."
+    },
+    {
+      "domain": "microsoft.com",
+      "status": "OK",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "daysRemaining": null,
+      "validTo": null,
+      "issuer": "",
+      "verificationSource": "telegraph-specialist",
+      "message": "Certificate verified as valid."
+    },
+    {
+      "domain": "amazon.com",
+      "status": "OK",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "daysRemaining": null,
+      "validTo": null,
+      "issuer": "",
+      "verificationSource": "telegraph-specialist",
+      "message": "Certificate verified as valid."
+    },
+    {
+      "domain": "binance.com",
+      "status": "OK",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "daysRemaining": null,
+      "validTo": null,
+      "issuer": "",
+      "verificationSource": "telegraph-specialist",
+      "message": "Certificate verified as valid."
+    },
+    {
+      "domain": "ethereum.org",
+      "status": "OK",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "daysRemaining": null,
+      "validTo": null,
+      "issuer": "",
+      "verificationSource": "telegraph-specialist",
+      "message": "Certificate verified as valid."
+    }
+  ]
+}

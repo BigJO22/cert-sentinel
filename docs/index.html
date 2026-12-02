@@ -3,1899 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Cert Sentinel | Infrastructure Certificate Intelligence</title>
-
 <meta name="description" content="Cert Sentinel provides automated TLS certificate monitoring, Telegraph specialist verification, certificate risk intelligence and infrastructure visibility.">
-
 <style>
-:root {
-  --bg: #090a0c;
-  --surface: #111419;
-  --surface2: #181d24;
-  --border: #292f38;
-  --text: #f4f5f7;
-  --muted: #929ba8;
-  --accent: #f97316;
-  --green: #22c55e;
-  --yellow: #eab308;
-  --red: #ef4444;
-  --blue: #60a5fa;
-  --radius: 13px;
-  --max: 1180px;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  font-size: 15px;
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-.container {
-  width: min(var(--max), calc(100% - 44px));
-  margin: auto;
-}
-
-section {
-  padding: 100px 0;
-  border-top: 1px solid var(--border);
-}
-
-.section-label {
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.section-title {
-  font-size: clamp(28px, 4vw, 42px);
-  letter-spacing: -1.5px;
-  line-height: 1.2;
-  margin-bottom: 16px;
-}
-
-.section-lead {
-  color: var(--muted);
-  max-width: 700px;
-  font-size: 16px;
-  margin-bottom: 42px;
-}
-
-.accent {
-  color: var(--accent);
-}
-
-/* NAVIGATION */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(9,10,12,.94);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-  min-height: 74px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.logo {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  white-space: nowrap;
-}
-
-.logo span {
-  color: var(--accent);
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 23px;
-}
-
-nav a {
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
-  transition: color .2s;
-}
-
-nav a:hover {
-  color: white;
-}
-
-.nav-cta {
-  border: 1px solid var(--border);
-  padding: 8px 13px;
-  border-radius: 7px;
-  color: var(--text);
-}
-
-/* HERO */
-
-.hero {
-  padding: 120px 0 100px;
-  border: none;
-  background:
-    radial-gradient(ellipse 65% 55% at 50% 0%,
-    rgba(249,115,22,.13), transparent);
-}
-
-.hero-content {
-  max-width: 850px;
-  text-align: center;
-  margin: auto;
-}
-
-.hero-tag {
-  display: inline-block;
-  border: 1px solid rgba(249,115,22,.3);
-  background: rgba(249,115,22,.08);
-  color: var(--accent);
-  padding: 7px 14px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-size: clamp(39px, 7vw, 76px);
-  line-height: 1.08;
-  letter-spacing: -3px;
-  margin-bottom: 25px;
-}
-
-.hero h1 span {
-  color: var(--accent);
-}
-
-.hero-description {
-  max-width: 680px;
-  margin: auto;
-  color: var(--muted);
-  font-size: clamp(15px, 2vw, 18px);
-}
-
-.hero-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 35px;
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 13px;
-  transition: .2s;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: #090a0c;
-}
-
-.btn-primary:hover {
-  background: #fb923c;
-  transform: translateY(-2px);
-}
-
-.btn-secondary {
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-
-.btn-secondary:hover {
-  border-color: var(--accent);
-}
-
-.hero-meta {
-  margin-top: 48px;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* TRUST STRIP */
-
-.trust-strip {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 22px 0;
-  background: #0d0f12;
-}
-
-.trust-inner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 55px;
-  flex-wrap: wrap;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.trust-inner strong {
-  color: var(--text);
-}
-
-/* GENERAL CARDS */
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.card {
-  padding: 27px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: transform .2s, border-color .2s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  border-color: #454c57;
-}
-
-.card-number {
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin-bottom: 19px;
-}
-
-.card h3 {
-  font-size: 17px;
-  margin-bottom: 10px;
-}
-
-.card p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* DASHBOARD */
-
-.dashboard-intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-
-.dashboard-intro p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.scan-status {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  padding: 11px 15px;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.scan-status strong {
-  color: var(--yellow);
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 21px;
-}
-
-.stat-label {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.stat-value {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  margin: 7px 0;
-}
-
-.stat-note {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.green { color: var(--green); }
-.yellow { color: var(--yellow); }
-.red { color: var(--red); }
-.orange { color: var(--accent); }
-
-.panel {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.panel-header {
-  padding: 18px 21px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  border-bottom: 1px solid var(--border);
-}
-
-.panel-header h3 {
-  font-size: 14px;
-}
-
-.panel-header p {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-table {
-  width: 100%;
-  min-width: 650px;
-  border-collapse: collapse;
-}
-
-th, td {
-  text-align: left;
-  padding: 15px 19px;
-  border-bottom: 1px solid var(--border);
-}
-
-th {
-  background: var(--surface2);
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: .7px;
-  text-transform: uppercase;
-}
-
-td {
-  font-size: 12px;
-}
-
-tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.domain {
-  font-weight: 700;
-}
-
-.badge {
-  display: inline-block;
-  padding: 4px 9px;
-  border-radius: 5px;
-  font-size: 10px;
-  font-weight: 750;
-}
-
-.badge-ok {
-  color: var(--green);
-  background: rgba(34,197,94,.1);
-}
-
-.badge-invalid {
-  color: var(--red);
-  background: rgba(239,68,68,.1);
-}
-
-.badge-expiring {
-  color: var(--yellow);
-  background: rgba(234,179,8,.1);
-}
-
-.badge-unverified {
-  color: var(--muted);
-  background: rgba(148,163,184,.1);
-}
-
-.muted {
-  color: var(--muted);
-}
-
-.empty {
-  padding: 25px;
-  color: var(--muted);
-  text-align: center;
-  font-size: 12px;
-}
-
-.dashboard-bottom {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 15px;
-}
-
-.panel-body {
-  padding: 20px;
-}
-
-.alert {
-  padding: 14px;
-  border: 1px solid rgba(239,68,68,.25);
-  background: rgba(239,68,68,.05);
-  border-radius: 8px;
-  margin-bottom: 10px;
-}
-
-.alert:last-child {
-  margin-bottom: 0;
-}
-
-.alert strong {
-  color: var(--red);
-  display: block;
-  margin-bottom: 5px;
-}
-
-.alert p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.export-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.export-link {
-  display: inline-block;
-  border: 1px solid var(--border);
-  background: var(--surface2);
-  padding: 10px 14px;
-  border-radius: 7px;
-  font-size: 12px;
-}
-
-.export-link:hover {
-  border-color: var(--accent);
-}
-
-/* ARCHITECTURE */
-
-.architecture {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  align-items: stretch;
-}
-
-.arch-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 22px 16px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.arch-box strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.arch-box p {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.arch-box.highlight {
-  border-color: rgba(249,115,22,.45);
-  background: rgba(249,115,22,.045);
-}
-
-.arch-caption {
-  text-align: center;
-  margin-top: 23px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* PROCESS */
-
-.process {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-}
-
-.process-item {
-  border-top: 2px solid var(--accent);
-  padding: 20px 17px;
-  background: var(--surface);
-  border-radius: 0 0 10px 10px;
-}
-
-.process-item .number {
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 800;
-  margin-bottom: 15px;
-}
-
-.process-item h3 {
-  font-size: 15px;
-  margin-bottom: 9px;
-}
-
-.process-item p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* RISK */
-
-.risk-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 13px;
-}
-
-.risk-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 21px;
-}
-
-.risk-card h3 {
-  font-size: 14px;
-  margin-bottom: 9px;
-}
-
-.risk-card p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.risk-line {
-  width: 28px;
-  height: 3px;
-  border-radius: 5px;
-  margin-bottom: 15px;
-  background: var(--muted);
-}
-
-.risk-line.low { background: var(--green); }
-.risk-line.medium { background: var(--yellow); }
-.risk-line.high { background: var(--accent); }
-.risk-line.critical { background: var(--red); }
-
-/* USE CASES */
-
-.usecases {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.usecase {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 24px;
-  border-radius: 10px;
-}
-
-.usecase h3 {
-  margin-bottom: 9px;
-  font-size: 15px;
-}
-
-.usecase p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* ROADMAP */
-
-.roadmap {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
-
-.roadmap-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 22px;
-  border-radius: 10px;
-}
-
-.roadmap-item span {
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.roadmap-item h3 {
-  margin: 10px 0;
-  font-size: 15px;
-}
-
-.roadmap-item p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-/* STARTED */
-
-.start-box {
-  background:
-    radial-gradient(ellipse at top right,
-    rgba(249,115,22,.1), transparent 60%),
-    var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 35px;
-}
-
-.code {
-  background: #08090b;
-  border: 1px solid var(--border);
-  padding: 15px 17px;
-  border-radius: 8px;
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 12px;
-  overflow-x: auto;
-  margin: 12px 0;
-  color: #e4e4e7;
-}
-
-.start-box h3 {
-  margin-top: 23px;
-  font-size: 15px;
-}
-
-.start-box p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 42px 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-links a {
-  color: var(--text);
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 900px) {
-  nav {
-    gap: 13px;
-  }
-
-  nav a {
-    font-size: 11px;
-  }
-
-  .stats,
-  .risk-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .architecture,
-  .process {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media(max-width: 650px) {
-  .container {
-    width: calc(100% - 30px);
-  }
-
-  section {
-    padding: 68px 0;
-  }
-
-  .header-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 13px 0;
-    gap: 12px;
-  }
-
-  nav {
-    width: 100%;
-    overflow-x: auto;
-    padding-bottom: 5px;
-    gap: 19px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
-  .hero {
-    padding: 80px 0 70px;
-  }
-
-  .hero h1 {
-    letter-spacing: -1.8px;
-  }
-
-  .hero-meta {
-    gap: 13px 22px;
-  }
-
-  .trust-inner {
-    gap: 17px 25px;
-  }
-
-  .cards,
-  .usecases,
-  .roadmap,
-  .dashboard-bottom {
-    grid-template-columns: 1fr;
-  }
-
-  .stats {
-    gap: 9px;
-  }
-
-  .stat-card {
-    padding: 15px;
-  }
-
-  .stat-value {
-    font-size: 27px;
-  }
-
-  .dashboard-intro {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .architecture,
-  .process {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .start-box {
-    padding: 22px;
-  }
-
-  .footer-inner {
-    flex-direction: column;
-  }
-}
-
-@media(max-width: 380px) {
-  .stats,
-  .risk-grid,
-  .architecture,
-  .process {
-    grid-template-columns: 1fr;
-  }
-}
+:root{--bg:#090a0c;--surface:#111419;--surface2:#181d24;--border:#292f38;--text:#f4f5f7;--muted:#929ba8;--accent:#f97316;--green:#22c55e;--yellow:#eab308;--red:#ef4444;--radius:13px;--max:1180px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}a{color:inherit;text-decoration:none}.container{width:min(var(--max),calc(100% - 44px));margin:auto}section{padding:82px 0;border-top:1px solid var(--border)}.section-label{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}.section-title{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;line-height:1.2;margin-bottom:16px}.section-lead{color:var(--muted);max-width:700px;font-size:15px;margin-bottom:35px}.accent{color:var(--accent)}
+header{position:sticky;top:0;z-index:100;background:rgba(9,10,12,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}.header-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:20px;font-weight:800;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--accent)}nav{display:flex;align-items:center;gap:19px;overflow-x:auto}nav a{color:var(--muted);font-size:12px;white-space:nowrap}nav a:hover{color:white}.nav-cta{border:1px solid var(--border);padding:7px 12px;border-radius:7px;color:var(--text)}
+.hero{padding:110px 0 90px;border:0;background:radial-gradient(ellipse 65% 55% at 50% 0%,rgba(249,115,22,.13),transparent)}.hero-content{max-width:850px;text-align:center;margin:auto}.hero-tag{display:inline-block;border:1px solid rgba(249,115,22,.3);background:rgba(249,115,22,.08);color:var(--accent);padding:7px 14px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:25px}.hero h1{font-size:clamp(39px,7vw,76px);line-height:1.08;letter-spacing:-3px;margin-bottom:25px}.hero h1 span{color:var(--accent)}.hero-description{max-width:680px;margin:auto;color:var(--muted);font-size:17px}.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:32px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:12px 21px;border-radius:8px;font-weight:700;font-size:13px}.btn-primary{background:var(--accent);color:#090a0c}.btn-secondary{border:1px solid var(--border)}.hero-meta{margin-top:40px;display:flex;justify-content:center;flex-wrap:wrap;gap:25px;color:var(--muted);font-size:12px}
+.trust-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;background:#0d0f12}.trust-inner{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;color:var(--muted);font-size:12px}.trust-inner strong{color:var(--text)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card,.usecase,.roadmap-item,.risk-card{padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}.card-number{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:14px}.card h3,.usecase h3,.roadmap-item h3{font-size:16px;margin-bottom:9px}.card p,.usecase p,.roadmap-item p,.risk-card p{color:var(--muted);font-size:13px}
+.checker-panel{max-width:850px;margin:25px auto 0;padding:26px;background:var(--surface);border:1px solid var(--border);border-radius:14px}.checker-form{display:flex;gap:10px;margin-top:18px}.checker-form input{min-width:0;flex:1;padding:14px 15px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;font:inherit}.checker-form input:focus{outline:1px solid var(--accent);border-color:var(--accent)}.checker-form button{padding:13px 20px;border:0;border-radius:8px;background:var(--accent);color:#111;font-weight:750;cursor:pointer}.checker-form button:disabled{opacity:.6;cursor:wait}.checker-note,.checker-message{color:var(--muted);font-size:13px;margin-top:12px}.checker-result{display:none;margin-top:22px;padding:20px;border:1px solid var(--border);border-radius:10px;background:var(--surface2)}.checker-result.visible{display:block}.checker-result h3{font-size:20px;margin:8px 0;overflow-wrap:anywhere}.checker-badge{display:inline-block;padding:4px 9px;border-radius:5px;background:rgba(249,115,22,.13);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1px}.checker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.checker-metric{padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:8px;min-width:0}.checker-metric span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.checker-metric strong{display:block;margin-top:4px;font-size:14px;overflow-wrap:anywhere}
+.dashboard-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}.dashboard-intro p,.scan-status{color:var(--muted);font-size:12px}.scan-status{border:1px solid var(--border);background:var(--surface);padding:10px 14px;border-radius:8px}.scan-status strong{color:var(--yellow)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:13px}.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:19px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:30px;font-weight:800;margin:5px 0}.stat-note{color:var(--muted);font-size:11px}.green{color:var(--green)}.yellow{color:var(--yellow)}.red{color:var(--red)}.orange{color:var(--accent)}.panel{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}.panel-header{padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border)}.panel-header h3{font-size:14px}.panel-header p{color:var(--muted);font-size:11px}.table-wrap{overflow-x:auto}table{width:100%;min-width:650px;border-collapse:collapse}th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--border);font-size:12px}th{background:var(--surface2);color:var(--muted);font-size:10px;letter-spacing:.7px;text-transform:uppercase}.badge{display:inline-block;padding:4px 9px;border-radius:5px;font-size:10px;font-weight:750}.badge-ok{color:var(--green);background:rgba(34,197,94,.1)}.badge-invalid{color:var(--red);background:rgba(239,68,68,.1)}.badge-expiring{color:var(--yellow);background:rgba(234,179,8,.1)}.badge-unverified{color:var(--muted);background:rgba(148,163,184,.1)}.empty{padding:23px;color:var(--muted);text-align:center;font-size:12px}.dashboard-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.panel-body{padding:19px}.muted{color:var(--muted);font-size:13px}.alert{padding:13px;border:1px solid rgba(239,68,68,.25);background:rgba(239,68,68,.05);border-radius:8px;margin-bottom:9px}.alert strong{color:var(--red);display:block}.alert p{color:var(--muted);font-size:12px}.architecture,.process{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.arch-box,.process-item{background:var(--surface);border:1px solid var(--border);padding:20px 15px;border-radius:10px;text-align:center}.arch-box strong{display:block;margin-bottom:7px}.arch-box p,.process-item p{color:var(--muted);font-size:12px}.arch-box.highlight{border-color:rgba(249,115,22,.45)}.process-item{border-top:2px solid var(--accent);text-align:left}.process-item .number{color:var(--accent);font-size:11px;font-weight:800;margin-bottom:12px}.process-item h3{font-size:15px;margin-bottom:8px}.risk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.risk-card h3{font-size:14px;margin-bottom:8px}.risk-line{width:28px;height:3px;border-radius:5px;margin-bottom:13px;background:var(--muted)}.risk-line.low{background:var(--green)}.risk-line.medium{background:var(--yellow)}.risk-line.high{background:var(--accent)}.risk-line.critical{background:var(--red)}.usecases{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.roadmap-item span{color:var(--accent);font-size:10px;font-weight:800;text-transform:uppercase}.start-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:30px}.start-box h3{margin:20px 0 8px;font-size:15px}.start-box p{color:var(--muted);font-size:13px}.code{background:#08090b;border:1px solid var(--border);padding:13px 16px;border-radius:8px;font-family:ui-monospace,Menlo,monospace;font-size:12px;overflow-x:auto;margin:10px 0;color:#e4e4e7}.export-links{display:flex;flex-wrap:wrap;gap:10px}.export-link{display:inline-block;border:1px solid var(--border);background:var(--surface2);padding:9px 13px;border-radius:7px;font-size:12px}footer{border-top:1px solid var(--border);padding:40px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-links a{color:var(--text)}
+@media(max-width:900px){nav{gap:12px}.stats,.risk-grid{grid-template-columns:repeat(2,1fr)}.architecture,.process{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.container{width:calc(100% - 30px)}section{padding:65px 0}.header-inner{align-items:flex-start;flex-direction:column;padding:12px 0;gap:10px}nav{width:100%;padding-bottom:5px}.hero{padding:75px 0 65px}.hero h1{letter-spacing:-1.8px}.cards,.usecases,.roadmap,.dashboard-bottom{grid-template-columns:1fr}.checker-panel{padding:18px}.checker-form{flex-direction:column}.checker-form button{width:100%}.checker-grid{grid-template-columns:1fr}.dashboard-intro{align-items:flex-start;flex-direction:column}.architecture,.process{grid-template-columns:1fr 1fr}.start-box{padding:20px}.footer-inner{flex-direction:column}}
+@media(max-width:380px){.stats,.risk-grid,.architecture,.process{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
+<header><div class="container header-inner">
+<a href="#" class="logo">CERT <span>SENTINEL</span></a>
+<nav>
+<a href="#overview">Platform</a><a href="#domain-checker">Check a domain</a><a href="#dashboard">Dashboard</a><a href="#technology">Technology</a><a href="#risk">Risk</a><a href="#integrations">Integrations</a><a href="#getting-started">Documentation</a><a class="nav-cta" href="https://github.com/BigJO22/cert-sentinel" target="_blank" rel="noopener">GitHub</a>
+</nav></div></header>
 
-<header>
-  <div class="container header-inner">
+<div class="hero"><div class="container hero-content">
+<div class="hero-tag">Infrastructure Security Platform</div>
+<h1>Certificate intelligence<br><span>without blind spots.</span></h1>
+<p class="hero-description">Cert Sentinel automates TLS certificate monitoring, specialist verification and risk assessment to help teams identify certificate issues before they become infrastructure problems.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#domain-checker">Check a domain</a><a class="btn btn-secondary" href="https://github.com/BigJO22/cert-sentinel" target="_blank" rel="noopener">Explore Source Code</a></div>
+<div class="hero-meta"><span>Automated Monitoring</span><span>Telegraph Specialist Verification</span><span>Risk Intelligence</span><span>Historical Tracking</span></div>
+</div></div>
+<div class="trust-strip"><div class="container trust-inner"><span>Built for <strong>Infrastructure Security</strong></span><span>Powered by <strong>Telegraph</strong></span><span>Automated through <strong>GitHub Actions</strong></span><span>Designed for <strong>Developers</strong></span></div></div>
 
-    <a href="#" class="logo">CERT <span>SENTINEL</span></a>
+<section id="overview"><div class="container">
+<div class="section-label">The platform</div><h2 class="section-title">Know the state of your certificates. <span class="accent">Act before failure.</span></h2>
+<p class="section-lead">Certificate problems can interrupt services, expose users to security warnings and create avoidable infrastructure incidents. Cert Sentinel provides automated verification and structured intelligence around certificate health.</p>
+<div class="cards">
+<div class="card"><div class="card-number">01 / VISIBILITY</div><h3>Continuous monitoring</h3><p>Configure domain targets and let automated workflows perform scheduled certificate checks without requiring a dedicated monitoring server.</p></div>
+<div class="card"><div class="card-number">02 / VERIFICATION</div><h3>Specialist-backed answers</h3><p>Cert Sentinel sends certificate verification requests through Telegraph's specialist verification network using the Anjoman API.</p></div>
+<div class="card"><div class="card-number">03 / INTELLIGENCE</div><h3>Risk-aware classification</h3><p>Results are classified into certificate health states and evaluated through an internal risk engine to prioritize attention.</p></div>
+</div></div></section>
 
-    <nav>
-      <a href="#overview">Platform</a>
-      <a href="#dashboard">Dashboard</a>
-      <a href="#technology">Technology</a>
-      <a href="#risk">Risk</a>
-      <a href="#integrations">Integrations</a>
-      <a href="#getting-started">Documentation</a>
-      <a class="nav-cta"
-         href="https://github.com/BigJO22/cert-sentinel"
-         target="_blank">GitHub</a>
-    </nav>
+<section id="domain-checker"><div class="container">
+<div class="section-label">On-demand verification</div><h2 class="section-title">Check a TLS certificate</h2>
+<p class="section-lead">Enter a domain to request a live certificate verification through the Cert Sentinel API.</p>
+<div class="checker-panel">
+<form class="checker-form" id="domain-form">
+<input id="domain-input" type="text" inputmode="url" autocomplete="url" placeholder="example.com" aria-label="Domain name" maxlength="253" required>
+<button id="domain-submit" type="submit">Check certificate</button>
+</form>
+<p class="checker-note">Enter the hostname only. Do not include https:// or a page path.</p>
+<p class="checker-message" id="checker-message" role="status" aria-live="polite"></p>
+<div class="checker-result" id="checker-result" aria-live="polite">
+<span class="checker-badge" id="checker-status">RESULT</span><h3 id="checker-domain"></h3><p id="checker-summary" class="checker-message"></p>
+<div class="checker-grid">
+<div class="checker-metric"><span>Risk level</span><strong id="checker-risk">—</strong></div>
+<div class="checker-metric"><span>Risk score</span><strong id="checker-score">—</strong></div>
+<div class="checker-metric"><span>Certificate expires</span><strong id="checker-expiry">Not supplied</strong></div>
+<div class="checker-metric"><span>Verification source</span><strong id="checker-source">—</strong></div>
+<div class="checker-metric"><span>Specialist rank</span><strong id="checker-rank">Not supplied</strong></div>
+<div class="checker-metric"><span>Checked at</span><strong id="checker-time">—</strong></div>
+</div><p class="checker-note" id="checker-receipt"></p>
+</div></div></div></section>
 
-  </div>
-</header>
-
-<!-- HERO -->
-
-<div class="hero">
-  <div class="container hero-content">
-
-    <div class="hero-tag">
-      Infrastructure Security Platform
-    </div>
-
-    <h1>
-      Certificate intelligence<br>
-      <span>without blind spots.</span>
-    </h1>
-
-    <p class="hero-description">
-      Cert Sentinel automates TLS certificate monitoring,
-      specialist verification and risk assessment to help
-      teams identify certificate issues before they become
-      infrastructure problems.
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#dashboard">
-        Explore Live Dashboard
-      </a>
-
-      <a class="btn btn-secondary"
-         href="https://github.com/BigJO22/cert-sentinel"
-         target="_blank">
-        Explore Source Code
-      </a>
-    </div>
-
-    <div class="hero-meta">
-      <span>Automated Monitoring</span>
-      <span>Telegraph Specialist Verification</span>
-      <span>Risk Intelligence</span>
-      <span>Historical Tracking</span>
-    </div>
-
-  </div>
+<section id="dashboard"><div class="container">
+<div class="section-label">Published monitoring</div>
+<div class="dashboard-intro"><div><h2 class="section-title">Monitoring Dashboard</h2><p>Latest published certificate verification results.</p></div><div class="scan-status">Connection: <strong id="connection">Awaiting data</strong><br>Last update: <span id="last-scan">Not available</span></div></div>
+<div class="stats">
+<div class="stat-card"><div class="stat-label">Monitored Domains</div><div class="stat-value" id="total">--</div><div class="stat-note">Configured targets</div></div>
+<div class="stat-card"><div class="stat-label">Healthy Certificates</div><div class="stat-value green" id="healthy">--</div><div class="stat-note">Verified as valid</div></div>
+<div class="stat-card"><div class="stat-label">Expiring Certificates</div><div class="stat-value yellow" id="expiring">--</div><div class="stat-note">Require attention</div></div>
+<div class="stat-card"><div class="stat-label">Invalid Certificates</div><div class="stat-value red" id="invalid">--</div><div class="stat-note">Critical findings</div></div>
 </div>
-
-<div class="trust-strip">
-  <div class="container trust-inner">
-    <span>Built for <strong>Infrastructure Security</strong></span>
-    <span>Powered by <strong>Telegraph</strong></span>
-    <span>Automated through <strong>GitHub Actions</strong></span>
-    <span>Designed for <strong>Developers</strong></span>
-  </div>
+<div class="stats">
+<div class="stat-card"><div class="stat-label">Unverified</div><div class="stat-value" id="unverified">--</div><div class="stat-note">Insufficient verification data</div></div>
+<div class="stat-card"><div class="stat-label">Critical Risk</div><div class="stat-value red" id="critical">--</div><div class="stat-note">Critical risk findings</div></div>
+<div class="stat-card"><div class="stat-label">High Risk</div><div class="stat-value orange" id="high">--</div><div class="stat-note">High risk findings</div></div>
+<div class="stat-card"><div class="stat-value" style="font-size:21px">Telegraph</div><div class="stat-label">Verification Network</div><div class="stat-note">Specialist verification</div></div>
 </div>
-
-<!-- OVERVIEW -->
-
-<section id="overview">
-  <div class="container">
-
-    <div class="section-label">The platform</div>
-
-    <h2 class="section-title">
-      Know the state of your certificates.
-      <span class="accent">Act before failure.</span>
-    </h2>
-
-    <p class="section-lead">
-      Certificate problems can interrupt services, expose users
-      to security warnings and create avoidable infrastructure
-      incidents. Cert Sentinel provides automated verification
-      and structured intelligence around certificate health.
-    </p>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="card-number">01 / VISIBILITY</div>
-        <h3>Continuous monitoring</h3>
-        <p>
-          Configure domain targets and let automated workflows
-          perform scheduled certificate checks without requiring
-          a dedicated monitoring server.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">02 / VERIFICATION</div>
-        <h3>Specialist-backed answers</h3>
-        <p>
-          Cert Sentinel sends certificate verification requests
-          through Telegraph's specialist verification network
-          using the Anjoman API.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">03 / INTELLIGENCE</div>
-        <h3>Risk-aware classification</h3>
-        <p>
-          Results are classified into certificate health states
-          and evaluated through an internal risk engine to
-          prioritize attention.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- DASHBOARD -->
-
-<section id="dashboard">
-  <div class="container">
-
-    <div class="section-label">Live monitoring</div>
-
-    <div class="dashboard-intro">
-      <div>
-        <h2 class="section-title">Monitoring Dashboard</h2>
-        <p>Latest published certificate verification results.</p>
-      </div>
-
-      <div class="scan-status">
-        Connection:
-        <strong id="connection">Awaiting data</strong>
-        <br>
-        Last update:
-        <span id="last-scan">Not available</span>
-      </div>
-    </div>
-
-    <div class="stats">
-
-      <div class="stat-card">
-        <div class="stat-label">Monitored Domains</div>
-        <div class="stat-value" id="total">--</div>
-        <div class="stat-note">Configured targets</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">Healthy Certificates</div>
-        <div class="stat-value green" id="healthy">--</div>
-        <div class="stat-note">Verified as valid</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">Expiring Certificates</div>
-        <div class="stat-value yellow" id="expiring">--</div>
-        <div class="stat-note">Require attention</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">Invalid Certificates</div>
-        <div class="stat-value red" id="invalid">--</div>
-        <div class="stat-note">Critical findings</div>
-      </div>
-
-    </div>
-
-    <div class="stats">
-
-      <div class="stat-card">
-        <div class="stat-label">Unverified</div>
-        <div class="stat-value" id="unverified">--</div>
-        <div class="stat-note">Insufficient verification data</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">Critical Risk</div>
-        <div class="stat-value red" id="critical">--</div>
-        <div class="stat-note">Critical risk findings</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">High Risk</div>
-        <div class="stat-value orange" id="high">--</div>
-        <div class="stat-note">High risk findings</div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-label">Verification Network</div>
-        <div class="stat-value" style="font-size:21px">Telegraph</div>
-        <div class="stat-note">Specialist verification</div>
-      </div>
-
-    </div>
-
-    <div class="panel">
-
-      <div class="panel-header">
-        <div>
-          <h3>Certificate Inventory</h3>
-          <p>Latest available domain results</p>
-        </div>
-
-        <span class="badge badge-unverified" id="table-status">
-          NO DATA
-        </span>
-      </div>
-
-      <div class="table-wrap">
-
-        <table>
-          <thead>
-            <tr>
-              <th>Domain</th>
-              <th>Status</th>
-              <th>Risk Level</th>
-              <th>Risk Score</th>
-              <th>Days Remaining</th>
-            </tr>
-          </thead>
-
-          <tbody id="domain-rows">
-            <tr>
-              <td colspan="5" class="empty">
-                Waiting for published dashboard data.
-              </td>
-            </tr>
-          </tbody>
-
-        </table>
-
-      </div>
-
-    </div>
-
-    <div class="dashboard-bottom">
-
-      <div class="panel">
-
-        <div class="panel-header">
-          <h3>Security Alerts</h3>
-        </div>
-
-        <div class="panel-body" id="alert-list">
-          <div class="empty">Waiting for monitoring data.</div>
-        </div>
-
-      </div>
-
-      <div class="panel">
-
-        <div class="panel-header">
-          <h3>Monitoring Information</h3>
-        </div>
-
-        <div class="panel-body">
-          <p class="muted">
-            Cert Sentinel uses Telegraph specialist verification
-            to assess certificate validity.
-          </p>
-
-          <br>
-
-          <p class="muted">
-            Risk scores are generated by Cert Sentinel's
-            internal risk engine. UNKNOWN means insufficient
-            risk information, not zero risk.
-          </p>
-
-          <br>
-
-          <p class="muted">
-            Certificate validity and risk classification
-            represent separate measurements.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- PROBLEM -->
-
-<section id="problem">
-  <div class="container">
-
-    <div class="section-label">The challenge</div>
-
-    <h2 class="section-title">
-      Certificate failures are infrastructure failures.
-    </h2>
-
-    <p class="section-lead">
-      TLS certificates are essential to secure communication.
-      When certificates expire or become invalid, applications
-      can experience connection failures, browser warnings
-      and operational disruption.
-    </p>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="card-number">01 / EXPIRATION</div>
-        <h3>Unexpected expiry</h3>
-        <p>
-          Certificates can expire without the responsible
-          team noticing. A missed renewal can affect services
-          and users.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">02 / VISIBILITY</div>
-        <h3>Fragmented monitoring</h3>
-        <p>
-          Teams may use multiple scripts and monitoring tools
-          without a centralized view of certificate health.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">03 / ACCOUNTABILITY</div>
-        <h3>Limited historical evidence</h3>
-        <p>
-          A simple pass or fail message may not provide enough
-          context for reviewing previous results and
-          investigating changes.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-
-<section id="technology">
-  <div class="container">
-
-    <div class="section-label">Verification workflow</div>
-
-    <h2 class="section-title">How Cert Sentinel works</h2>
-
-    <p class="section-lead">
-      A structured process connects configured domains,
-      specialist verification, certificate classification
-      and reporting.
-    </p>
-
-    <div class="process">
-
-      <div class="process-item">
-        <div class="number">STEP 01</div>
-        <h3>Domain discovery</h3>
-        <p>
-          Read configured hostnames from domains.txt and
-          prepare each target for verification.
-        </p>
-      </div>
-
-      <div class="process-item">
-        <div class="number">STEP 02</div>
-        <h3>Specialist verification</h3>
-        <p>
-          Send SSL_VERIFICATION_CERT requests through
-          the Telegraph API and process the returned response.
-        </p>
-      </div>
-
-      <div class="process-item">
-        <div class="number">STEP 03</div>
-        <h3>Risk assessment</h3>
-        <p>
-          Classify certificate status and calculate
-          risk intelligence using the internal risk engine.
-        </p>
-      </div>
-
-      <div class="process-item">
-        <div class="number">STEP 04</div>
-        <h3>Reporting and history</h3>
-        <p>
-          Record results, generate reports and publish
-          updated monitoring data to the dashboard.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- ARCHITECTURE -->
-
-<section id="architecture">
-  <div class="container">
-
-    <div class="section-label">System architecture</div>
-
-    <h2 class="section-title">Designed around automated verification.</h2>
-
-    <p class="section-lead">
-      Cert Sentinel combines a lightweight scanning engine
-      with external specialist verification, structured
-      historical records and automated publishing.
-    </p>
-
-    <div class="architecture">
-
-      <div class="arch-box">
-        <strong>Domain Targets</strong>
-        <p>
-          Configured hostnames and monitoring inputs.
-        </p>
-      </div>
-
-      <div class="arch-box highlight">
-        <strong>Cert Sentinel</strong>
-        <p>
-          Scanner, classification and risk intelligence.
-        </p>
-      </div>
-
-      <div class="arch-box">
-        <strong>Telegraph API</strong>
-        <p>
-          Specialist certificate verification requests.
-        </p>
-      </div>
-
-      <div class="arch-box">
-        <strong>Reports and History</strong>
-        <p>
-          Certificate records, metrics and dashboard data.
-        </p>
-      </div>
-
-    </div>
-
-    <p class="arch-caption">
-      GitHub Actions orchestrates scheduled scans and
-      publishes the resulting dashboard data.
-    </p>
-
-  </div>
-</section>
-
-<!-- RISK INTELLIGENCE -->
-
-<section id="risk">
-  <div class="container">
-
-    <div class="section-label">Risk intelligence</div>
-
-    <h2 class="section-title">More than a certificate status.</h2>
-
-    <p class="section-lead">
-      Certificate status and risk assessment provide
-      different perspectives. Cert Sentinel combines
-      verification results with its internal risk engine
-      to help prioritize findings.
-    </p>
-
-    <div class="risk-grid">
-
-      <div class="risk-card">
-        <div class="risk-line low"></div>
-        <h3>LOW</h3>
-        <p>
-          A healthy certificate with sufficient remaining
-          validity may receive a low risk score.
-        </p>
-      </div>
-
-      <div class="risk-card">
-        <div class="risk-line medium"></div>
-        <h3>MEDIUM</h3>
-        <p>
-          Indicates a certificate condition requiring
-          monitoring and review.
-        </p>
-      </div>
-
-      <div class="risk-card">
-        <div class="risk-line high"></div>
-        <h3>HIGH</h3>
-        <p>
-          Represents elevated certificate risk that
-          should receive attention.
-        </p>
-      </div>
-
-      <div class="risk-card">
-        <div class="risk-line critical"></div>
-        <h3>CRITICAL</h3>
-        <p>
-          Invalid or expired certificates can receive
-          a critical risk classification.
-        </p>
-      </div>
-
-    </div>
-
-    <div class="panel" style="margin-top:18px">
-      <div class="panel-body">
-        <h3 style="margin-bottom:8px">Understanding UNKNOWN</h3>
-        <p class="muted">
-          UNKNOWN does not mean zero risk. It indicates
-          that the available verification information
-          is insufficient to calculate a reliable risk score.
-          A certificate can be verified as valid while its
-          risk score remains UNKNOWN when expiry information
-          is unavailable.
-        </p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CAPABILITIES -->
-
-<section id="capabilities">
-  <div class="container">
-
-    <div class="section-label">Platform capabilities</div>
-
-    <h2 class="section-title">Built for practical monitoring.</h2>
-
-    <p class="section-lead">
-      The current implementation focuses on certificate
-      verification, risk assessment, automation and
-      structured reporting.
-    </p>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="card-number">MONITORING</div>
-        <h3>Scheduled scanning</h3>
-        <p>
-          GitHub Actions runs configured monitoring workflows
-          automatically every twelve hours, with manual
-          workflow execution also available.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">RELIABILITY</div>
-        <h3>Rate-limit handling</h3>
-        <p>
-          The scanner retries HTTP 429 responses and introduces
-          delays between domain requests to reduce service
-          rate limiting.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">HISTORY</div>
-        <h3>Certificate records</h3>
-        <p>
-          Historical records preserve certificate status,
-          timestamps, expiry information and risk assessments.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">REPORTING</div>
-        <h3>Structured reports</h3>
-        <p>
-          Generate Markdown reports alongside JSON and CSV
-          metrics for further analysis.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">INTELLIGENCE</div>
-        <h3>Risk scoring</h3>
-        <p>
-          Apply internal risk rules to certificate findings
-          and distinguish unavailable information from
-          confirmed certificate failures.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">AUTOMATION</div>
-        <h3>CI workflow integration</h3>
-        <p>
-          Run automated tests, perform scans and publish
-          monitoring results through GitHub Actions.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- INTEGRATIONS -->
-
-<section id="integrations">
-  <div class="container">
-
-    <div class="section-label">Ecosystem</div>
-
-    <h2 class="section-title">Connected to infrastructure workflows.</h2>
-
-    <p class="section-lead">
-      Cert Sentinel uses external specialist verification
-      and produces structured outputs that can support
-      broader monitoring workflows.
-    </p>
-
-    <div class="cards">
-
-      <div class="card">
-        <div class="card-number">VERIFICATION NETWORK</div>
-        <h3>Telegraph / Anjoman</h3>
-        <p>
-          Certificate verification requests are submitted
-          through the Anjoman API using Telegraph's
-          specialist verification intent.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">AUTOMATION</div>
-        <h3>GitHub Actions</h3>
-        <p>
-          Scheduled workflows handle testing, scanning,
-          reporting and automatic dashboard publishing.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="card-number">METRICS EXPORT</div>
-        <h3>Statseeker-oriented outputs</h3>
-        <p>
-          JSON and CSV metrics are generated in a
-          Statseeker-oriented format. Native live
-          Statseeker ingestion is not currently implemented.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- USE CASES -->
-
-<section id="use-cases">
-  <div class="container">
-
-    <div class="section-label">Applications</div>
-
-    <h2 class="section-title">Who can use Cert Sentinel?</h2>
-
-    <p class="section-lead">
-      Certificate visibility is important anywhere
-      secure web infrastructure needs to remain available.
-    </p>
-
-    <div class="usecases">
-
-      <div class="usecase">
-        <h3>DevOps Engineers</h3>
-        <p>
-          Monitor certificate health through automated
-          workflows and incorporate verification into
-          existing development operations.
-        </p>
-      </div>
-
-      <div class="usecase">
-        <h3>Infrastructure Teams</h3>
-        <p>
-          Maintain visibility across multiple hostnames
-          and identify certificate problems that may
-          affect service availability.
-        </p>
-      </div>
-
-      <div class="usecase">
-        <h3>Security Teams</h3>
-        <p>
-          Review certificate validity, risk classifications
-          and historical verification records.
-        </p>
-      </div>
-
-      <div class="usecase">
-        <h3>Independent Developers</h3>
-        <p>
-          Use a lightweight monitoring tool to verify
-          certificates across personal projects,
-          applications and hosted services.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- GETTING STARTED -->
-
-<section id="getting-started">
-  <div class="container">
-
-    <div class="section-label">Developer documentation</div>
-
-    <h2 class="section-title">Get started with Cert Sentinel.</h2>
-
-    <p class="section-lead">
-      Cert Sentinel is an open-source project.
-      Developers can inspect the source, configure their
-      own domains and run the monitoring workflow.
-    </p>
-
-    <div class="start-box">
-
-      <h3>01. Clone the repository</h3>
-
-      <div class="code">
-        git clone https://github.com/BigJO22/cert-sentinel.git
-      </div>
-
-      <h3>02. Install dependencies</h3>
-
-      <div class="code">
-        npm ci
-      </div>
-
-      <h3>03. Configure your API key</h3>
-
-      <p>
-        Create a .env file containing your Anjoman API key.
-        Never commit private credentials to GitHub.
-      </p>
-
-      <div class="code">
-        ANJOMAN_API_KEY=your_api_key_here
-      </div>
-
-      <h3>04. Configure your domains</h3>
-
-      <p>
-        Add one hostname per line in domains.txt.
-      </p>
-
-      <div class="code">
-        github.com<br>
-        example.com
-      </div>
-
-      <h3>05. Run the scanner</h3>
-
-      <div class="code">
-        npm run scan
-      </div>
-
-      <div style="margin-top:28px">
-        <a class="btn btn-primary"
-           href="https://github.com/BigJO22/cert-sentinel"
-           target="_blank">
-          View Full Documentation
-        </a>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- ROADMAP -->
-
-<section id="roadmap">
-  <div class="container">
-
-    <div class="section-label">Development direction</div>
-
-    <h2 class="section-title">Where Cert Sentinel is heading.</h2>
-
-    <p class="section-lead">
-      Potential improvements to extend monitoring,
-      reporting and infrastructure visibility.
-      These are development directions, not claims
-      of already completed functionality.
-    </p>
-
-    <div class="roadmap">
-
-      <div class="roadmap-item">
-        <span>Planned</span>
-        <h3>Historical visualization</h3>
-        <p>
-          Interactive charts for certificate status changes,
-          expiry trends and historical risk measurements.
-        </p>
-      </div>
-
-      <div class="roadmap-item">
-        <span>Planned</span>
-        <h3>Notification workflows</h3>
-        <p>
-          Configurable notifications for critical certificate
-          findings and upcoming expiry events.
-        </p>
-      </div>
-
-      <div class="roadmap-item">
-        <span>Planned</span>
-        <h3>Expanded monitoring</h3>
-        <p>
-          More flexible domain management and expanded
-          monitoring configuration.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-
-<section>
-  <div class="container" style="text-align:center">
-
-    <div class="section-label">Open source infrastructure intelligence</div>
-
-    <h2 class="section-title">
-      Make certificate visibility part of your workflow.
-    </h2>
-
-    <p class="section-lead" style="margin:0 auto 30px">
-      Explore the implementation, inspect the monitoring
-      workflow and contribute to the development of
-      Cert Sentinel.
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn btn-primary"
-         href="https://github.com/BigJO22/cert-sentinel"
-         target="_blank">
-        Explore GitHub Repository
-      </a>
-
-      <a class="btn btn-secondary"
-         href="https://github.com/BigJO22/cert-sentinel/actions"
-         target="_blank">
-        View Monitoring Runs
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<footer>
-  <div class="container footer-inner">
-
-    <div>
-      <div class="logo">CERT <span>SENTINEL</span></div>
-      <p style="margin-top:10px">
-        Infrastructure Certificate Intelligence
-      </p>
-      <p style="margin-top:6px">
-        Open-source certificate monitoring and risk assessment.
-      </p>
-    </div>
-
-    <div class="footer-links">
-      <a href="#dashboard">Dashboard</a>
-      <a href="#technology">Technology</a>
-      <a href="#getting-started">Documentation</a>
-      <a href="https://github.com/BigJO22/cert-sentinel">
-        GitHub
-      </a>
-    </div>
-
-  </div>
-</footer>
+<div class="panel"><div class="panel-header"><div><h3>Certificate Inventory</h3><p>Latest available domain results</p></div><span class="badge badge-unverified" id="table-status">NO DATA</span></div>
+<div class="table-wrap"><table><thead><tr><th>Domain</th><th>Status</th><th>Risk Level</th><th>Risk Score</th><th>Days Remaining</th></tr></thead><tbody id="domain-rows"><tr><td colspan="5" class="empty">Waiting for published dashboard data.</td></tr></tbody></table></div></div>
+<div class="dashboard-bottom">
+<div class="panel"><div class="panel-header"><h3>Security Alerts</h3></div><div class="panel-body" id="alert-list"><div class="empty">Waiting for monitoring data.</div></div></div>
+<div class="panel"><div class="panel-header"><h3>Monitoring Information</h3></div><div class="panel-body"><p class="muted">Cert Sentinel uses Telegraph specialist verification to assess certificate validity.</p><br><p class="muted">Risk scores are generated by Cert Sentinel's internal risk engine. UNKNOWN means insufficient risk information, not zero risk.</p><br><p class="muted">Certificate validity and risk classification represent separate measurements.</p></div></div>
+</div></div></section>
+
+<section id="problem"><div class="container"><div class="section-label">The challenge</div><h2 class="section-title">Certificate failures are infrastructure failures.</h2><p class="section-lead">TLS certificates are essential to secure communication. When certificates expire or become invalid, applications can experience connection failures, browser warnings and operational disruption.</p><div class="cards">
+<div class="card"><div class="card-number">01 / EXPIRATION</div><h3>Unexpected expiry</h3><p>Certificates can expire without the responsible team noticing. A missed renewal can affect services and users.</p></div>
+<div class="card"><div class="card-number">02 / VISIBILITY</div><h3>Fragmented monitoring</h3><p>Teams may use multiple scripts and monitoring tools without a centralized view of certificate health.</p></div>
+<div class="card"><div class="card-number">03 / ACCOUNTABILITY</div><h3>Limited historical evidence</h3><p>A simple pass or fail message may not provide enough context for reviewing previous results and investigating changes.</p></div>
+</div></div></section>
+
+<section id="technology"><div class="container"><div class="section-label">Verification workflow</div><h2 class="section-title">How Cert Sentinel works</h2><p class="section-lead">A structured process connects configured domains, specialist verification, certificate classification and reporting.</p><div class="process">
+<div class="process-item"><div class="number">STEP 01</div><h3>Domain discovery</h3><p>Read configured hostnames from domains.txt and prepare each target for verification.</p></div>
+<div class="process-item"><div class="number">STEP 02</div><h3>Specialist verification</h3><p>Send SSL_VERIFICATION_CERT requests through the Telegraph API and process the returned response.</p></div>
+<div class="process-item"><div class="number">STEP 03</div><h3>Risk assessment</h3><p>Classify certificate status and calculate risk intelligence using the internal risk engine.</p></div>
+<div class="process-item"><div class="number">STEP 04</div><h3>Reporting and history</h3><p>Record results, generate reports and publish updated monitoring data to the dashboard.</p></div>
+</div></div></section>
+
+<section id="architecture"><div class="container"><div class="section-label">System architecture</div><h2 class="section-title">Designed around automated verification.</h2><p class="section-lead">Cert Sentinel combines a lightweight scanning engine with external specialist verification, structured historical records and automated publishing.</p><div class="architecture">
+<div class="arch-box"><strong>Domain Targets</strong><p>Configured hostnames and monitoring inputs.</p></div>
+<div class="arch-box highlight"><strong>Cert Sentinel</strong><p>Scanner, classification and risk intelligence.</p></div>
+<div class="arch-box"><strong>Telegraph API</strong><p>Specialist certificate verification requests.</p></div>
+<div class="arch-box"><strong>Reports and History</strong><p>Certificate records, metrics and dashboard data.</p></div>
+</div><p class="muted" style="text-align:center;margin-top:20px">GitHub Actions orchestrates scheduled scans and publishes the resulting dashboard data.</p></div></section>
+
+<section id="risk"><div class="container"><div class="section-label">Risk intelligence</div><h2 class="section-title">More than a certificate status.</h2><p class="section-lead">Certificate status and risk assessment provide different perspectives. Cert Sentinel combines verification results with its internal risk engine to help prioritize findings.</p><div class="risk-grid">
+<div class="risk-card"><div class="risk-line low"></div><h3>LOW</h3><p>A healthy certificate with sufficient remaining validity may receive a low risk score.</p></div>
+<div class="risk-card"><div class="risk-line medium"></div><h3>MEDIUM</h3><p>Indicates a certificate condition requiring monitoring and review.</p></div>
+<div class="risk-card"><div class="risk-line high"></div><h3>HIGH</h3><p>Represents elevated certificate risk that should receive attention.</p></div>
+<div class="risk-card"><div class="risk-line critical"></div><h3>CRITICAL</h3><p>Invalid or expired certificates can receive a critical risk classification.</p></div>
+</div><div class="panel" style="margin-top:16px"><div class="panel-body"><h3 style="margin-bottom:8px">Understanding UNKNOWN</h3><p class="muted">UNKNOWN does not mean zero risk. It indicates that the available verification information is insufficient to calculate a reliable risk score. A certificate can be verified as valid while its risk score remains UNKNOWN when expiry information is unavailable.</p></div></div></div></section>
+
+<section id="capabilities"><div class="container"><div class="section-label">Platform capabilities</div><h2 class="section-title">Built for practical monitoring.</h2><p class="section-lead">The current implementation focuses on certificate verification, risk assessment, automation and structured reporting.</p><div class="cards">
+<div class="card"><div class="card-number">MONITORING</div><h3>Scheduled scanning</h3><p>GitHub Actions runs configured monitoring workflows automatically every twelve hours, with manual workflow execution also available.</p></div>
+<div class="card"><div class="card-number">RELIABILITY</div><h3>Rate-limit handling</h3><p>The scanner retries HTTP 429 responses and introduces delays between domain requests to reduce service rate limiting.</p></div>
+<div class="card"><div class="card-number">HISTORY</div><h3>Certificate records</h3><p>Historical records preserve certificate status, timestamps, expiry information and risk assessments.</p></div>
+<div class="card"><div class="card-number">REPORTING</div><h3>Structured reports</h3><p>Generate Markdown reports alongside JSON and CSV metrics for further analysis.</p></div>
+<div class="card"><div class="card-number">INTELLIGENCE</div><h3>Risk scoring</h3><p>Apply internal risk rules to certificate findings and distinguish unavailable information from confirmed certificate failures.</p></div>
+<div class="card"><div class="card-number">AUTOMATION</div><h3>CI workflow integration</h3><p>Run automated tests, perform scans and publish monitoring results through GitHub Actions.</p></div>
+</div></div></section>
+
+<section id="integrations"><div class="container"><div class="section-label">Ecosystem</div><h2 class="section-title">Connected to infrastructure workflows.</h2><p class="section-lead">Cert Sentinel uses external specialist verification and produces structured outputs that can support broader monitoring workflows.</p><div class="cards">
+<div class="card"><div class="card-number">VERIFICATION NETWORK</div><h3>Telegraph / Anjoman</h3><p>Certificate verification requests are submitted through the Anjoman API using Telegraph's specialist verification intent.</p></div>
+<div class="card"><div class="card-number">AUTOMATION</div><h3>GitHub Actions</h3><p>Scheduled workflows handle testing, scanning, reporting and automatic dashboard publishing.</p></div>
+<div class="card"><div class="card-number">METRICS EXPORT</div><h3>Statseeker-oriented outputs</h3><p>JSON and CSV metrics are generated in a Statseeker-oriented format. Native live Statseeker ingestion is not currently implemented.</p></div>
+</div></div></section>
+
+<section id="use-cases"><div class="container"><div class="section-label">Applications</div><h2 class="section-title">Who can use Cert Sentinel?</h2><p class="section-lead">Certificate visibility is important anywhere secure web infrastructure needs to remain available.</p><div class="usecases">
+<div class="usecase"><h3>DevOps Engineers</h3><p>Monitor certificate health through automated workflows and incorporate verification into existing development operations.</p></div>
+<div class="usecase"><h3>Infrastructure Teams</h3><p>Maintain visibility across multiple hostnames and identify certificate problems that may affect service availability.</p></div>
+<div class="usecase"><h3>Security Teams</h3><p>Review certificate validity, risk classifications and historical verification records.</p></div>
+<div class="usecase"><h3>Independent Developers</h3><p>Use a lightweight monitoring tool to verify certificates across personal projects, applications and hosted services.</p></div>
+</div></div></section>
+
+<section id="getting-started"><div class="container"><div class="section-label">Developer documentation</div><h2 class="section-title">Get started with Cert Sentinel.</h2><p class="section-lead">Cert Sentinel is an open-source project. Developers can inspect the source, configure their own domains and run the monitoring workflow.</p><div class="start-box">
+<h3>01. Clone the repository</h3><div class="code">git clone https://github.com/BigJO22/cert-sentinel.git</div>
+<h3>02. Install dependencies</h3><div class="code">npm ci</div>
+<h3>03. Configure your API key</h3><p>Create a .env file containing your Anjoman API key. Never commit private credentials to GitHub.</p><div class="code">ANJOMAN_API_KEY=your_api_key_here</div>
+<h3>04. Configure your domains</h3><p>Add one hostname per line in domains.txt.</p><div class="code">github.com<br>example.com</div>
+<h3>05. Run the scanner</h3><div class="code">npm run scan</div>
+<div class="hero-actions" style="justify-content:flex-start"><a class="btn btn-primary" href="https://github.com/BigJO22/cert-sentinel" target="_blank" rel="noopener">View Full Documentation</a></div>
+</div></div></section>
+
+<section id="roadmap"><div class="container"><div class="section-label">Development direction</div><h2 class="section-title">Where Cert Sentinel is heading.</h2><p class="section-lead">Potential improvements to extend monitoring, reporting and infrastructure visibility. These are development directions, not claims of already completed functionality.</p><div class="roadmap">
+<div class="roadmap-item"><span>Planned</span><h3>Historical visualization</h3><p>Interactive charts for certificate status changes, expiry trends and historical risk measurements.</p></div>
+<div class="roadmap-item"><span>Planned</span><h3>Notification workflows</h3><p>Configurable notifications for critical certificate findings and upcoming expiry events.</p></div>
+<div class="roadmap-item"><span>Planned</span><h3>Expanded monitoring</h3><p>More flexible domain management and expanded monitoring configuration.</p></div>
+</div></div></section>
+
+<section><div class="container" style="text-align:center"><div class="section-label">Open source infrastructure intelligence</div><h2 class="section-title">Make certificate visibility part of your workflow.</h2><p class="section-lead" style="margin:0 auto 25px">Explore the implementation, inspect the monitoring workflow and contribute to the development of Cert Sentinel.</p><div class="hero-actions"><a class="btn btn-primary" href="https://github.com/BigJO22/cert-sentinel" target="_blank" rel="noopener">Explore GitHub Repository</a><a class="btn btn-secondary" href="https://github.com/BigJO22/cert-sentinel/actions" target="_blank" rel="noopener">View Monitoring Runs</a></div></div></section>
+
+<footer><div class="container footer-inner"><div><div class="logo">CERT <span>SENTINEL</span></div><p style="margin-top:9px">Infrastructure Certificate Intelligence</p><p style="margin-top:5px">Open-source certificate monitoring and risk assessment.</p></div><div class="footer-links"><a href="#domain-checker">Check a domain</a><a href="#dashboard">Dashboard</a><a href="#technology">Technology</a><a href="#getting-started">Documentation</a><a href="https://github.com/BigJO22/cert-sentinel">GitHub</a></div></div></footer>
 
 <script>
+async function checkDomain(event) {
+  event.preventDefault();
+  const input = document.getElementById('domain-input');
+  const button = document.getElementById('domain-submit');
+  const message = document.getElementById('checker-message');
+  const resultBox = document.getElementById('checker-result');
+  const host = input.value.trim();
+  resultBox.classList.remove('visible');
+  message.textContent = 'Checking certificate. This may take a little while...';
+  button.disabled = true;
+  button.textContent = 'Checking...';
+  try {
+    const response = await fetch('https://cert-sentinel-api.joshuaadeagbo2.workers.dev/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({host})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Certificate check failed.');
+    const set = (id, value, fallback='Not supplied') => {
+      document.getElementById(id).textContent =
+        value === null || value === undefined || value === '' ? fallback : String(value);
+    };
+    set('checker-status', data.status || 'UNKNOWN');
+    set('checker-domain', data.domain || host);
+    set('checker-summary', data.message || 'No additional details were returned.');
+    set('checker-risk', data.riskLevel);
+    set('checker-score', data.riskScore);
+    set('checker-expiry', data.validTo ? new Date(data.validTo).toLocaleString() : null);
+    set('checker-source', data.verificationSource);
+    set('checker-rank', data.rank);
+    set('checker-time', data.checkedAt ? new Date(data.checkedAt).toLocaleString() : null);
+    set('checker-receipt', data.receiptHash ? 'Receipt hash: ' + data.receiptHash : 'No receipt hash supplied.');
+    resultBox.classList.add('visible');
+    message.textContent = 'Verification response received.';
+  } catch (error) {
+    message.textContent = error instanceof Error ? error.message : 'Unable to complete the check.';
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Check certificate';
+  }
+}
+document.getElementById('domain-form').addEventListener('submit', checkDomain);
+
 async function loadDashboard() {
   const connection = document.getElementById('connection');
-
   try {
-    const response = await fetch('./dashboard-data.json', {
-      cache: 'no-store'
-    });
-
-    if (!response.ok) {
-      throw new Error('Dashboard data unavailable');
-    }
-
+    const response = await fetch('./dashboard-data.json', {cache:'no-store'});
+    if (!response.ok) throw new Error('Dashboard data unavailable');
     const data = await response.json();
     const summary = data.summary || {};
     const domains = data.domains || [];
-
-    document.getElementById('total').textContent =
-      summary.total ?? domains.length;
-
-    document.getElementById('healthy').textContent =
-      summary.OK ?? 0;
-
-    document.getElementById('expiring').textContent =
-      summary.EXPIRING ?? 0;
-
-    document.getElementById('invalid').textContent =
-      summary.INVALID ?? 0;
-
-    document.getElementById('unverified').textContent =
-      summary.UNVERIFIED ?? 0;
-
-    document.getElementById('critical').textContent =
-      summary.CRITICAL ?? 0;
-
-    document.getElementById('high').textContent =
-      summary.HIGH ?? 0;
-
-    document.getElementById('last-scan').textContent =
-      data.generatedAt
-        ? new Date(data.generatedAt).toLocaleString()
-        : 'Not available';
-
+    document.getElementById('total').textContent = summary.total ?? domains.length;
+    document.getElementById('healthy').textContent = summary.OK ?? 0;
+    document.getElementById('expiring').textContent = summary.EXPIRING ?? 0;
+    document.getElementById('invalid').textContent = summary.INVALID ?? 0;
+    document.getElementById('unverified').textContent = summary.UNVERIFIED ?? 0;
+    document.getElementById('critical').textContent = summary.CRITICAL ?? 0;
+    document.getElementById('high').textContent = summary.HIGH ?? 0;
+    document.getElementById('last-scan').textContent = data.generatedAt ? new Date(data.generatedAt).toLocaleString() : 'Not available';
     connection.textContent = 'Connected';
     connection.style.color = 'var(--green)';
-
     const tableStatus = document.getElementById('table-status');
     tableStatus.textContent = 'DATA AVAILABLE';
     tableStatus.className = 'badge badge-ok';
-
     const rows = document.getElementById('domain-rows');
     rows.innerHTML = '';
-
     domains.forEach(domain => {
       const status = domain.status || 'UNVERIFIED';
-
-      const statusClass =
-        status === 'OK' ? 'badge-ok' :
-        status === 'INVALID' ? 'badge-invalid' :
-        status === 'EXPIRING' ? 'badge-expiring' :
-        'badge-unverified';
-
+      const statusClass = status === 'OK' ? 'badge-ok' : status === 'INVALID' ? 'badge-invalid' : status === 'EXPIRING' ? 'badge-expiring' : 'badge-unverified';
       const tr = document.createElement('tr');
-
-      const values = [
-        domain.domain || 'Unknown',
-        status,
-        domain.riskLevel || 'UNKNOWN',
-        domain.riskScore ?? 'N/A',
-        domain.daysRemaining ?? 'N/A'
-      ];
-
-      values.forEach((value, index) => {
+      [domain.domain || 'Unknown', status, domain.riskLevel || 'UNKNOWN', domain.riskScore ?? 'N/A', domain.daysRemaining ?? 'N/A'].forEach((value, index) => {
         const td = document.createElement('td');
-
-        if (index === 0) {
-          td.className = 'domain';
-        }
-
+        if (index === 0) td.style.fontWeight = '700';
         if (index === 1) {
           const badge = document.createElement('span');
           badge.className = 'badge ' + statusClass;
           badge.textContent = value;
           td.appendChild(badge);
-        } else {
-          td.textContent = value;
-        }
-
+        } else td.textContent = value;
         tr.appendChild(td);
       });
-
       rows.appendChild(tr);
     });
-
     const alerts = document.getElementById('alert-list');
     alerts.innerHTML = '';
-
-    const problems = domains.filter(domain =>
-      ['INVALID', 'EXPIRING', 'UNVERIFIED'].includes(domain.status)
-    );
-
-    if (problems.length === 0) {
+    const problems = domains.filter(domain => ['INVALID','EXPIRING','UNVERIFIED'].includes(domain.status));
+    if (!problems.length) {
       alerts.textContent = 'No certificate issues reported.';
       alerts.className = 'empty';
     } else {
       alerts.className = '';
-
       problems.forEach(domain => {
         const item = document.createElement('div');
         item.className = 'alert';
-
         const title = document.createElement('strong');
-        title.textContent = domain.domain + ' — ' + domain.status;
-
+        title.textContent = (domain.domain || 'Unknown') + ' — ' + domain.status;
         const detail = document.createElement('p');
-        detail.textContent =
-          domain.message || 'Review verification results.';
-
+        detail.textContent = domain.message || 'Review verification results.';
         item.appendChild(title);
         item.appendChild(detail);
         alerts.appendChild(item);
       });
     }
-
   } catch (error) {
     connection.textContent = 'Awaiting connection';
     connection.style.color = 'var(--yellow)';
   }
 }
-
 loadDashboard();
 </script>
-
 </body>
 </html>

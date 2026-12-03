@@ -28,8 +28,8 @@ header{position:sticky;top:0;z-index:10;background:rgba(9,10,12,.96);border-bott
 <form class="checker-form" id="domain-form"><input id="domain-input" type="text" inputmode="url" autocomplete="url" placeholder="example.com" aria-label="Domain name" maxlength="253" required><button id="domain-submit" type="submit">Check certificate</button></form><p class="checker-note">Enter the hostname only. Do not include https:// or a page path.</p><p class="checker-message" id="checker-message" role="status" aria-live="polite"></p>
 <div class="checker-result" id="checker-result" aria-live="polite"><span class="checker-badge" id="checker-status">RESULT</span><h3 id="checker-domain"></h3><p id="checker-summary" class="checker-message"></p><div class="checker-grid">
 <div class="checker-metric"><span>Risk level</span><strong id="checker-risk">—</strong></div><div class="checker-metric"><span>Risk score</span><strong id="checker-score">—</strong></div><div class="checker-metric"><span>Certificate expires</span><strong id="checker-expiry">Not supplied</strong></div><div class="checker-metric"><span>Verification source</span><strong id="checker-source">—</strong></div><div class="checker-metric"><span>Specialist rank</span><strong id="checker-rank">Not supplied</strong></div><div class="checker-metric"><span>Checked at</span><strong id="checker-time">—</strong></div></div><p class="checker-note" id="checker-receipt"></p></div></div></div></section>
-<section id="github-discovery"><div class="container"><div class="section-label">Repository intelligence</div><h2 class="section-title">Discover a project's GitHub</h2><p class="section-lead">Enter a public website to find GitHub repositories linked from it and possible matches from GitHub search. Search matches are candidates, not proof of official ownership.</p><div class="checker-panel">
-<form class="checker-form" id="github-form"><input id="github-website" type="url" placeholder="https://tuwa.io" aria-label="Website URL" required><button id="github-submit" type="submit">Find repositories</button></form><p class="checker-message" id="github-message" role="status" aria-live="polite"></p><div id="github-results" aria-live="polite"></div></div></div></section>
+<section id="github-discovery"><div class="container"><div class="section-label">Website intelligence</div><h2 class="section-title">Scan a website</h2><p class="section-lead">Enter a public website once. Cert Sentinel will check its TLS certificate and discover GitHub repositories linked from the site or found through GitHub search.</p><div class="checker-panel">
+<form class="checker-form" id="github-form"><input id="github-website" type="url" placeholder="https://tuwa.io" aria-label="Website URL" required><button id="github-submit" type="submit">Run website checks</button></form><p class="checker-note">Both checks run independently. A failure in one will not prevent the other from returning results.</p><p class="checker-message" id="github-message" role="status" aria-live="polite"></p><div id="combined-tls-result" class="checker-result visible" aria-live="polite"><strong>TLS / SSL certificate check</strong><p class="checker-note">Waiting for a website to scan.</p></div><div id="github-results" aria-live="polite"></div></div></div></section>
 <section id="dashboard"><div class="container"><div class="section-label">Published monitoring</div><div class="dashboard-intro"><div><h2 class="section-title">Monitoring Dashboard</h2><p class="muted">Latest published certificate verification results.</p></div><div class="muted">Connection: <strong id="connection">Awaiting data</strong><br>Last update: <span id="last-scan">Not available</span></div></div>
 <div class="stats"><div class="stat-card"><div class="stat-label">Monitored Domains</div><div class="stat-value" id="total">--</div></div><div class="stat-card"><div class="stat-label">Healthy Certificates</div><div class="stat-value green" id="healthy">--</div></div><div class="stat-card"><div class="stat-label">Expiring Certificates</div><div class="stat-value yellow" id="expiring">--</div></div><div class="stat-card"><div class="stat-label">Invalid Certificates</div><div class="stat-value red" id="invalid">--</div></div></div>
 <div class="stats"><div class="stat-card"><div class="stat-label">Unverified</div><div class="stat-value" id="unverified">--</div></div><div class="stat-card"><div class="stat-label">Critical Risk</div><div class="stat-value red" id="critical">--</div></div><div class="stat-card"><div class="stat-label">High Risk</div><div class="stat-value orange" id="high">--</div></div><div class="stat-card"><div class="stat-value">Telegraph</div><div class="stat-label">Verification Network</div></div></div>
@@ -60,27 +60,54 @@ async function checkDomain(event){
  }catch(error){message.textContent=error.message||'Unable to complete the check.';}finally{button.disabled=false;button.textContent='Check certificate';}
 }
 document.getElementById('domain-form').addEventListener('submit',checkDomain);
+function renderCombinedTls(container,data,host){
+ container.replaceChildren();
+ const heading=document.createElement('strong');heading.textContent='TLS / SSL certificate check';container.appendChild(heading);
+ const status=document.createElement('p');status.className='checker-note';status.textContent='Status: '+(data.status||'UNKNOWN');container.appendChild(status);
+ const summary=document.createElement('p');summary.className='checker-note';summary.textContent=data.message||'No additional details were returned.';container.appendChild(summary);
+ const grid=document.createElement('div');grid.className='checker-grid';
+ const fields=[['Domain',data.domain||host],['Risk level',data.riskLevel??'Not supplied'],['Risk score',data.riskScore??'Not supplied'],['Certificate expires',data.validTo?new Date(data.validTo).toLocaleString():'Not supplied'],['Verification source',data.verificationSource??'Not supplied'],['Checked at',data.checkedAt?new Date(data.checkedAt).toLocaleString():'Not supplied']];
+ fields.forEach(([label,value])=>{const metric=document.createElement('div');metric.className='checker-metric';const name=document.createElement('span');name.textContent=label;const result=document.createElement('strong');result.textContent=String(value);metric.append(name,result);grid.appendChild(metric);});
+ container.appendChild(grid);
+}
 async function discoverGithub(event){
  event.preventDefault();
- const input=document.getElementById('github-website'),button=document.getElementById('github-submit'),message=document.getElementById('github-message'),results=document.getElementById('github-results');
- button.disabled=true;button.textContent='Searching...';message.textContent='Inspecting the website and searching GitHub...';results.replaceChildren();
+ const input=document.getElementById('github-website'),button=document.getElementById('github-submit'),message=document.getElementById('github-message'),results=document.getElementById('github-results'),tls=document.getElementById('combined-tls-result');
+ button.disabled=true;button.textContent='Running checks...';message.textContent='Validating website address...';results.replaceChildren();tls.replaceChildren();
  try{
-  const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'discover-github',website:input.value.trim()})});
-  const data=await response.json();if(!response.ok)throw Error(data.error||'Repository discovery failed.');
-  const summary=document.createElement('p');summary.className='checker-note';summary.textContent=data.pageError?'Website scan note: '+data.pageError:'Website fetched (HTTP '+data.pageStatus+').';results.appendChild(summary);
-  const repos=data.candidates||[];
-  if(!repos.length){const empty=document.createElement('p');empty.className='checker-note';empty.textContent='No public repository could be identified. The project may not publish its source code, or GitHub search may not have found it.';results.appendChild(empty);}
-  repos.forEach(repo=>{
-   const card=document.createElement('div');card.className='checker-metric';
-   const title=document.createElement('strong');title.textContent=repo.fullName||'Possible repository';
-   const evidence=document.createElement('p');evidence.className='checker-note';evidence.textContent=repo.evidence||'Search result — verify ownership.';
-   const details=document.createElement('p');details.className='checker-note';details.textContent=[repo.language||'Language not listed',repo.updatedAt?'Updated '+new Date(repo.updatedAt).toLocaleDateString():'',Number.isFinite(repo.stars)?repo.stars+' stars':''].filter(Boolean).join(' · ');
-   const link=document.createElement('a');link.href=repo.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open repository';link.style.color='var(--accent)';link.style.display='inline-block';link.style.marginTop='8px';
-   card.append(title,evidence,details,link);results.appendChild(card);
-  });
-  const note=document.createElement('p');note.className='checker-note';note.textContent=data.note||'Repository matches should be checked before treating them as official.';results.appendChild(note);
-  message.textContent='Discovery complete. '+repos.length+' candidate(s) found.';
- }catch(error){message.textContent=error.message||'Unable to discover repositories.';}finally{button.disabled=false;button.textContent='Find repositories';}
+  const parsed=new URL(input.value.trim());
+  if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password)throw Error('Enter a valid public http:// or https:// website URL.');
+  const host=parsed.hostname;
+  const tlsHeading=document.createElement('strong');tlsHeading.textContent='TLS / SSL certificate check';tls.appendChild(tlsHeading);
+  const tlsStatus=document.createElement('p');tlsStatus.className='checker-note';tlsStatus.textContent='Checking '+host+'...';tls.appendChild(tlsStatus);
+  const repoStatus=document.createElement('p');repoStatus.className='checker-note';repoStatus.textContent='Inspecting website and searching GitHub...';results.appendChild(repoStatus);
+  message.textContent='Running TLS verification and GitHub discovery in parallel...';
+  const [tlsOutcome,repoOutcome]=await Promise.allSettled([
+   fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({host})}).then(async response=>{const data=await response.json();if(!response.ok)throw Error(data.error||'TLS certificate check failed.');return data;}),
+   fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'discover-github',website:parsed.origin})}).then(async response=>{const data=await response.json();if(!response.ok)throw Error(data.error||'GitHub discovery failed.');return data;})
+  ]);
+  if(tlsOutcome.status==='fulfilled')renderCombinedTls(tls,tlsOutcome.value,host);
+  else{tls.replaceChildren();const heading=document.createElement('strong');heading.textContent='TLS / SSL certificate check';const error=document.createElement('p');error.className='checker-message';error.textContent='Check failed: '+(tlsOutcome.reason?.message||'Unknown error');tls.append(heading,error);}
+  if(repoOutcome.status==='rejected'){results.replaceChildren();const error=document.createElement('p');error.className='checker-message';error.textContent='GitHub discovery failed: '+(repoOutcome.reason?.message||'Unknown error');results.appendChild(error);}
+  else{
+   const data=repoOutcome.value;results.replaceChildren();
+   const summary=document.createElement('p');summary.className='checker-note';summary.textContent=data.pageError?'Website scan note: '+data.pageError:'Website fetched (HTTP '+data.pageStatus+').';results.appendChild(summary);
+   const repos=data.candidates||[];
+   if(!repos.length){const empty=document.createElement('p');empty.className='checker-note';empty.textContent='No public repository could be identified. The project may not publish its source code, or GitHub search may not have found it.';results.appendChild(empty);}
+   repos.forEach(repo=>{
+    const card=document.createElement('div');card.className='checker-metric';
+    const title=document.createElement('strong');title.textContent=repo.fullName||'Possible repository';
+    const evidence=document.createElement('p');evidence.className='checker-note';evidence.textContent=repo.evidence||'Search result — verify ownership.';
+    const details=document.createElement('p');details.className='checker-note';details.textContent=[repo.language||'Language not listed',repo.updatedAt?'Updated '+new Date(repo.updatedAt).toLocaleDateString():'',Number.isFinite(repo.stars)?repo.stars+' stars':''].filter(Boolean).join(' · ');
+    const link=document.createElement('a');link.href=repo.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open repository';link.style.color='var(--accent)';link.style.display='inline-block';link.style.marginTop='8px';
+    card.append(title,evidence,details,link);results.appendChild(card);
+   });
+   const note=document.createElement('p');note.className='checker-note';note.textContent=data.note||'Repository matches should be checked before treating them as official.';results.appendChild(note);
+   const count=document.createElement('p');count.className='checker-note';count.textContent='GitHub discovery: '+repos.length+' candidate(s) found.';results.appendChild(count);
+  }
+  message.textContent='Website scan finished. Review the TLS and GitHub results below.';
+ }catch(error){message.textContent=error.message||'Unable to run website checks.';}
+ finally{button.disabled=false;button.textContent='Run website checks';}
 }
 document.getElementById('github-form').addEventListener('submit',discoverGithub);
 async function loadDashboard(){

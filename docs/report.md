@@ -1,6 +1,6 @@
 # Cert Sentinel - Infrastructure Certificate Intelligence
 
-Generated: 2026-12-10T02:31:57.353Z
+Generated: 2026-12-11T05:26:47.536Z
 
 ## Current scan summary
 
@@ -15,14 +15,14 @@ Generated: 2026-12-10T02:31:57.353Z
 
 | Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Telegraph receipt |
 |---|---|---|---:|---:|---|---|---|
-| github.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xed25fc1607bdca456d52cfed5c3169177530fb9106315593d097f1c5761cc127 |
-| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | not valid |  | 0xdd228c0ccd86b1c0f9679947b6b0ab11c7fb187ba3a508abf9b35a82c8f29165 |
-| google.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x9734a229f9a17a7e8d05655bc468a3a48634676db7e0b2587e8b3c2cbc9a5b91 |
-| cloudflare.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xb0a5e5624281b61ee7665ec650df8e377725f48988c416948e7dc52c0a635c40 |
-| microsoft.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x3814e8ee832179fb4508794730615bdfd98afe8a3d3d8caa0b1e356a00c19aa2 |
-| amazon.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xcd8fb2f63555fdb739a64c0b30b7d2d93be6779a960db378b26d66d139418b17 |
-| binance.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x5778324dde82cc4f6cb872f26c570c52f303425d92492142b2229ed94a5ad769 |
-| ethereum.org | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x8d5c05f14a090369cd5fbbcbac7343072d9890a25793f9ec3a9a917bfffd0e88 |
+| github.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x4ca9a33bcb486e66bf707c7f99aba497fe01f10b850dbbb7ff5417cec0c30964 |
+| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | not valid |  | 0xde5cc08fd8e8b444e47a78054c467b5fe53ed9464eca5577c7ab2fea0cba1f15 |
+| google.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xac0d34e78cd3a647f5b0349a60ca5acd1dfb3ef30305200624997f988c7740ce |
+| cloudflare.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x3d2cce4a869b4516af7274bee4b160ea4b95e4f7da37f3a125acdf29c1e037d1 |
+| microsoft.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x1ae3713424a42f1d9d4891251f263d0853ad602b3c09b2eea2a37f2697932533 |
+| amazon.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x0512e12a093c4a0965c9ac519208c1ce70c0c904a15ba5addded172711115329 |
+| binance.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x003793e3ef322b5f8e6798989b44cc7aa65fd0c5f355a30154885827b733dc97 |
+| ethereum.org | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x101913f9ef5a719349e736163567dfe90a3b555d4aa358f75a9cf81b9b0b2cee |
 
 ## Integration outputs
 

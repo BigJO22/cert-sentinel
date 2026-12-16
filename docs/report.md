@@ -1,6 +1,6 @@
 # Cert Sentinel - Infrastructure Certificate Intelligence
 
-Generated: 2026-12-15T09:35:52.833Z
+Generated: 2026-12-16T05:39:33.033Z
 
 ## Current scan summary
 
@@ -15,14 +15,14 @@ Generated: 2026-12-15T09:35:52.833Z
 
 | Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Telegraph receipt |
 |---|---|---|---:|---:|---|---|---|
-| github.com | OK | LOW | 10 | 43 | 43 day(s) remain (expires Jan 27 23:59:59 2027 GMT). | Sectigo Limited | 0x9e9eb61acc6eb287413b507972a87a1ce466c6f382e85e0ddefa2eb37d272486 |
-| expired.badssl.com | INVALID | CRITICAL | 100 | -4265 | expired | COMODO CA Limited | 0xa82cb205938ad140c469a2650e482894c2a51ddce359db6ae8d7092ace4e3f0f |
-| google.com | OK | LOW | 10 | 68 | 68 day(s) remain (expires Feb 22 08:34:08 2027 GMT). | Google Trust Services | 0x425384558bd7b443fbb85e2ca7747aaf11a1cc8529d22c29f58864a87c365807 |
-| cloudflare.com | OK | LOW | 10 | 48 | 48 day(s) remain (expires Feb  1 23:47:08 2027 GMT). | Google Trust Services | 0x319abb157b1fa41886adc3013d86493ce6215d3aa545b91365f5550b2c8e0a3d |
-| microsoft.com | OK | LOW | 10 | 92 | 92 day(s) remain (expires Mar 17 09:37:14 2027 GMT). | Microsoft Corporation | 0x11a65265854aeac3f2f827cccad3732b14df6457be4099967cc9519495dbb80b |
-| amazon.com | OK | LOW | 10 | 111 | 111 day(s) remain (expires Apr  5 23:59:59 2027 GMT). | DigiCert Inc | 0x27021a600a8de10c8024df0b9b91e5828e77843e8fc8f370e6f9d7e201dc21c6 |
-| binance.com | OK | MEDIUM | 50 | 25 | 25 day(s) remain (expires Jan  9 23:59:59 2027 GMT). | DigiCert Inc | 0xfd7927751f57acdbe2ad18b80a3350828c4a25b59d057f657cc2acd8c646c10b |
-| ethereum.org | OK | LOW | 10 | 41 | 41 day(s) remain (expires Jan 26 08:37:14 2027 GMT). | Google Trust Services | 0xae149660d3e01eff3ba6ecd8a084bc82b291028a8ecbb69c0db60fdce56c90c2 |
+| github.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xda6454c067040c4f3eef372f172e61c3f9b9e2609a4539e578670f83e83d237d |
+| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | not valid |  | 0x21eab5408b63fddcbccec00623338cc9d6fcf5d0f1b0709ebbb0532de1fce8fe |
+| google.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x2867b17361a1b2bc456a4ee3748754d44b693a7cf938801b671c84c8faa8e21b |
+| cloudflare.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x8035e59e4ac383a25867333075597922728bff2ba75ecab8f42aabdbf729011e |
+| microsoft.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xa6e0cb2c95d887ae4477f7de49c462075be0977dce20ec4e9df298cf219a8c50 |
+| amazon.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xf68caf6a4db5040e3486167a163e2eb9b4f941488184ecd1c43e453824dffe13 |
+| binance.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xf5c40daf2da0f57d59021d43f023d4da36aec4b6d63bf21eae6e8fc3b7a7e4fd |
+| ethereum.org | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x7710fb7b383dabfebc6b7524f56ac48d5df838cafcff512faf1fea500c12a175 |
 
 ## Integration outputs
 

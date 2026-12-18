@@ -1,6 +1,6 @@
 # Cert Sentinel - Infrastructure Certificate Intelligence
 
-Generated: 2026-12-18T04:10:56.542Z
+Generated: 2026-12-18T17:28:44.652Z
 
 ## Current scan summary
 
@@ -15,14 +15,14 @@ Generated: 2026-12-18T04:10:56.542Z
 
 | Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Telegraph receipt |
 |---|---|---|---:|---:|---|---|---|
-| github.com | OK | LOW | 10 | 40 | 40 day(s) remain (expires Jan 27 23:59:59 2027 GMT). | Sectigo Limited | 0x74b94ceff0c78c7e01354d127a79aef5df72bc40ec91d039937a11086cb25f18 |
-| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | unreachable |  | 0x25ee69855eb4dca746bd3dbc4ed97ea78df6567c351d66163b41ba2994b77418 |
-| google.com | OK | LOW | 10 | 66 | 66 day(s) remain (expires Feb 22 08:34:08 2027 GMT). | Google Trust Services | 0x1223e714eaf33df5fa0e7d50d2f0931895569cc6bf9fbb5901c91ecd3302a9d3 |
-| cloudflare.com | OK | LOW | 10 | 45 | 45 day(s) remain (expires Feb  1 23:47:08 2027 GMT). | Google Trust Services | 0xdd8e23b98c996ccafb942848897e39f1c3c4d9a1d4483af745b7c0c62ab45708 |
-| microsoft.com | OK | LOW | 10 | 89 | 89 day(s) remain (expires Mar 17 09:37:14 2027 GMT). | Microsoft Corporation | 0x908a1df3581c8166009fad9ad06c3d1f9614c8d26601015c985a402c975755e9 |
-| amazon.com | OK | LOW | 10 | 108 | 108 day(s) remain (expires Apr  5 23:59:59 2027 GMT). | DigiCert Inc | 0x4b8e3c0889ba466895a90b8ae91ae67b44ddaffec5a542748c58dbf5d3622ec6 |
-| binance.com | OK | MEDIUM | 50 | 22 | 22 day(s) remain (expires Jan  9 23:59:59 2027 GMT). | DigiCert Inc | 0xdbcd0a7e13b2a462aa94ae93954fd12c9b9c16f75bd162a33e9525454dddd8b8 |
-| ethereum.org | OK | LOW | 10 | 39 | 39 day(s) remain (expires Jan 26 08:37:14 2027 GMT). | Google Trust Services | 0xbcdb7319fab034748055c2806bd5e90e92060279195dac6b6f95c39045e95f15 |
+| github.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x0eb33a9db67ef547cda962b26ef3e47b5b3c2e03aadc97aae1aa13b3ae3a85c4 |
+| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | not valid |  | 0xdd42073985c7f71050531431746372df44e52a50f7c7f5d53f4d4903b34149eb |
+| google.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x4172c1fcf86c4051561c4374587c52b82bafafac90f9f953926e354a740a445f |
+| cloudflare.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xfbcd69a2b31fd0605b676a81180b0b49056eb45b390ce4d27e2f1a475f034a66 |
+| microsoft.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xa91b090eb458597e9563c043c05bb6b3b92f1a3d3ad019499af1db578683fd68 |
+| amazon.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x66b02f3a680d73f7d4f33686f6fd22a206112a5f2457998fd91db57066a34fc6 |
+| binance.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x098d51bf88b3f85f84c4e8ed35398d1c3f2fca59d0e51b305f4ed4d3ca1d52e1 |
+| ethereum.org | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x03912eb6c019521b530f654b345b1c657ca77e7f892d08dd6fdcf58c43bd8125 |
 
 ## Integration outputs
 

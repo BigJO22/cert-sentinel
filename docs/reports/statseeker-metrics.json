@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T17:28:44.652Z",
+  "generatedAt": "2026-12-19T04:04:50.656Z",
   "source": "Cert Sentinel",
   "integrationStatus": "export-only",
   "metrics": [
@@ -11,7 +11,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-18T17:27:17.973Z",
+      "certificate_last_checked": "2026-12-19T04:03:25.581Z",
       "certificate_issuer": "",
       "verification_source": "telegraph-specialist"
     },
@@ -23,7 +23,7 @@
       "certificate_risk_score": 100,
       "certificate_risk_level": "CRITICAL",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-18T17:27:26.839Z",
+      "certificate_last_checked": "2026-12-19T04:03:33.990Z",
       "certificate_issuer": "",
       "verification_source": "telegraph-specialist"
     },
@@ -35,7 +35,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-18T17:27:35.458Z",
+      "certificate_last_checked": "2026-12-19T04:03:44.570Z",
       "certificate_issuer": "",
       "verification_source": "telegraph-specialist"
     },
@@ -47,7 +47,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-18T17:27:43.630Z",
+      "certificate_last_checked": "2026-12-19T04:03:52.568Z",
       "certificate_issuer": "",
       "verification_source": "telegraph-specialist"
     },
@@ -59,7 +59,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-18T17:27:50.878Z",
+      "certificate_last_checked": "2026-12-19T04:03:59.390Z",
       "certificate_issuer": "",
       "verification_source": "telegraph-specialist"
     },
@@ -71,7 +71,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-18T17:27:57.023Z",
+      "certificate_last_checked": "2026-12-19T04:04:06.466Z",
       "certificate_issuer": "",
       "verification_source": "telegraph-specialist"
     },
@@ -83,7 +83,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-18T17:28:28.854Z",
+      "certificate_last_checked": "2026-12-19T04:04:35.294Z",
       "certificate_issuer": "",
       "verification_source": "telegraph-specialist"
     },
@@ -95,7 +95,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-18T17:28:37.392Z",
+      "certificate_last_checked": "2026-12-19T04:04:43.344Z",
       "certificate_issuer": "",
       "verification_source": "telegraph-specialist"
     }

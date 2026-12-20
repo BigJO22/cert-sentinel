@@ -1,9 +1,9 @@
 domain,certificate_status,certificate_valid,certificate_days_remaining,certificate_risk_score,certificate_risk_level,certificate_expiry_timestamp,certificate_last_checked,certificate_issuer,verification_source
-github.com,OK,1,,,UNKNOWN,,2026-12-20T03:51:24.498Z,,telegraph-specialist
-expired.badssl.com,INVALID,0,,100,CRITICAL,,2026-12-20T03:51:34.392Z,,telegraph-specialist
-google.com,OK,1,,,UNKNOWN,,2026-12-20T03:51:45.863Z,,telegraph-specialist
-cloudflare.com,OK,1,,,UNKNOWN,,2026-12-20T03:51:53.224Z,,telegraph-specialist
-microsoft.com,OK,1,,,UNKNOWN,,2026-12-20T03:52:00.280Z,,telegraph-specialist
-amazon.com,OK,1,,,UNKNOWN,,2026-12-20T03:52:07.554Z,,telegraph-specialist
-binance.com,OK,1,,,UNKNOWN,,2026-12-20T03:52:34.973Z,,telegraph-specialist
-ethereum.org,OK,1,,,UNKNOWN,,2026-12-20T03:52:43.018Z,,telegraph-specialist
+github.com,OK,1,,,UNKNOWN,,2026-12-20T16:54:56.530Z,,telegraph-specialist
+expired.badssl.com,INVALID,0,,100,CRITICAL,,2026-12-20T16:55:06.328Z,,telegraph-specialist
+google.com,OK,1,,,UNKNOWN,,2026-12-20T16:55:13.765Z,,telegraph-specialist
+cloudflare.com,OK,1,,,UNKNOWN,,2026-12-20T16:55:22.334Z,,telegraph-specialist
+microsoft.com,OK,1,,,UNKNOWN,,2026-12-20T16:55:29.690Z,,telegraph-specialist
+amazon.com,OK,1,,,UNKNOWN,,2026-12-20T16:55:37.251Z,,telegraph-specialist
+binance.com,OK,1,,,UNKNOWN,,2026-12-20T16:56:06.880Z,,telegraph-specialist
+ethereum.org,OK,1,,,UNKNOWN,,2026-12-20T16:56:14.353Z,,telegraph-specialist

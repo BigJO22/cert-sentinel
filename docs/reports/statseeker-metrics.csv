@@ -1,9 +1,9 @@
 domain,certificate_status,certificate_valid,certificate_days_remaining,certificate_risk_score,certificate_risk_level,certificate_expiry_timestamp,certificate_last_checked,certificate_issuer,verification_source
-github.com,OK,1,,,UNKNOWN,,2026-12-22T05:44:16.064Z,,telegraph-specialist
-expired.badssl.com,INVALID,0,,100,CRITICAL,,2026-12-22T05:44:27.595Z,,telegraph-specialist
-google.com,OK,1,,,UNKNOWN,,2026-12-22T05:44:38.789Z,,telegraph-specialist
-cloudflare.com,OK,1,,,UNKNOWN,,2026-12-22T05:44:46.870Z,,telegraph-specialist
-microsoft.com,OK,1,,,UNKNOWN,,2026-12-22T05:44:54.365Z,,telegraph-specialist
-amazon.com,OK,1,,,UNKNOWN,,2026-12-22T05:45:02.737Z,,telegraph-specialist
-binance.com,OK,1,,,UNKNOWN,,2026-12-22T05:45:27.747Z,,telegraph-specialist
-ethereum.org,OK,1,,,UNKNOWN,,2026-12-22T05:45:36.496Z,,telegraph-specialist
+github.com,OK,1,36,10,LOW,1801094399,2026-12-22T18:49:31.531Z,Sectigo Limited,telegraph-specialist
+expired.badssl.com,INVALID,0,-4272,100,CRITICAL,1428883199,2026-12-22T18:49:39.380Z,COMODO CA Limited,telegraph-specialist
+google.com,OK,1,61,10,LOW,1803285248,2026-12-22T18:49:46.140Z,Google Trust Services,telegraph-specialist
+cloudflare.com,OK,1,41,10,LOW,1801525628,2026-12-22T18:49:52.268Z,Google Trust Services,telegraph-specialist
+microsoft.com,OK,1,84,10,LOW,1805276234,2026-12-22T18:49:58.297Z,Microsoft Corporation,telegraph-specialist
+amazon.com,OK,1,104,10,LOW,1806969599,2026-12-22T18:50:04.870Z,DigiCert Inc,telegraph-specialist
+binance.com,EXPIRING,1,18,50,MEDIUM,1799539199,2026-12-22T18:50:40.760Z,DigiCert Inc,telegraph-specialist
+ethereum.org,OK,1,34,10,LOW,1800952634,2026-12-22T18:50:47.230Z,Google Trust Services,telegraph-specialist

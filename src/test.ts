@@ -3,6 +3,7 @@ import path from 'node:path';
 import { recordCertificate, getLatestHistory } from './history/tracker.js';
 import { assessCertificateRisk, type CertificateStatus } from './intelligence/risk-engine.js';
 import { toStatseekerMetrics, toStatseekerCsv } from './statseeker/metrics.js';
+import { syncCertificateHistory } from './statekeeper/client.js';
 
 function loadDotEnv(): void {
   const envPath = path.resolve('.env');
@@ -334,6 +335,21 @@ async function main(): Promise<void> {
 
     // Pause between domains to reduce Telegraph rate limiting.
     await sleep(2000);
+  }
+
+  // Sync certificate history separately so StateKeeper failures
+  // never affect certificate scan results or report generation.
+  try {
+    const synced = await syncCertificateHistory();
+
+    if (process.env.STATEKEEPER_URL?.trim()) {
+      console.log(`StateKeeper: ${synced} certificate event(s) synced.`);
+    } else {
+      console.log('StateKeeper URL not configured. Certificate history queued locally.');
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.warn(`StateKeeper sync unavailable. Local history preserved: ${message}`);
   }
 
   mkdirSync('reports', { recursive: true });

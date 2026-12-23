@@ -58,3 +58,7 @@ export function getLatestHistory(): CertificateRecord[] {
   for (const item of loadHistory()) latest.set(item.domain, item);
   return [...latest.values()];
 }
+
+export function getAllHistory(): CertificateRecord[] {
+  return loadHistory();
+}

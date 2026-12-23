@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T18:50:52.727Z",
+  "generatedAt": "2026-12-23T04:58:57.145Z",
   "source": "Cert Sentinel",
   "integrationStatus": "export-only",
   "metrics": [
@@ -7,11 +7,11 @@
       "domain": "github.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 36,
+      "certificate_days_remaining": 35,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1801094399,
-      "certificate_last_checked": "2026-12-22T18:49:31.531Z",
+      "certificate_last_checked": "2026-12-23T04:57:35.942Z",
       "certificate_issuer": "Sectigo Limited",
       "verification_source": "telegraph-specialist"
     },
@@ -19,11 +19,11 @@
       "domain": "expired.badssl.com",
       "certificate_status": "INVALID",
       "certificate_valid": 0,
-      "certificate_days_remaining": -4272,
+      "certificate_days_remaining": -4273,
       "certificate_risk_score": 100,
       "certificate_risk_level": "CRITICAL",
       "certificate_expiry_timestamp": 1428883199,
-      "certificate_last_checked": "2026-12-22T18:49:39.380Z",
+      "certificate_last_checked": "2026-12-23T04:57:43.947Z",
       "certificate_issuer": "COMODO CA Limited",
       "verification_source": "telegraph-specialist"
     },
@@ -35,7 +35,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1803285248,
-      "certificate_last_checked": "2026-12-22T18:49:46.140Z",
+      "certificate_last_checked": "2026-12-23T04:57:51.915Z",
       "certificate_issuer": "Google Trust Services",
       "verification_source": "telegraph-specialist"
     },
@@ -43,11 +43,11 @@
       "domain": "cloudflare.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 41,
+      "certificate_days_remaining": 40,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1801525628,
-      "certificate_last_checked": "2026-12-22T18:49:52.268Z",
+      "certificate_last_checked": "2026-12-23T04:57:58.134Z",
       "certificate_issuer": "Google Trust Services",
       "verification_source": "telegraph-specialist"
     },
@@ -59,7 +59,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1805276234,
-      "certificate_last_checked": "2026-12-22T18:49:58.297Z",
+      "certificate_last_checked": "2026-12-23T04:58:04.240Z",
       "certificate_issuer": "Microsoft Corporation",
       "verification_source": "telegraph-specialist"
     },
@@ -67,11 +67,11 @@
       "domain": "amazon.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 104,
+      "certificate_days_remaining": 103,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1806969599,
-      "certificate_last_checked": "2026-12-22T18:50:04.870Z",
+      "certificate_last_checked": "2026-12-23T04:58:11.398Z",
       "certificate_issuer": "DigiCert Inc",
       "verification_source": "telegraph-specialist"
     },
@@ -79,11 +79,11 @@
       "domain": "binance.com",
       "certificate_status": "EXPIRING",
       "certificate_valid": 1,
-      "certificate_days_remaining": 18,
+      "certificate_days_remaining": 17,
       "certificate_risk_score": 50,
       "certificate_risk_level": "MEDIUM",
       "certificate_expiry_timestamp": 1799539199,
-      "certificate_last_checked": "2026-12-22T18:50:40.760Z",
+      "certificate_last_checked": "2026-12-23T04:58:44.990Z",
       "certificate_issuer": "DigiCert Inc",
       "verification_source": "telegraph-specialist"
     },
@@ -95,7 +95,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1800952634,
-      "certificate_last_checked": "2026-12-22T18:50:47.230Z",
+      "certificate_last_checked": "2026-12-23T04:58:50.493Z",
       "certificate_issuer": "Google Trust Services",
       "verification_source": "telegraph-specialist"
     }

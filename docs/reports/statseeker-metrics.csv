@@ -1,9 +1,9 @@
 domain,certificate_status,certificate_valid,certificate_days_remaining,certificate_risk_score,certificate_risk_level,certificate_expiry_timestamp,certificate_last_checked,certificate_issuer,verification_source
-github.com,OK,1,34,10,LOW,1801094399,2026-12-24T05:03:27.576Z,"C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36",telegraph-specialist
-expired.badssl.com,INVALID,0,-4274,100,CRITICAL,1428883199,2026-12-24T05:03:36.080Z,"C=GB, ST=Greater Manchester, L=Salford, O=COMODO CA Limited, CN=COMODO RSA Domain Validation Secure Server CA",telegraph-specialist
-google.com,OK,1,60,10,LOW,1803285248,2026-12-24T05:03:46.900Z,"C=US, O=Google Trust Services, CN=WR2",telegraph-specialist
-cloudflare.com,OK,1,39,10,LOW,1801525628,2026-12-24T05:03:54.295Z,"C=US, O=Google Trust Services, CN=WE1",telegraph-specialist
-microsoft.com,OK,1,83,10,LOW,1805276234,2026-12-24T05:04:01.596Z,"C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10",telegraph-specialist
-amazon.com,OK,1,102,10,LOW,1806969599,2026-12-24T05:04:09.090Z,"C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1",telegraph-specialist
-binance.com,EXPIRING,1,16,50,MEDIUM,1799539199,2026-12-24T05:04:36.983Z,"C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1",telegraph-specialist
-ethereum.org,OK,1,33,10,LOW,1800952634,2026-12-24T05:04:44.948Z,"C=US, O=Google Trust Services, CN=WE1",telegraph-specialist
+github.com,OK,1,33,10,LOW,1801008000,2026-12-24T18:22:09.521Z,Sectigo Limited,telegraph-specialist
+expired.badssl.com,INVALID,0,-4275,100,CRITICAL,1428796800,2026-12-24T18:22:18.751Z,COMODO CA Limited,telegraph-specialist
+google.com,OK,1,59,10,LOW,1803254400,2026-12-24T18:22:25.782Z,Google Trust Services,telegraph-specialist
+cloudflare.com,OK,1,38,10,LOW,1801440000,2026-12-24T18:22:35.127Z,Google Trust Services,telegraph-specialist
+microsoft.com,OK,1,82,10,LOW,1805241600,2026-12-24T18:22:42.830Z,Microsoft Corporation,telegraph-specialist
+amazon.com,OK,1,101,10,LOW,1806883200,2026-12-24T18:22:51.636Z,DigiCert Inc,telegraph-specialist
+binance.com,OK,1,163,10,LOW,1812240000,2026-12-24T18:23:20.682Z,"DigiCert, Inc.",telegraph-specialist
+ethereum.org,OK,1,32,10,LOW,1800921600,2026-12-24T18:23:28.933Z,Google Trust Services,telegraph-specialist

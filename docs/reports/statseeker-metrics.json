@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:53:47.414Z",
+  "generatedAt": "2026-12-25T18:25:02.505Z",
   "source": "Cert Sentinel",
   "integrationStatus": "export-only",
   "metrics": [
@@ -11,7 +11,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1801094399,
-      "certificate_last_checked": "2026-12-25T04:51:40.284Z",
+      "certificate_last_checked": "2026-12-25T18:23:36.843Z",
       "certificate_issuer": "C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36",
       "verification_source": "telegraph-specialist"
     },
@@ -23,7 +23,7 @@
       "certificate_risk_score": 100,
       "certificate_risk_level": "CRITICAL",
       "certificate_expiry_timestamp": 1428883199,
-      "certificate_last_checked": "2026-12-25T04:51:48.857Z",
+      "certificate_last_checked": "2026-12-25T18:23:45.797Z",
       "certificate_issuer": "C=GB, ST=Greater Manchester, L=Salford, O=COMODO CA Limited, CN=COMODO RSA Domain Validation Secure Server CA",
       "verification_source": "telegraph-specialist"
     },
@@ -31,11 +31,11 @@
       "domain": "google.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 59,
+      "certificate_days_remaining": 58,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1803285248,
-      "certificate_last_checked": "2026-12-25T04:51:59.836Z",
+      "certificate_last_checked": "2026-12-25T18:23:58.056Z",
       "certificate_issuer": "C=US, O=Google Trust Services, CN=WR2",
       "verification_source": "telegraph-specialist"
     },
@@ -47,7 +47,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1801525628,
-      "certificate_last_checked": "2026-12-25T04:52:08.927Z",
+      "certificate_last_checked": "2026-12-25T18:24:06.116Z",
       "certificate_issuer": "C=US, O=Google Trust Services, CN=WE1",
       "verification_source": "telegraph-specialist"
     },
@@ -55,11 +55,11 @@
       "domain": "microsoft.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 82,
+      "certificate_days_remaining": 81,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1805276234,
-      "certificate_last_checked": "2026-12-25T04:52:24.644Z",
+      "certificate_last_checked": "2026-12-25T18:24:13.906Z",
       "certificate_issuer": "C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10",
       "verification_source": "telegraph-specialist"
     },
@@ -71,7 +71,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1806969599,
-      "certificate_last_checked": "2026-12-25T04:52:43.033Z",
+      "certificate_last_checked": "2026-12-25T18:24:21.102Z",
       "certificate_issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1",
       "verification_source": "telegraph-specialist"
     },
@@ -83,7 +83,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1812326399,
-      "certificate_last_checked": "2026-12-25T04:53:03.948Z",
+      "certificate_last_checked": "2026-12-25T18:24:47.568Z",
       "certificate_issuer": "C=US, O=DigiCert, Inc., CN=GeoTrust G5 TLS RSA4096 SHA384 2022 CA1",
       "verification_source": "telegraph-specialist"
     },
@@ -91,11 +91,11 @@
       "domain": "ethereum.org",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 32,
+      "certificate_days_remaining": 31,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1800952634,
-      "certificate_last_checked": "2026-12-25T04:53:25.746Z",
+      "certificate_last_checked": "2026-12-25T18:24:55.022Z",
       "certificate_issuer": "C=US, O=Google Trust Services, CN=WE1",
       "verification_source": "telegraph-specialist"
     }

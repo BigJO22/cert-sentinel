@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:53:47.461Z",
+  "generatedAt": "2026-12-25T18:25:02.561Z",
   "historyAvailable": true,
   "summary": {
     "total": 8,
@@ -38,7 +38,7 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 59,
+      "daysRemaining": 58,
       "validTo": "2027-02-22T08:34:08.000Z",
       "issuer": "C=US, O=Google Trust Services, CN=WR2",
       "verificationSource": "telegraph-specialist",
@@ -60,7 +60,7 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 82,
+      "daysRemaining": 81,
       "validTo": "2027-03-17T09:37:14.000Z",
       "issuer": "C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10",
       "verificationSource": "telegraph-specialist",
@@ -93,7 +93,7 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 32,
+      "daysRemaining": 31,
       "validTo": "2027-01-26T08:37:14.000Z",
       "issuer": "C=US, O=Google Trust Services, CN=WE1",
       "verificationSource": "telegraph-specialist",

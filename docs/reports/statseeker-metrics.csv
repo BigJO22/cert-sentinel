@@ -1,9 +1,9 @@
 domain,certificate_status,certificate_valid,certificate_days_remaining,certificate_risk_score,certificate_risk_level,certificate_expiry_timestamp,certificate_last_checked,certificate_issuer,verification_source
-github.com,OK,1,33,10,LOW,1801094399,2026-12-25T04:51:40.284Z,"C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36",telegraph-specialist
-expired.badssl.com,INVALID,0,-4275,100,CRITICAL,1428883199,2026-12-25T04:51:48.857Z,"C=GB, ST=Greater Manchester, L=Salford, O=COMODO CA Limited, CN=COMODO RSA Domain Validation Secure Server CA",telegraph-specialist
-google.com,OK,1,59,10,LOW,1803285248,2026-12-25T04:51:59.836Z,"C=US, O=Google Trust Services, CN=WR2",telegraph-specialist
-cloudflare.com,OK,1,38,10,LOW,1801525628,2026-12-25T04:52:08.927Z,"C=US, O=Google Trust Services, CN=WE1",telegraph-specialist
-microsoft.com,OK,1,82,10,LOW,1805276234,2026-12-25T04:52:24.644Z,"C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10",telegraph-specialist
-amazon.com,OK,1,101,10,LOW,1806969599,2026-12-25T04:52:43.033Z,"C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1",telegraph-specialist
-binance.com,OK,1,163,10,LOW,1812326399,2026-12-25T04:53:03.948Z,"C=US, O=DigiCert, Inc., CN=GeoTrust G5 TLS RSA4096 SHA384 2022 CA1",telegraph-specialist
-ethereum.org,OK,1,32,10,LOW,1800952634,2026-12-25T04:53:25.746Z,"C=US, O=Google Trust Services, CN=WE1",telegraph-specialist
+github.com,OK,1,33,10,LOW,1801094399,2026-12-25T18:23:36.843Z,"C=GB, O=Sectigo Limited, CN=Sectigo Public Server Authentication CA DV E36",telegraph-specialist
+expired.badssl.com,INVALID,0,-4275,100,CRITICAL,1428883199,2026-12-25T18:23:45.797Z,"C=GB, ST=Greater Manchester, L=Salford, O=COMODO CA Limited, CN=COMODO RSA Domain Validation Secure Server CA",telegraph-specialist
+google.com,OK,1,58,10,LOW,1803285248,2026-12-25T18:23:58.056Z,"C=US, O=Google Trust Services, CN=WR2",telegraph-specialist
+cloudflare.com,OK,1,38,10,LOW,1801525628,2026-12-25T18:24:06.116Z,"C=US, O=Google Trust Services, CN=WE1",telegraph-specialist
+microsoft.com,OK,1,81,10,LOW,1805276234,2026-12-25T18:24:13.906Z,"C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10",telegraph-specialist
+amazon.com,OK,1,101,10,LOW,1806969599,2026-12-25T18:24:21.102Z,"C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1",telegraph-specialist
+binance.com,OK,1,163,10,LOW,1812326399,2026-12-25T18:24:47.568Z,"C=US, O=DigiCert, Inc., CN=GeoTrust G5 TLS RSA4096 SHA384 2022 CA1",telegraph-specialist
+ethereum.org,OK,1,31,10,LOW,1800952634,2026-12-25T18:24:55.022Z,"C=US, O=Google Trust Services, CN=WE1",telegraph-specialist

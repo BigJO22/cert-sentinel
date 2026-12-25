@@ -1,20 +1,29 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { recordCertificate, getLatestHistory } from './history/tracker.js';
 import { assessCertificateRisk, type CertificateStatus } from './intelligence/risk-engine.js';
 import { toStatseekerMetrics, toStatseekerCsv } from './statseeker/metrics.js';
 import { syncCertificateHistory } from './statekeeper/client.js';
+import {
+  askSslVerificationCert,
+  evaluateSslVerificationResponse,
+  getEngineConfig
+} from './engine/client.js';
 
 function loadDotEnv(): void {
   const envPath = path.resolve('.env');
   if (!existsSync(envPath)) return;
 
-  for (const line of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+  const content = readFileSync(envPath, 'utf8').replace(/^\uFEFF/, '');
+  for (const line of content.split(/\r?\n/)) {
     const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-    if (!match || match[1].startsWith('#')) continue;
+    if (!match) continue;
+    const key = match[1].trim();
+    if (!key || key.startsWith('#')) continue;
 
-    const value = match[2].replace(/^(["'])(.*)\1$/, '$2').trim();
-    process.env[match[1]] ??= value;
+    const value = match[2].replace(/^(['"])(.*)\1$/, '$2').trim();
+    process.env[key] ??= value;
   }
 }
 
@@ -33,208 +42,42 @@ function loadDomains(): string[] {
   throw new Error('No domains configured. Add one hostname per line to domains.txt or src/domains.txt.');
 }
 
-interface TelegraphResponse {
-  delivery?: string;
-  served_rank?: number | string;
-  cost_usd_total?: number | string;
-  payments?: Array<{ receipt_hash?: string }>;
-  findings?: { items?: Array<{ name?: string; value?: unknown }> };
-  result?: unknown;
-  [key: string]: unknown;
-}
-
-interface NormalizedResult {
-  delivery?: string;
-  rank?: number | string;
-  cost?: number | string;
-  receipt?: string;
-  findings: Record<string, unknown>;
-}
-
-loadDotEnv();
-
-const API_URL = process.env.ANJOMAN_API_URL?.trim() || 'https://anjoman.ai/api/engine/ask';
-const WARN_DAYS = Number(process.env.WARN_DAYS ?? 21);
-const API_KEY = process.env.ANJOMAN_API_KEY;
-
-const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
-function normalizeResponse(payload: TelegraphResponse): NormalizedResult {
-  const inner = (payload.result && typeof payload.result === 'object'
-    ? payload.result
-    : payload) as TelegraphResponse;
-
-  const rawItems = inner.findings?.items ?? payload.findings?.items ?? [];
-  const findings: Record<string, unknown> = {};
-
-  for (const item of rawItems) {
-    if (item.name) findings[item.name] = item.value;
-  }
-
-  if (inner.result && typeof inner.result === 'object') {
-    Object.assign(findings, inner.result);
-  }
-
-  return {
-    delivery: inner.delivery ?? payload.delivery,
-    rank: inner.served_rank ?? payload.served_rank,
-    cost: inner.cost_usd_total ?? payload.cost_usd_total,
-    receipt: inner.payments?.[0]?.receipt_hash ?? payload.payments?.[0]?.receipt_hash,
-    findings
-  };
-}
-
-async function ask(host: string): Promise<NormalizedResult> {
-  if (!API_KEY) {
-    throw new Error('ANJOMAN_API_KEY is missing. Configure it in .env or GitHub Actions secrets.');
-  }
-
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        intent: 'SSL_VERIFICATION_CERT',
-        params: { host }
-      }),
-      signal: AbortSignal.timeout(30_000)
-    });
-
-    const body = await response.text();
-
-    if (response.status === 429 && attempt < 3) {
-      const retryAfter = Number(response.headers.get('retry-after'));
-      const delay = Number.isFinite(retryAfter) && retryAfter > 0
-        ? retryAfter * 1000
-        : 3000 * (2 ** attempt);
-
-      console.warn(
-        `Telegraph rate limit for ${host}. Retrying in ${Math.ceil(delay / 1000)} seconds...`
-      );
-
-      await sleep(Math.min(delay, 30_000));
-      continue;
-    }
-
-    if (!response.ok) {
-      throw new Error(`Telegraph request failed (HTTP ${response.status}): ${body.slice(0, 300)}`);
-    }
-
-    let payload: TelegraphResponse;
-
-    try {
-      payload = JSON.parse(body) as TelegraphResponse;
-    } catch {
-      throw new Error('Telegraph returned a non-JSON response.');
-    }
-
-    return normalizeResponse(payload);
-  }
-
-  throw new Error(`Telegraph rate limit persisted after retries for ${host}.`);
-}
-
-async function check(host: string): Promise<NormalizedResult> {
-  let last: NormalizedResult | undefined;
-
-  for (let attempt = 0; attempt < 5; attempt++) {
-    last = await ask(host);
-
-    if (last.delivery === 'specialist') return last;
-
-    if (attempt < 4) await sleep(1500);
-  }
-
-  return last ?? { findings: {} };
-}
-
-function isTrue(value: unknown): boolean {
-  return value === true ||
-    (typeof value === 'string' &&
-      ['true', 'yes', '1', 'expired'].includes(value.toLowerCase()));
-}
-
-function isFalse(value: unknown): boolean {
-  return value === false ||
-    (typeof value === 'string' &&
-      ['false', 'no', '0', 'valid'].includes(value.toLowerCase()));
-}
-
-function classify(result: NormalizedResult): {
+export interface CertCheckResult {
   status: CertificateStatus;
   message: string;
-  validTo?: string;
-} {
-  if (result.delivery !== 'specialist') {
+  intent?: string;
+  minerId?: string;
+  minerName?: string;
+  costUsd?: number;
+  signalHash?: string;
+  verificationSource: 'engine-intent' | 'engine-unverified' | 'request-error';
+}
+
+export async function checkHostCertificate(host: string): Promise<CertCheckResult> {
+  try {
+    const askResult = await askSslVerificationCert(host);
+    const evaluation = evaluateSslVerificationResponse(askResult.response, {
+      intent: 'SSL_VERIFICATION_CERT',
+      host
+    });
+    return {
+      status: evaluation.status,
+      message: evaluation.message,
+      intent: evaluation.intent,
+      minerId: evaluation.minerId,
+      minerName: evaluation.minerName,
+      costUsd: evaluation.costUsd,
+      signalHash: evaluation.signalHash,
+      verificationSource: evaluation.status === 'UNVERIFIED' ? 'engine-unverified' : 'engine-intent'
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
     return {
       status: 'UNVERIFIED',
-      message: 'No specialist delivery was confirmed.'
+      message,
+      verificationSource: 'request-error'
     };
   }
-
-  const f = result.findings;
-  const valid = f.valid ?? f.certificate_valid;
-  const expired = isTrue(f.expired);
-  const validTo = typeof f.valid_to === 'string' ? f.valid_to : undefined;
-
-  if (isFalse(valid) || expired) {
-    return {
-      status: 'INVALID',
-      message: String(f.verdict ?? 'Certificate reported invalid or expired.'),
-      ...(validTo ? { validTo } : {})
-    };
-  }
-
-  if (validTo) {
-    const expiry = Date.parse(validTo);
-
-    if (!Number.isFinite(expiry)) {
-      return {
-        status: 'UNVERIFIED',
-        message: 'Verifier supplied an unparseable expiration date.',
-        validTo
-      };
-    }
-
-    const days = Math.floor((expiry - Date.now()) / 86_400_000);
-
-    if (days < 0) {
-      return {
-        status: 'INVALID',
-        message: `Certificate expired ${Math.abs(days)} day(s) ago.`,
-        validTo
-      };
-    }
-
-    if (days <= WARN_DAYS) {
-      return {
-        status: 'EXPIRING',
-        message: `${days} day(s) remain (expires ${validTo}).`,
-        validTo
-      };
-    }
-
-    return {
-      status: 'OK',
-      message: `${days} day(s) remain (expires ${validTo}).`,
-      validTo
-    };
-  }
-
-  if (isTrue(valid)) {
-    return {
-      status: 'OK',
-      message: 'Verifier reports certificate valid; expiry date was not supplied.'
-    };
-  }
-
-  return {
-    status: 'UNVERIFIED',
-    message: 'Specialist response did not contain enough validity information.'
-  };
 }
 
 function markdownCell(value: unknown): string {
@@ -245,17 +88,19 @@ async function main(): Promise<void> {
   loadDotEnv();
 
   const domains = loadDomains();
+  const warnDays = Number(process.env.WARN_DAYS ?? 21);
+  const { url, apiKey } = getEngineConfig(process.env);
 
-  if (!Number.isFinite(WARN_DAYS) || WARN_DAYS < 0) {
+  if (!Number.isFinite(warnDays) || warnDays < 0) {
     throw new Error('WARN_DAYS must be a non-negative number.');
   }
 
-  if (!API_KEY) {
-    throw new Error('ANJOMAN_API_KEY is not configured.');
+  if (!apiKey) {
+    throw new Error('TELEGRAPH_API_KEY is not configured (ANJOMAN_API_KEY is also accepted for compatibility).');
   }
 
   console.log(`\nCERT SENTINEL - ${domains.length} domain(s)`);
-  console.log('Telegraph specialist verification + certificate risk intelligence\n');
+  console.log(`Telegraph Engine intent verification (${url})\n`);
 
   const summary = { OK: 0, EXPIRING: 0, INVALID: 0, UNVERIFIED: 0 };
   const rows: string[] = [];
@@ -263,78 +108,39 @@ async function main(): Promise<void> {
 
   for (const domain of domains) {
     const checkedAt = new Date().toISOString();
+    const result = await checkHostCertificate(domain);
+    const risk = assessCertificateRisk(domain, result.status);
 
-    try {
-      const result = await check(domain);
-      const classification = classify(result);
-      const validTo = classification.validTo;
+    summary[result.status]++;
 
-      const daysRemaining = validTo && Number.isFinite(Date.parse(validTo))
-        ? Math.floor((Date.parse(validTo) - Date.now()) / 86400000)
-        : undefined;
-
-      const risk = assessCertificateRisk(domain, classification.status, validTo);
-
-      summary[classification.status]++;
-
-      const issuer = typeof result.findings.issuer === 'string'
-        ? result.findings.issuer
-        : '';
-
-      const verificationSource = result.delivery === 'specialist'
-        ? 'telegraph-specialist'
-        : 'telegraph-unverified';
-
-      recordCertificate({
-        domain,
-        status: classification.status,
-        checkedAt,
-        validTo,
-        daysRemaining,
-        riskLevel: risk.riskLevel,
-        riskScore: risk.riskScore,
-        issuer,
-        minerRank: result.rank,
-        costUsd: result.cost,
-        receiptHash: result.receipt,
-        verificationSource
-      });
-
-      console.log(`${classification.status.padEnd(10)} ${domain} - ${classification.message}`);
-
-      console.log(
-        `           Risk: ${risk.riskLevel} (${risk.riskScore ?? 'not scored'})`
-      );
-
-      rows.push(
-        `| ${markdownCell(domain)} | ${classification.status} | ${risk.riskLevel} | ${risk.riskScore ?? 'N/A'} | ${daysRemaining ?? 'N/A'} | ${markdownCell(classification.message)} | ${markdownCell(issuer)} | ${result.receipt ?? 'Not returned'} |`
-      );
-
-    } catch (error) {
-      requestErrors++;
-      summary.UNVERIFIED++;
-
-      const message = error instanceof Error ? error.message : String(error);
-      const risk = assessCertificateRisk(domain, 'UNVERIFIED');
-
-      recordCertificate({
-        domain,
-        status: 'UNVERIFIED',
-        checkedAt,
-        riskLevel: risk.riskLevel,
-        riskScore: risk.riskScore,
-        verificationSource: 'request-error'
-      });
-
-      console.error(`UNVERIFIED ${domain} - ${message}`);
-
-      rows.push(
-        `| ${markdownCell(domain)} | UNVERIFIED | UNKNOWN | N/A | N/A | ${markdownCell(message)} | | Not returned |`
-      );
+    if (result.status === 'UNVERIFIED') {
+      requestErrors += result.verificationSource === 'request-error' ? 1 : 0;
     }
 
-    // Pause between domains to reduce Telegraph rate limiting.
-    await sleep(2000);
+    recordCertificate({
+      domain,
+      status: result.status,
+      checkedAt,
+      // SSL_VERIFICATION_CERT schema currently exposes only certificate_valid (boolean).
+      // Expiry/issuer are intentionally unavailable until a verified schema/source provides them.
+      riskLevel: risk.riskLevel,
+      riskScore: risk.riskScore,
+      minerId: result.minerId,
+      minerName: result.minerName,
+      costUsd: result.costUsd,
+      signalHash: result.signalHash,
+      verificationSource: result.verificationSource
+    });
+
+    console.log(`${result.status.padEnd(10)} ${domain} - ${result.message}`);
+    console.log(`           Risk: ${risk.riskLevel} (${risk.riskScore ?? 'not scored'})`);
+
+    rows.push(
+      `| ${markdownCell(domain)} | ${result.status} | ${risk.riskLevel} | ${risk.riskScore ?? 'N/A'} | ${markdownCell('N/A')} | ${markdownCell(result.message)} | ${markdownCell('Unavailable (intent schema)')} | ${markdownCell(result.signalHash ?? result.minerName ?? 'Not returned')} |`
+    );
+
+    // Pause between domains to reduce rate limiting / burst pressure.
+    await new Promise(resolve => setTimeout(resolve, 2000));
   }
 
   // Sync certificate history separately so StateKeeper failures
@@ -388,7 +194,7 @@ async function main(): Promise<void> {
     '',
     '## Domain results',
     '',
-    '| Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Telegraph receipt |',
+    '| Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Engine signal hash / miner |',
     '|---|---|---|---:|---:|---|---|---|',
     ...rows,
     '',
@@ -400,7 +206,8 @@ async function main(): Promise<void> {
     '',
     'Risk scores are Cert Sentinel heuristics, not official Statseeker scores.',
     'UNKNOWN means insufficient verification data, not zero risk.',
-    'Receipt hashes are included only when returned by Telegraph.'
+    'Expiry date, issuer and days remaining are unavailable for the current SSL_VERIFICATION_CERT intent schema (boolean validity only).',
+    'signal_hash is the Engine raw-answer hash (when returned); this app does not independently verify on-chain settlement.'
   ].join('\n');
 
   writeFileSync('report.md', report);
@@ -412,17 +219,23 @@ async function main(): Promise<void> {
 
   console.log('Reports generated successfully.');
 
-  if (requestErrors > 0) {
-    console.error(`SCAN WARNING: ${requestErrors} domain request(s) failed.`);
+  if (requestErrors > 0 || summary.UNVERIFIED > 0 || summary.INVALID > 0 || summary.EXPIRING > 0) {
+    if (requestErrors > 0) {
+      console.error(`SCAN WARNING: ${requestErrors} domain request(s) failed.`);
+    }
     process.exitCode = 1;
   } else {
     console.log('SCAN EXECUTION SUCCESSFUL.');
   }
 }
 
-main().catch(error => {
-  console.error(
-    `Cert Sentinel failed: ${error instanceof Error ? error.message : String(error)}`
-  );
-  process.exitCode = 1;
-});
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (isDirectRun) {
+  main().catch(error => {
+    console.error(
+      `Cert Sentinel failed: ${error instanceof Error ? error.message : String(error)}`
+    );
+    process.exitCode = 1;
+  });
+}

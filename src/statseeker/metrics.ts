@@ -19,6 +19,8 @@ export function toStatseekerMetrics(records: CertificateRecord[]): StatseekerMet
     return {
       domain: record.domain,
       certificate_status: record.status,
+      // Preserve historical meaning: legacy scans marked EXPIRING as valid-but-expiring.
+      // New Engine SSL_VERIFICATION_CERT responses are boolean validity only and do not produce EXPIRING.
       certificate_valid: record.status === 'OK' || record.status === 'EXPIRING' ? 1 : 0,
       certificate_days_remaining: record.daysRemaining ?? null,
       certificate_risk_score: record.riskScore,

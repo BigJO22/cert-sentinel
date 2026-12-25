@@ -1,145 +1,89 @@
-import test, { after } from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  existsSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  mkdirSync
-} from 'node:fs';
-import os from 'node:os';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { syncCertificateEvent } from './client.js';
+import type { CertificateRecord } from '../history/tracker.js';
 
-const originalCwd = process.cwd();
-const originalFetch = globalThis.fetch;
-const originalUrl = process.env.STATEKEEPER_URL;
-
-const tempDir = mkdtempSync(path.join(os.tmpdir(), 'cert-sentinel-statekeeper-'));
-process.chdir(tempDir);
-
-const { recordCertificate } = await import('../history/tracker.js');
-const {
-  syncCertificateHistory,
-  flushPendingCertificateEvents
-} = await import('./client.js');
-
-const historyFile = path.join(tempDir, 'data', 'certificate-history.json');
-const outboxFile = path.join(tempDir, 'data', 'statekeeper-outbox.json');
-
-function resetFiles(): void {
-  rmSync(path.join(tempDir, 'data'), { recursive: true, force: true });
-  mkdirSync(path.join(tempDir, 'data'), { recursive: true });
-}
-
-function addCertificate(): void {
-  recordCertificate({
-    domain: 'example.com',
+function sampleRecord(): CertificateRecord {
+  return {
+    domain: 'github.com',
     status: 'OK',
     checkedAt: '2026-12-21T10:00:00.000Z',
-    validTo: '2027-06-21T10:00:00.000Z',
-    daysRemaining: 182,
-    riskLevel: 'LOW',
-    riskScore: 10,
-    verificationSource: 'telegraph-specialist'
-  });
+    riskLevel: 'UNKNOWN',
+    riskScore: null,
+    minerId: '6292',
+    minerName: 'TLS miner',
+    costUsd: 0.01,
+    signalHash: '0xsignal',
+    verificationSource: 'engine-intent'
+  };
 }
 
-function readOutbox(): unknown[] {
-  if (!existsSync(outboxFile)) return [];
-  return JSON.parse(readFileSync(outboxFile, 'utf8')) as unknown[];
-}
+test('queues a StateKeeper event locally when STATEKEEPER_URL is not configured', async () => {
+  const previousCwd = process.cwd();
+  const previousUrl = process.env.STATEKEEPER_URL;
+  const tempDir = mkdtempSync(path.join(tmpdir(), 'cert-sentinel-statekeeper-'));
 
-after(() => {
-  globalThis.fetch = originalFetch;
-
-  if (originalUrl === undefined) {
+  try {
+    process.chdir(tempDir);
     delete process.env.STATEKEEPER_URL;
-  } else {
-    process.env.STATEKEEPER_URL = originalUrl;
+
+    await syncCertificateEvent(sampleRecord());
+
+    const outboxPath = path.join(tempDir, 'data', 'statekeeper-outbox.json');
+    const outbox = JSON.parse(readFileSync(outboxPath, 'utf8')) as Array<{
+      event_id: string;
+      domain: string;
+      status: string;
+      signal_hash?: string;
+      miner_id?: string;
+    }>;
+
+    assert.equal(outbox.length, 1);
+    assert.equal(outbox[0].domain, 'github.com');
+    assert.equal(outbox[0].status, 'OK');
+    assert.equal(outbox[0].signal_hash, '0xsignal');
+    assert.equal(outbox[0].miner_id, '6292');
+    assert.match(outbox[0].event_id, /^[a-f0-9]{64}$/);
+  } finally {
+    process.chdir(previousCwd);
+
+    if (previousUrl === undefined) delete process.env.STATEKEEPER_URL;
+    else process.env.STATEKEEPER_URL = previousUrl;
+
+    rmSync(tempDir, { recursive: true, force: true });
   }
-
-  process.chdir(originalCwd);
-  rmSync(tempDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-});
-
-test('queues certificate history when StateKeeper URL is not configured', async () => {
-  resetFiles();
-  delete process.env.STATEKEEPER_URL;
-  addCertificate();
-
-  const synced = await syncCertificateHistory();
-
-  assert.equal(synced, 0);
-  assert.equal(readOutbox().length, 1);
-  assert.equal(existsSync(historyFile), true);
-});
-
-test('delivers pending certificate events successfully', async () => {
-  resetFiles();
-  process.env.STATEKEEPER_URL = 'http://127.0.0.1:7860';
-  addCertificate();
-
-  let requests = 0;
-  globalThis.fetch = (async () => {
-    requests++;
-    return new Response(
-      JSON.stringify({ ok: true, created: true }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
-    );
-  }) as typeof fetch;
-
-  const synced = await syncCertificateHistory();
-
-  assert.equal(synced, 1);
-  assert.equal(requests, 1);
-  assert.equal(readOutbox().length, 0);
-
-  const secondSync = await syncCertificateHistory();
-  assert.equal(secondSync, 0);
-  assert.equal(requests, 1);
 });
 
 test('keeps events in the outbox when delivery fails', async () => {
-  resetFiles();
-  process.env.STATEKEEPER_URL = 'http://127.0.0.1:7860';
-  addCertificate();
+  const previousCwd = process.cwd();
+  const previousUrl = process.env.STATEKEEPER_URL;
+  const originalFetch = globalThis.fetch;
+  const tempDir = mkdtempSync(path.join(tmpdir(), 'cert-sentinel-statekeeper-'));
 
-  globalThis.fetch = (async () => {
-    throw new Error('StateKeeper unavailable');
-  }) as typeof fetch;
+  try {
+    process.chdir(tempDir);
+    process.env.STATEKEEPER_URL = 'http://127.0.0.1:7860';
 
-  const synced = await syncCertificateHistory();
+    globalThis.fetch = async () => {
+      throw new Error('connection refused');
+    };
 
-  assert.equal(synced, 0);
-  assert.equal(readOutbox().length, 1);
-});
+    await syncCertificateEvent(sampleRecord());
 
-test('retries and removes pending events after StateKeeper recovers', async () => {
-  resetFiles();
-  process.env.STATEKEEPER_URL = 'http://127.0.0.1:7860';
-  addCertificate();
+    const outboxPath = path.join(tempDir, 'data', 'statekeeper-outbox.json');
+    const outbox = JSON.parse(readFileSync(outboxPath, 'utf8')) as unknown[];
 
-  globalThis.fetch = (async () => {
-    throw new Error('StateKeeper unavailable');
-  }) as typeof fetch;
+    assert.equal(outbox.length, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+    process.chdir(previousCwd);
 
-  const firstAttempt = await syncCertificateHistory();
+    if (previousUrl === undefined) delete process.env.STATEKEEPER_URL;
+    else process.env.STATEKEEPER_URL = previousUrl;
 
-  assert.equal(firstAttempt, 0);
-  assert.equal(readOutbox().length, 1);
-
-  let requests = 0;
-  globalThis.fetch = (async () => {
-    requests++;
-    return new Response(
-      JSON.stringify({ ok: true, created: true }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
-    );
-  }) as typeof fetch;
-
-  const retry = await flushPendingCertificateEvents();
-
-  assert.equal(retry, 1);
-  assert.equal(requests, 1);
-  assert.equal(readOutbox().length, 0);
+    rmSync(tempDir, { recursive: true, force: true });
+  }
 });

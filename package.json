@@ -7,7 +7,7 @@
     "start": "tsx src/test.ts",
     "go": "tsx src/test.ts",
     "scan": "tsx src/test.ts",
-    "test": "tsx --test src/intelligence/risk-engine.test.ts src/statseeker/metrics.test.ts src/statekeeper/client.test.ts"
+    "test": "tsx --test src/engine/client.test.ts src/intelligence/risk-engine.test.ts src/statseeker/metrics.test.ts src/statekeeper/client.test.ts"
   },
   "keywords": [
     "ssl",

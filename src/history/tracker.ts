@@ -11,10 +11,18 @@ export interface CertificateRecord {
   riskLevel: RiskLevel;
   riskScore: number | null;
   issuer?: string;
-  minerRank?: number | string;
+  minerRank?: number | string; // legacy field retained for backward-compatible history records
+  minerId?: string;
+  minerName?: string;
   costUsd?: number | string;
-  receiptHash?: string;
-  verificationSource: 'telegraph-specialist' | 'telegraph-unverified' | 'request-error';
+  signalHash?: string;
+  receiptHash?: string; // legacy field retained for backward-compatible history records
+  verificationSource:
+    | 'engine-intent'
+    | 'engine-unverified'
+    | 'request-error'
+    | 'telegraph-specialist'
+    | 'telegraph-unverified';
 }
 
 export interface HistoryEntry extends CertificateRecord {

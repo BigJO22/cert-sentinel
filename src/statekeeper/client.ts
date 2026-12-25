@@ -19,15 +19,26 @@ interface StateKeeperEvent {
   risk_level: string;
   risk_score: number | null;
   issuer?: string;
-  miner_rank?: string;
+  miner_id?: string;
+  miner_name?: string;
+  miner_rank?: string; // legacy compatibility
   cost_usd?: number | string;
-  receipt_hash?: string;
+  signal_hash?: string;
+  receipt_hash?: string; // legacy compatibility
   verification_source: string;
 }
 
-const DATA_DIR = path.resolve('data');
-const OUTBOX_FILE = path.join(DATA_DIR, 'statekeeper-outbox.json');
-const SYNCED_FILE = path.join(DATA_DIR, 'statekeeper-synced.json');
+function dataDir(): string {
+  return path.resolve('data');
+}
+
+function outboxFile(): string {
+  return path.join(dataDir(), 'statekeeper-outbox.json');
+}
+
+function syncedFile(): string {
+  return path.join(dataDir(), 'statekeeper-synced.json');
+}
 
 function eventId(record: CertificateRecord): string {
   return createHash('sha256')
@@ -46,19 +57,21 @@ function toStateKeeperEvent(record: CertificateRecord): StateKeeperEvent {
     risk_level: record.riskLevel,
     risk_score: record.riskScore,
     issuer: record.issuer,
-    miner_rank: record.minerRank === undefined
-      ? undefined
-      : String(record.minerRank),
+    miner_id: record.minerId ?? (record.minerRank === undefined ? undefined : String(record.minerRank)),
+    miner_name: record.minerName,
+    miner_rank: record.minerRank === undefined ? record.minerId : String(record.minerRank),
     cost_usd: record.costUsd,
+    signal_hash: record.signalHash,
     receipt_hash: record.receiptHash,
     verification_source: record.verificationSource
   };
 }
 
 function loadOutbox(): StateKeeperEvent[] {
-  if (!existsSync(OUTBOX_FILE)) return [];
+  const file = outboxFile();
+  if (!existsSync(file)) return [];
 
-  const parsed: unknown = JSON.parse(readFileSync(OUTBOX_FILE, 'utf8'));
+  const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
 
   if (!Array.isArray(parsed)) {
     throw new Error('StateKeeper outbox must contain a JSON array.');
@@ -68,9 +81,11 @@ function loadOutbox(): StateKeeperEvent[] {
 }
 
 function saveOutbox(events: StateKeeperEvent[]): void {
-  mkdirSync(DATA_DIR, { recursive: true });
+  const dir = dataDir();
+  const file = outboxFile();
+  mkdirSync(dir, { recursive: true });
 
-  const temporaryFile = `${OUTBOX_FILE}.tmp`;
+  const temporaryFile = `${file}.tmp`;
 
   writeFileSync(
     temporaryFile,
@@ -78,13 +93,14 @@ function saveOutbox(events: StateKeeperEvent[]): void {
     'utf8'
   );
 
-  renameSync(temporaryFile, OUTBOX_FILE);
+  renameSync(temporaryFile, file);
 }
 
 function loadSyncedIds(): Set<string> {
-  if (!existsSync(SYNCED_FILE)) return new Set();
+  const file = syncedFile();
+  if (!existsSync(file)) return new Set();
 
-  const parsed: unknown = JSON.parse(readFileSync(SYNCED_FILE, 'utf8'));
+  const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
 
   if (!Array.isArray(parsed) || parsed.some(id => typeof id !== 'string')) {
     throw new Error('StateKeeper acknowledgement file must contain a string array.');
@@ -94,9 +110,11 @@ function loadSyncedIds(): Set<string> {
 }
 
 function saveSyncedIds(ids: Set<string>): void {
-  mkdirSync(DATA_DIR, { recursive: true });
+  const dir = dataDir();
+  const file = syncedFile();
+  mkdirSync(dir, { recursive: true });
 
-  const temporaryFile = `${SYNCED_FILE}.tmp`;
+  const temporaryFile = `${file}.tmp`;
 
   writeFileSync(
     temporaryFile,
@@ -104,7 +122,7 @@ function saveSyncedIds(ids: Set<string>): void {
     'utf8'
   );
 
-  renameSync(temporaryFile, SYNCED_FILE);
+  renameSync(temporaryFile, file);
 }
 
 export async function flushPendingCertificateEvents(): Promise<number> {
@@ -184,7 +202,6 @@ export async function syncCertificateEvent(
 
   await flushPendingCertificateEvents();
 }
-
 
 export async function syncCertificateHistory(): Promise<number> {
   const history = getAllHistory();

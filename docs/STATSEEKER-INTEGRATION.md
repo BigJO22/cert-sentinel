@@ -1,40 +1,88 @@
-# Statseeker integration: current implementation and deployment path
+# Statseeker Integration (Compatibility-First)
 
-## What Cert Sentinel provides now
+## Current Status
 
-After each scan, Cert Sentinel exports the latest per-domain certificate state to:
+- **Implemented now:** Statseeker-oriented JSON and CSV metric exports generated from the latest Cert Sentinel scan results.
+- **Not yet verified:** native ingestion into a live Statseeker instance.
+- **Current live verification source:** Anjoman/Telegraph Engine API intent `SSL_VERIFICATION_CERT` (boolean `certificate_valid` only in the verified schema).
+
+This repository intentionally does **not** claim a live Statseeker write or a deployment-specific Statseeker REST ingest endpoint that has not been tested.
+
+## Why "Export-Only" Right Now
+
+Statseeker's public documentation confirms:
+
+- Statseeker exposes a RESTful API and the available resources can vary by Statseeker version.
+- Custom Data Types (CDTs) let Statseeker store user-defined data, but CDTs are populated/extended via Statseeker's collection mechanisms and deployment-specific configuration.
+- Practical ingestion patterns differ by deployment (for example: API-assisted custom collection, SNMP exec/local scripts, or an integration/collector service).
+
+Because of that, hardcoding a fictional "push to Statseeker" endpoint would be misleading.
+
+## What Cert Sentinel Exports
+
+Generated after each scan:
 
 - `reports/statseeker-metrics.json`
 - `reports/statseeker-metrics.csv`
 
-The exported fields include domain, certificate status, valid flag, days remaining, Cert Sentinel risk score/level, expiry timestamp, last-check timestamp, issuer, and verification source. These are integration-ready data files for a middleware/custom collector and for review during a Statseeker integration project.
+Each record contains the latest known state per domain (or the current scan result for domains seen in the run), including:
 
-## Important: export is not native ingestion
+- `domain`
+- `certificate_status`
+- `certificate_valid` (`1` = valid, `0` = invalid/unverified)
+- `certificate_days_remaining` (nullable; currently unavailable for `SSL_VERIFICATION_CERT` schema)
+- `certificate_risk_score` (nullable)
+- `certificate_risk_level`
+- `certificate_expiry_timestamp` (nullable Unix seconds)
+- `certificate_last_checked`
+- `certificate_issuer` (currently unavailable for `SSL_VERIFICATION_CERT` schema)
+- `verification_source`
 
-This repository does **not** claim to write arbitrary metrics directly into a Statseeker server. Statseeker's documented REST API exposes resources for configuration and time-series data, but the exact resources available vary by deployment and installed Custom Data Type (CDT) packages. Statseeker documents CDTs as packages that extend the data its polling process can collect; customers can request a CDT package from Statseeker.
+## Recommended Production Integration Paths (Choose One)
 
-A production-native integration therefore needs a Statseeker instance/version and a supported ingestion design, likely a deployment-specific CDT or an approved integration service. Do not configure a guessed REST endpoint or claim that CSV upload creates time-series metrics.
+### Option A (Preferred when available): Statseeker-side collector / custom collection
+- A Statseeker-side script or collector reads Cert Sentinel's JSON/CSV export (or a local HTTP endpoint you expose internally).
+- The collector maps fields into a CDT or custom collection entity in Statseeker.
+- This keeps Statseeker-specific configuration in Statseeker, where it belongs.
 
-## Recommended production path
+### Option B: Small integration service (middleware)
+- A small internal service reads `reports/statseeker-metrics.json` after each scan.
+- It translates Cert Sentinel fields into the exact Statseeker API/CDT format for your deployment/version.
+- Use this when your Statseeker environment has a supported write path for the target custom dataset.
 
-1. Run Cert Sentinel on a host that can reach the domains and the Telegraph gateway.
-2. Deliver the JSON/CSV export to a controlled integration host or agreed file-transfer location.
-3. Work with the Statseeker administrator/Statseeker support to select or develop a supported CDT/collector for these certificate metrics.
-4. Map the exported fields to the data model and polling/reporting requirements agreed for that Statseeker deployment.
-5. Validate the data in a real Statseeker instance and capture evidence (version, collector/CDT, sample domain, timestamps, and dashboard/report).
+### Option C: File-based handoff (manual or scheduled import process)
+- Use the CSV/JSON exports as the handoff artifact for an operator-managed import/integration workflow.
 
-## Metric semantics
+## Suggested CDT / Field Mapping (Example)
 
-- `certificate_valid`: 1 for `OK` or `EXPIRING`, otherwise 0. `UNVERIFIED` is not proof of invalidity; use `certificate_status` and `verification_source` to distinguish it.
-- `certificate_days_remaining`: integer days where the verifier supplied a parseable expiry date; otherwise blank/null.
-- `certificate_risk_score`: Cert Sentinel heuristic, 0–100, or null when not quantifiable.
-- `certificate_risk_level`: LOW, MEDIUM, HIGH, CRITICAL, or UNKNOWN.
-- `certificate_expiry_timestamp`: Unix timestamp in seconds, or null.
+> Example only. Confirm the actual CDT object/field names in the target Statseeker deployment before implementation.
 
-Risk thresholds are project-defined, not Statseeker defaults. The exporter contains the latest recorded result for each domain; the append-only history remains in `data/certificate-history.json`.
+| Cert Sentinel export field | Suggested Statseeker CDT field | Type | Notes |
+|---|---|---|---|
+| `domain` | `cert_domain` | string | Primary entity key / label |
+| `certificate_status` | `cert_status` | string | `OK/EXPIRING/INVALID/UNVERIFIED` |
+| `certificate_valid` | `cert_valid` | integer/boolean | `1/0` |
+| `certificate_days_remaining` | `cert_days_remaining` | integer (nullable) | Null when expiry unknown |
+| `certificate_risk_score` | `cert_risk_score` | integer (nullable) | Project-defined heuristic |
+| `certificate_risk_level` | `cert_risk_level` | string | `LOW/MEDIUM/HIGH/CRITICAL/UNKNOWN` |
+| `certificate_expiry_timestamp` | `cert_expiry_ts` | epoch seconds (nullable) | Useful for time-based alerts |
+| `certificate_last_checked` | `cert_last_checked` | timestamp/string | Scan timestamp |
+| `certificate_issuer` | `cert_issuer` | string | May be unavailable |
+| `verification_source` | `cert_verification_source` | string | e.g. `engine-intent` |
 
-## Official references
+## What Is Needed Before Native Push Integration
 
-- Statseeker REST API: https://docs.statseeker.com/api/restful-api-latest/
-- Statseeker Custom Data Types: https://docs.statseeker.com/administration/custom-data-types/
+1. Target Statseeker version and API docs for that version.
+2. Confirmation of the supported write/ingest method for custom certificate metrics in that deployment.
+3. CDT schema (object name + field names/types) agreed with the Statseeker admin/team.
+4. Auth method (token/user/service account) and network placement.
+5. Error handling/retry/idempotency rules for re-scans.
+
+## Evidence / References
+
+- Statseeker API overview: https://docs.statseeker.com/api/
+- Statseeker API reference (v5.6.4 example): https://docs.statseeker.com/api/v5.6.4/
+- Statseeker CDTs overview: https://docs.statseeker.com/cdt/
+- Statseeker REST API + CDT getting started (example): https://statseeker.freshdesk.com/support/solutions/articles/7000062397-restful-api-and-custom-data-types
 - Anjoman Engine request contract: https://anjoman.ai/docs/using/engine-ask
+- Anjoman API key usage (Engine ask): https://anjoman.ai/docs/using/api-keys

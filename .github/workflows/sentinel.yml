@@ -31,12 +31,16 @@ jobs:
         continue-on-error: true
         run: npm run scan
         env:
+          TELEGRAPH_API_KEY: ${{ secrets.TELEGRAPH_API_KEY }}
+          TELEGRAPH_API_URL: ${{ vars.TELEGRAPH_API_URL }}
+          # Legacy names accepted for compatibility:
           ANJOMAN_API_KEY: ${{ secrets.ANJOMAN_API_KEY }}
           ANJOMAN_API_URL: ${{ vars.ANJOMAN_API_URL }}
-          WARN_DAYS: '21'
+          WARN_DAYS: ${{ vars.WARN_DAYS || '21' }}
 
       - name: Generate dashboard data
-        if: steps.scan.outcome == 'success'
+        id: dashboard
+        if: always() && steps.scan.outcome != 'skipped' && hashFiles('data/certificate-history.json') != ''
         run: |
           mkdir -p docs/reports
 
@@ -46,6 +50,10 @@ jobs:
           const history = JSON.parse(
             fs.readFileSync('data/certificate-history.json', 'utf8')
           );
+
+          if (!Array.isArray(history) || history.length === 0) {
+            throw new Error('No usable certificate history. Existing dashboard preserved.');
+          }
 
           const latest = new Map();
 
@@ -110,12 +118,12 @@ jobs:
           console.log('Dashboard data generated for', domains.length, 'domains.');
           NODE
 
-          cp report.md docs/report.md
-          cp reports/statseeker-metrics.json docs/reports/
-          cp reports/statseeker-metrics.csv docs/reports/
+          if [ -f report.md ]; then cp report.md docs/report.md; fi
+          if [ -f reports/statseeker-metrics.json ]; then cp reports/statseeker-metrics.json docs/reports/; fi
+          if [ -f reports/statseeker-metrics.csv ]; then cp reports/statseeker-metrics.csv docs/reports/; fi
 
       - name: Publish dashboard updates
-        if: steps.scan.outcome == 'success'
+        if: always() && steps.dashboard.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -145,7 +153,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Report scan failure
-        if: steps.scan.outcome == 'failure'
+        if: always() && steps.scan.outcome == 'failure'
         run: |
           echo "Cert Sentinel encountered request errors."
           exit 1

@@ -1,6 +1,6 @@
 # Cert Sentinel - Infrastructure Certificate Intelligence
 
-Generated: 2026-12-28T05:00:14.999Z
+Generated: 2026-12-28T22:02:19.285Z
 
 ## Current scan summary
 
@@ -15,14 +15,14 @@ Generated: 2026-12-28T05:00:14.999Z
 
 | Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Telegraph receipt |
 |---|---|---|---:|---:|---|---|---|
-| github.com | OK | LOW | 10 | 87 | 87 day(s) remain (expires 2027-03-26T00:16:15.000Z). | C=US, O=Let's Encrypt, CN=YE2 | 0xaea0458af358dd318f692745a753891a1f99c5a1b9b587f1797d1b7ee50c2daf |
-| expired.badssl.com | INVALID | CRITICAL | 100 | -4278 | expired | C=GB, ST=Greater Manchester, L=Salford, O=COMODO CA Limited, CN=COMODO RSA Domain Validation Secure Server CA | 0xa5c7d734023868f6f3090e230d8a482e0654376e7b94ba48b65ccfc60bd71c4c |
-| google.com | OK | LOW | 10 | 56 | 56 day(s) remain (expires 2027-02-22T08:34:08.000Z). | C=US, O=Google Trust Services, CN=WR2 | 0x3cd66382ed5cf5441f7727034c910dc0ed97b13567497c0cd4003cafb7f93e3f |
-| cloudflare.com | OK | LOW | 10 | 35 | 35 day(s) remain (expires 2027-02-01T23:47:08.000Z). | C=US, O=Google Trust Services, CN=WE1 | 0xfb1d692f79d8a0f69a0b44f0b7622b3100c9f604d65ff04d5a7f6402d11c83bd |
-| microsoft.com | OK | LOW | 10 | 79 | 79 day(s) remain (expires 2027-03-17T09:37:14.000Z). | C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10 | 0x4f9a8ca1c470c785e03d46a214e8d9b7f5a0c1450f2fb6331cb206f3dd8f7333 |
-| amazon.com | OK | LOW | 10 | 98 | 98 day(s) remain (expires 2027-04-05T23:59:59.000Z). | C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1 | 0x299f89e2d1bf8ec177d3abd8fc6b08f8ea1da636f829a77aa76bc5aab305c142 |
-| binance.com | OK | LOW | 10 | 160 | 160 day(s) remain (expires 2027-06-06T23:59:59.000Z). | C=US, O=DigiCert, Inc., CN=GeoTrust G5 TLS RSA4096 SHA384 2022 CA1 | 0x6d3726af05132a34fa9e3f6a35f9c8aa20618bf5f44faffe22550982d1d0f12e |
-| ethereum.org | OK | LOW | 10 | 58 | 58 day(s) remain (expires 2027-02-24T06:52:58.000Z). | C=US, O=Google Trust Services, CN=WE6 | 0xb83f6cfda8b48c1606bf38b5b0c9de0b6c6160193c95cc1908fe09b5b8bc7381 |
+| github.com | OK | LOW | 10 | 89 | 89 day(s) remain (expires 2027-03-27T23:42:09.000Z). | C=US, O=Let's Encrypt, CN=YE2 | 0xf4de813f847bd87de29017973ea77e60a70735a1f10cbaf88596310edd27525f |
+| expired.badssl.com | INVALID | CRITICAL | 100 | -4278 | expired | C=GB, ST=Greater Manchester, L=Salford, O=COMODO CA Limited, CN=COMODO RSA Domain Validation Secure Server CA | 0x14dffa91a9e07ad58f8f99a64063a23fbc9dad880d767936aa4ccce0a1150c7a |
+| google.com | OK | LOW | 10 | 55 | 55 day(s) remain (expires 2027-02-22T08:34:08.000Z). | C=US, O=Google Trust Services, CN=WR2 | 0x9a76b85b44bb0eefaba02d456d40265f5f2f7da2e926f71c84e830a37934bf82 |
+| cloudflare.com | OK | LOW | 10 | 35 | 35 day(s) remain (expires 2027-02-01T23:47:08.000Z). | C=US, O=Google Trust Services, CN=WE1 | 0x5dec6b9a3a2dc41728806918452f3beda4e0d9e4c0431f3bb0bf05d935ab95a2 |
+| microsoft.com | OK | LOW | 10 | 78 | 78 day(s) remain (expires 2027-03-17T09:37:14.000Z). | C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10 | 0x6da2ed47ab25c9a6e17f63f9a7a82de9594ef34e8ebd9755d0fa6c7c9ca1e729 |
+| amazon.com | OK | LOW | 10 | 98 | 98 day(s) remain (expires 2027-04-05T23:59:59.000Z). | C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1 | 0x35549f981c97399abc75714254f645fdf4205be560b96e32cc732d0f1c129d14 |
+| binance.com | OK | LOW | 10 | 160 | 160 day(s) remain (expires 2027-06-06T23:59:59.000Z). | C=US, O=DigiCert, Inc., CN=GeoTrust G5 TLS RSA4096 SHA384 2022 CA1 | 0xfe218f099ba02bff055c2c7cb13545fecbb4897850069985fee6096767dc25c6 |
+| ethereum.org | OK | LOW | 10 | 57 | 57 day(s) remain (expires 2027-02-24T06:52:58.000Z). | C=US, O=Google Trust Services, CN=WE6 | 0x03ef14d7d996cec95e46e57b9b52eec7819de6d4daf3e6f91d6fbc949b1b2d27 |
 
 ## Integration outputs
 

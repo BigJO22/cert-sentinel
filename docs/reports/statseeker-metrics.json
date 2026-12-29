@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:02:19.284Z",
+  "generatedAt": "2026-12-29T06:06:52.272Z",
   "source": "Cert Sentinel",
   "integrationStatus": "export-only",
   "metrics": [
@@ -7,11 +7,11 @@
       "domain": "github.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 89,
+      "certificate_days_remaining": 88,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1806190929,
-      "certificate_last_checked": "2026-12-28T22:00:51.088Z",
+      "certificate_last_checked": "2026-12-29T06:05:22.995Z",
       "certificate_issuer": "C=US, O=Let's Encrypt, CN=YE2",
       "verification_source": "telegraph-specialist"
     },
@@ -19,11 +19,11 @@
       "domain": "expired.badssl.com",
       "certificate_status": "INVALID",
       "certificate_valid": 0,
-      "certificate_days_remaining": -4278,
+      "certificate_days_remaining": -4279,
       "certificate_risk_score": 100,
       "certificate_risk_level": "CRITICAL",
       "certificate_expiry_timestamp": 1428883199,
-      "certificate_last_checked": "2026-12-28T22:01:08.734Z",
+      "certificate_last_checked": "2026-12-29T06:05:33.325Z",
       "certificate_issuer": "C=GB, ST=Greater Manchester, L=Salford, O=COMODO CA Limited, CN=COMODO RSA Domain Validation Secure Server CA",
       "verification_source": "telegraph-specialist"
     },
@@ -35,7 +35,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1803285248,
-      "certificate_last_checked": "2026-12-28T22:01:21.988Z",
+      "certificate_last_checked": "2026-12-29T06:05:46.360Z",
       "certificate_issuer": "C=US, O=Google Trust Services, CN=WR2",
       "verification_source": "telegraph-specialist"
     },
@@ -43,11 +43,11 @@
       "domain": "cloudflare.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 35,
+      "certificate_days_remaining": 34,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1801525628,
-      "certificate_last_checked": "2026-12-28T22:01:30.737Z",
+      "certificate_last_checked": "2026-12-29T06:05:53.821Z",
       "certificate_issuer": "C=US, O=Google Trust Services, CN=WE1",
       "verification_source": "telegraph-specialist"
     },
@@ -59,7 +59,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1805276234,
-      "certificate_last_checked": "2026-12-28T22:01:46.152Z",
+      "certificate_last_checked": "2026-12-29T06:06:00.508Z",
       "certificate_issuer": "C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10",
       "verification_source": "telegraph-specialist"
     },
@@ -67,11 +67,11 @@
       "domain": "amazon.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 98,
+      "certificate_days_remaining": 97,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1806969599,
-      "certificate_last_checked": "2026-12-28T22:01:54.268Z",
+      "certificate_last_checked": "2026-12-29T06:06:12.221Z",
       "certificate_issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1",
       "verification_source": "telegraph-specialist"
     },
@@ -79,11 +79,11 @@
       "domain": "binance.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 160,
+      "certificate_days_remaining": 159,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1812326399,
-      "certificate_last_checked": "2026-12-28T22:02:04.842Z",
+      "certificate_last_checked": "2026-12-29T06:06:34.095Z",
       "certificate_issuer": "C=US, O=DigiCert, Inc., CN=GeoTrust G5 TLS RSA4096 SHA384 2022 CA1",
       "verification_source": "telegraph-specialist"
     },
@@ -95,7 +95,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1803451978,
-      "certificate_last_checked": "2026-12-28T22:02:11.900Z",
+      "certificate_last_checked": "2026-12-29T06:06:43.047Z",
       "certificate_issuer": "C=US, O=Google Trust Services, CN=WE6",
       "verification_source": "telegraph-specialist"
     }

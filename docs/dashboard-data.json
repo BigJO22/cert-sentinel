@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T05:12:23.945Z",
+  "generatedAt": "2026-12-30T19:08:04.599Z",
   "historyAvailable": true,
   "summary": {
     "total": 8,
@@ -38,7 +38,7 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 54,
+      "daysRemaining": 53,
       "validTo": "Feb 22 08:34:08 2027 GMT",
       "issuer": "Google Trust Services",
       "verificationSource": "telegraph-specialist",
@@ -60,7 +60,7 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 77,
+      "daysRemaining": 76,
       "validTo": "Mar 17 09:37:14 2027 GMT",
       "issuer": "Microsoft Corporation",
       "verificationSource": "telegraph-specialist",
@@ -93,7 +93,7 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 56,
+      "daysRemaining": 55,
       "validTo": "Feb 24 06:52:58 2027 GMT",
       "issuer": "Google Trust Services",
       "verificationSource": "telegraph-specialist",

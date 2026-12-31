@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T05:15:47.421Z",
+  "generatedAt": "2026-12-31T19:35:58.606Z",
   "source": "Cert Sentinel",
   "integrationStatus": "export-only",
   "metrics": [
@@ -11,7 +11,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1806190929,
-      "certificate_last_checked": "2026-12-31T05:14:12.645Z",
+      "certificate_last_checked": "2026-12-31T19:34:22.093Z",
       "certificate_issuer": "Let's Encrypt",
       "verification_source": "telegraph-specialist"
     },
@@ -23,7 +23,7 @@
       "certificate_risk_score": 100,
       "certificate_risk_level": "CRITICAL",
       "certificate_expiry_timestamp": 1428883199,
-      "certificate_last_checked": "2026-12-31T05:14:24.754Z",
+      "certificate_last_checked": "2026-12-31T19:34:34.625Z",
       "certificate_issuer": "COMODO CA Limited",
       "verification_source": "telegraph-specialist"
     },
@@ -31,11 +31,11 @@
       "domain": "google.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 53,
+      "certificate_days_remaining": 52,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1803285248,
-      "certificate_last_checked": "2026-12-31T05:14:37.431Z",
+      "certificate_last_checked": "2026-12-31T19:34:44.960Z",
       "certificate_issuer": "Google Trust Services",
       "verification_source": "telegraph-specialist"
     },
@@ -47,7 +47,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1801525628,
-      "certificate_last_checked": "2026-12-31T05:14:48.499Z",
+      "certificate_last_checked": "2026-12-31T19:34:55.383Z",
       "certificate_issuer": "Google Trust Services",
       "verification_source": "telegraph-specialist"
     },
@@ -55,11 +55,11 @@
       "domain": "microsoft.com",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 76,
+      "certificate_days_remaining": 75,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1805276234,
-      "certificate_last_checked": "2026-12-31T05:14:59.853Z",
+      "certificate_last_checked": "2026-12-31T19:35:06.680Z",
       "certificate_issuer": "Microsoft Corporation",
       "verification_source": "telegraph-specialist"
     },
@@ -71,7 +71,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1806969599,
-      "certificate_last_checked": "2026-12-31T05:15:11.448Z",
+      "certificate_last_checked": "2026-12-31T19:35:18.111Z",
       "certificate_issuer": "DigiCert Inc",
       "verification_source": "telegraph-specialist"
     },
@@ -83,7 +83,7 @@
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1812326399,
-      "certificate_last_checked": "2026-12-31T05:15:24.945Z",
+      "certificate_last_checked": "2026-12-31T19:35:34.761Z",
       "certificate_issuer": "DigiCert, Inc.",
       "verification_source": "telegraph-specialist"
     },
@@ -91,11 +91,11 @@
       "domain": "ethereum.org",
       "certificate_status": "OK",
       "certificate_valid": 1,
-      "certificate_days_remaining": 55,
+      "certificate_days_remaining": 54,
       "certificate_risk_score": 10,
       "certificate_risk_level": "LOW",
       "certificate_expiry_timestamp": 1803451978,
-      "certificate_last_checked": "2026-12-31T05:15:36.563Z",
+      "certificate_last_checked": "2026-12-31T19:35:46.910Z",
       "certificate_issuer": "Google Trust Services",
       "verification_source": "telegraph-specialist"
     }

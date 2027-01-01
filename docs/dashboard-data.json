@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T05:39:51.176Z",
+  "generatedAt": "2027-01-01T19:31:25.044Z",
   "historyAvailable": true,
   "summary": {
     "total": 8,
@@ -17,8 +17,8 @@
       "riskLevel": "LOW",
       "riskScore": 10,
       "daysRemaining": 85,
-      "validTo": "Mar 27 23:42:09 2027 GMT",
-      "issuer": "Let's Encrypt",
+      "validTo": "2027-03-27T23:42:09.000Z",
+      "issuer": "C=US, O=Let's Encrypt, CN=YE2",
       "verificationSource": "telegraph-specialist",
       "message": "Certificate verified as valid."
     },
@@ -27,9 +27,9 @@
       "status": "INVALID",
       "riskLevel": "CRITICAL",
       "riskScore": 100,
-      "daysRemaining": null,
-      "validTo": null,
-      "issuer": "",
+      "daysRemaining": -4282,
+      "validTo": "2015-04-12T23:59:59.000Z",
+      "issuer": "C=GB, ST=Greater Manchester, L=Salford, O=COMODO CA Limited, CN=COMODO RSA Domain Validation Secure Server CA",
       "verificationSource": "telegraph-specialist",
       "message": "Certificate reported invalid or expired."
     },
@@ -38,9 +38,9 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 52,
-      "validTo": "Feb 22 08:34:08 2027 GMT",
-      "issuer": "Google Trust Services",
+      "daysRemaining": 51,
+      "validTo": "2027-02-22T08:34:08.000Z",
+      "issuer": "C=US, O=Google Trust Services, CN=WR2",
       "verificationSource": "telegraph-specialist",
       "message": "Certificate verified as valid."
     },
@@ -50,8 +50,8 @@
       "riskLevel": "LOW",
       "riskScore": 10,
       "daysRemaining": 31,
-      "validTo": "Feb  1 23:47:08 2027 GMT",
-      "issuer": "Google Trust Services",
+      "validTo": "2027-02-01T23:47:08.000Z",
+      "issuer": "C=US, O=Google Trust Services, CN=WE1",
       "verificationSource": "telegraph-specialist",
       "message": "Certificate verified as valid."
     },
@@ -60,9 +60,9 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 75,
-      "validTo": "Mar 17 09:37:14 2027 GMT",
-      "issuer": "Microsoft Corporation",
+      "daysRemaining": 74,
+      "validTo": "2027-03-17T09:37:14.000Z",
+      "issuer": "C=US, O=Microsoft Corporation, CN=Microsoft TLS G2 RSA CA OCSP 10",
       "verificationSource": "telegraph-specialist",
       "message": "Certificate verified as valid."
     },
@@ -72,8 +72,8 @@
       "riskLevel": "LOW",
       "riskScore": 10,
       "daysRemaining": 94,
-      "validTo": "Apr  5 23:59:59 2027 GMT",
-      "issuer": "DigiCert Inc",
+      "validTo": "2027-04-05T23:59:59.000Z",
+      "issuer": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=GeoTrust TLS RSA CA G1",
       "verificationSource": "telegraph-specialist",
       "message": "Certificate verified as valid."
     },
@@ -83,8 +83,8 @@
       "riskLevel": "LOW",
       "riskScore": 10,
       "daysRemaining": 156,
-      "validTo": "Jun  6 23:59:59 2027 GMT",
-      "issuer": "DigiCert, Inc.",
+      "validTo": "2027-06-06T23:59:59.000Z",
+      "issuer": "C=US, O=DigiCert, Inc., CN=GeoTrust G5 TLS RSA4096 SHA384 2022 CA1",
       "verificationSource": "telegraph-specialist",
       "message": "Certificate verified as valid."
     },
@@ -93,9 +93,9 @@
       "status": "OK",
       "riskLevel": "LOW",
       "riskScore": 10,
-      "daysRemaining": 54,
-      "validTo": "Feb 24 06:52:58 2027 GMT",
-      "issuer": "Google Trust Services",
+      "daysRemaining": 53,
+      "validTo": "2027-02-24T06:52:58.000Z",
+      "issuer": "C=US, O=Google Trust Services, CN=WE6",
       "verificationSource": "telegraph-specialist",
       "message": "Certificate verified as valid."
     }

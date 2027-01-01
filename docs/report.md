@@ -1,6 +1,6 @@
 # Cert Sentinel - Infrastructure Certificate Intelligence
 
-Generated: 2026-12-31T19:35:58.607Z
+Generated: 2027-01-01T05:39:51.119Z
 
 ## Current scan summary
 
@@ -15,14 +15,14 @@ Generated: 2026-12-31T19:35:58.607Z
 
 | Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Telegraph receipt |
 |---|---|---|---:|---:|---|---|---|
-| github.com | OK | LOW | 10 | 86 | 86 day(s) remain (expires Mar 27 23:42:09 2027 GMT). | Let's Encrypt | 0x68ef1b94773f2dc8822e891d9f5a5831b52bb83506c4fd7c80edafda4d2f9b45 |
-| expired.badssl.com | INVALID | CRITICAL | 100 | -4281 | expired | COMODO CA Limited | 0x2608052931e3a7a09f24b92c6488485a27567b6fe09a918e5abfdd103c3e5356 |
-| google.com | OK | LOW | 10 | 52 | 52 day(s) remain (expires Feb 22 08:34:08 2027 GMT). | Google Trust Services | 0x9f3a3ab6701b12cdeb2083f4e391b80c2cc6328eb47d489c38d9225f983dc693 |
-| cloudflare.com | OK | LOW | 10 | 32 | 32 day(s) remain (expires Feb  1 23:47:08 2027 GMT). | Google Trust Services | 0xd41551aed808feaf6c789efdba205b56f95a529c30c28acda9e1e1cc0ba43072 |
-| microsoft.com | OK | LOW | 10 | 75 | 75 day(s) remain (expires Mar 17 09:37:14 2027 GMT). | Microsoft Corporation | 0x4de55781e14e026a9eb31be25a7f65e575e312a8e4500fa4c2e18a1100a9a1c5 |
-| amazon.com | OK | LOW | 10 | 95 | 95 day(s) remain (expires Apr  5 23:59:59 2027 GMT). | DigiCert Inc | 0x3f38c66431a7abeb7f8b96264a2d0ebc3e0f253d15c6ed6175655d9ea371c72d |
-| binance.com | OK | LOW | 10 | 157 | 157 day(s) remain (expires Jun  6 23:59:59 2027 GMT). | DigiCert, Inc. | 0x79020180f1fd87673adfcd4cfbd97e3a7cc9decff22ef2c28edd6c18843c4ac9 |
-| ethereum.org | OK | LOW | 10 | 54 | 54 day(s) remain (expires Feb 24 06:52:58 2027 GMT). | Google Trust Services | 0x7a95b5aba8321661f8e3972f99000e18764b50c32fa63d5edfa6a0cd5f795f89 |
+| github.com | OK | LOW | 10 | 85 | 85 day(s) remain (expires Mar 27 23:42:09 2027 GMT). | Let's Encrypt | 0xf2f0c35810230dc7dab8649e16742f41eed039354635d7d568e27b65148f4078 |
+| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | unreachable |  | 0x1be4104898a33e8a251ae12be099e337b2c32a6f97813656f6ab0906c39d4860 |
+| google.com | OK | LOW | 10 | 52 | 52 day(s) remain (expires Feb 22 08:34:08 2027 GMT). | Google Trust Services | 0xfc0cffd881b6d97813d37c8b9ae38d3ab781117500342c51f2e7a154ef861ee7 |
+| cloudflare.com | OK | LOW | 10 | 31 | 31 day(s) remain (expires Feb  1 23:47:08 2027 GMT). | Google Trust Services | 0x1f3f8aa13a381dd2be38e47d94ee4ae53afa4fb1a62d2a46b7861a5c4cdcf9e7 |
+| microsoft.com | OK | LOW | 10 | 75 | 75 day(s) remain (expires Mar 17 09:37:14 2027 GMT). | Microsoft Corporation | 0x6bd26f97012853d77aa80c9297ae749a71ac312c4af0aade8766cb7984adc888 |
+| amazon.com | OK | LOW | 10 | 94 | 94 day(s) remain (expires Apr  5 23:59:59 2027 GMT). | DigiCert Inc | 0x9e790c9e601295e7e08b32af75bc7e86b434f7e2ff7e9f1a8d6adae368535bb1 |
+| binance.com | OK | LOW | 10 | 156 | 156 day(s) remain (expires Jun  6 23:59:59 2027 GMT). | DigiCert, Inc. | 0x262c5ddcd9ce9236a3e101512e5d136db08dec2dd8edfdc3bba41c4b56d012e7 |
+| ethereum.org | OK | LOW | 10 | 54 | 54 day(s) remain (expires Feb 24 06:52:58 2027 GMT). | Google Trust Services | 0xdd4df9cc7f935f743b47e1bb1e45ddd4df853f7996493e14b6d028133fa3fbc4 |
 
 ## Integration outputs
 

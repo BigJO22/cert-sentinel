@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T03:10:41.162Z",
+  "generatedAt": "2027-01-01T03:39:41.794Z",
   "source": "Cert Sentinel",
   "integrationStatus": "export-only",
   "metrics": [
@@ -11,7 +11,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2027-01-01T03:09:12.594Z",
+      "certificate_last_checked": "2027-01-01T03:38:10.039Z",
       "certificate_issuer": "",
       "verification_source": "engine-intent"
     },
@@ -23,7 +23,7 @@
       "certificate_risk_score": 100,
       "certificate_risk_level": "CRITICAL",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2027-01-01T03:09:25.582Z",
+      "certificate_last_checked": "2027-01-01T03:38:22.666Z",
       "certificate_issuer": "",
       "verification_source": "engine-intent"
     },
@@ -35,7 +35,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2027-01-01T03:09:36.898Z",
+      "certificate_last_checked": "2027-01-01T03:38:36.650Z",
       "certificate_issuer": "",
       "verification_source": "engine-intent"
     },
@@ -47,7 +47,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2027-01-01T03:09:48.023Z",
+      "certificate_last_checked": "2027-01-01T03:38:48.049Z",
       "certificate_issuer": "",
       "verification_source": "engine-intent"
     },
@@ -59,7 +59,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2027-01-01T03:09:58.879Z",
+      "certificate_last_checked": "2027-01-01T03:38:59.229Z",
       "certificate_issuer": "",
       "verification_source": "engine-intent"
     },
@@ -71,7 +71,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2027-01-01T03:10:09.210Z",
+      "certificate_last_checked": "2027-01-01T03:39:09.721Z",
       "certificate_issuer": "",
       "verification_source": "engine-intent"
     },
@@ -83,7 +83,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2027-01-01T03:10:20.286Z",
+      "certificate_last_checked": "2027-01-01T03:39:19.848Z",
       "certificate_issuer": "",
       "verification_source": "engine-intent"
     },
@@ -95,7 +95,7 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2027-01-01T03:10:30.810Z",
+      "certificate_last_checked": "2027-01-01T03:39:31.010Z",
       "certificate_issuer": "",
       "verification_source": "engine-intent"
     }

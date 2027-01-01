@@ -1,6 +1,6 @@
 # Cert Sentinel - Infrastructure Certificate Intelligence
 
-Generated: 2027-01-01T03:10:41.162Z
+Generated: 2027-01-01T03:39:41.794Z
 
 ## Current scan summary
 
@@ -15,14 +15,14 @@ Generated: 2027-01-01T03:10:41.162Z
 
 | Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Engine signal hash / miner |
 |---|---|---|---:|---:|---|---|---|
-| github.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x60bc0055ba6684c2ac3c2657fe12305ed538bf2714e9d7307b0fa34b46d6e789 |
-| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | Certificate reported invalid or untrusted by Engine intent response. | Unavailable (intent schema) | 0x1fa97f3c1dd4097eb7213d66d2a1de78feb5b9e2d14e8d3084cfaeb15dd45f46 |
-| google.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x5b37fb3e34322cec0700c90bb0472fcfbf7a3b352387a43efce8e6ac966742b4 |
-| cloudflare.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x9ce9efa2a4221e22599f144f0681dea37ac3b78863ef524fe6aff95267c48e4d |
-| microsoft.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x095310d8bff340358a41576ab4804a4fa7f336e5412519e026507dca2cf02dc1 |
-| amazon.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x2dc3712b70d0d3f7950a9579599fe284f08ce685db00dbea3a1a810f67a72f8f |
-| binance.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x4354b8ecee8a8e9913df695b472e737786eaa67394c1e22c589e992bdb2fdb2f |
-| ethereum.org | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x2b0db63ad57552200378f00269c8db5c33e0e3548d828069f965d0a839154f13 |
+| github.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0xf45315d88718a46e3e3b60763af5a41c37e5ba63f25ae01332283242388ec0e2 |
+| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | Certificate reported invalid or untrusted by Engine intent response. | Unavailable (intent schema) | 0xc37228508e9aee2f8537ecf1c254752492d1dca5fcc7db3cdab571fe3b516408 |
+| google.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0xc2b864b9617b7505f919c39a1aa56862b9a68601ba14eb7fbed3dc8e8e412079 |
+| cloudflare.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x580e52beab179f932362b8afa6a9496f2b1422a58c5ff52d192cf0acfd813a8c |
+| microsoft.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x56c8cc6e1f8dff7c15d39cdaa748136d23b44f77323a7c73a6605075320d954c |
+| amazon.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x7d7d3e17194d3d76df0ea46366a0ca19de5f21999bd6e8fb0f80bbeb76dd2285 |
+| binance.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x6a614c55fec1ae4b5b6f1a525693c395e2d63a1ee57ffc09f2e4736708e78f87 |
+| ethereum.org | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x87d4ba55feff7d1831f21cd19e66b252c3bd5179f91830ee8d8aa1abbc06ecba |
 
 ## Integration outputs
 

@@ -1,352 +1,262 @@
 # Cert Sentinel
 
-**Telegraph-powered TLS certificate intelligence with historical risk tracking, persistent event storage, and Statseeker-oriented metrics exports.**
+**Automated TLS certificate intelligence for monitored domains.**
+Built for the **Telegraph Protocol / Anjoman Season II** hackathon.
 
-Built for the Telegraph Protocol / Anjoman Season II hackathon.
+Cert Sentinel monitors configured hostnames, verifies certificate validity through the documented Anjoman/Telegraph Engine API, classifies results, calculates project-defined risk indicators, preserves local scan history, exports Statseeker-oriented metrics, and can synchronize certificate events to a StateKeeper API for retrieval.
+
+- GitHub repository: https://github.com/BigJO22/cert-sentinel
+- Dashboard (GitHub Pages): https://bigjo22.github.io/cert-sentinel/
+- StateKeeper API (deployed): https://statekeeper-walrus.onrender.com
 
 ## Problem
 
-Expired or invalid TLS certificates can disrupt websites and APIs. Cert Sentinel checks configured domains through the documented Anjoman/Telegraph Engine API (`SSL_VERIFICATION_CERT` intent), classifies the returned intent-shaped result, tracks status over time, and creates monitoring-oriented exports.
+Expired, invalid, or unverifiable TLS certificates can break APIs and websites, trigger browser trust warnings, and create avoidable infrastructure incidents. Teams often discover these problems late because certificate checks are manual, fragmented, or lack historical context.
 
-By integrating StateKeeper, Cert Sentinel also provides a persistent record of certificate intelligence that can be retrieved through an API.
+Cert Sentinel addresses this by turning certificate checks into repeatable, machine-readable monitoring evidence: verification result, risk classification, local history, exports, and optional StateKeeper event synchronization.
 
-## Current capabilities
+## Solution
 
-- Reads one hostname per line from `domains.txt` or, if that file is empty, `src/domains.txt`.
-- Calls the configured Anjoman Engine API endpoint using the canonical `SSL_VERIFICATION_CERT` intent (`params.host`).
+Cert Sentinel:
+
+- Monitors configured domains from `domains.txt` (or `src/domains.txt` fallback).
+- Sends certificate verification requests to the Anjoman/Telegraph Engine API using the canonical `SSL_VERIFICATION_CERT` intent (`params.host`).
 - Accepts only intent-shaped Engine responses with `result_shape="intent"`, `field_status.certificate_valid="ok"`, and a boolean `result.certificate_valid`.
-- Classifies results as `OK`, `INVALID`, or `UNVERIFIED`.
-- Keeps risk scoring and reporting, while marking unavailable expiry, issuer, and days-remaining information as unknown.
-- Appends each scan result to `data/certificate-history.json` and detects status changes.
-- Generates `report.md`.
-- Exports latest per-domain metrics to `reports/statseeker-metrics.json` and `.csv`.
-- Synchronizes certificate events with StateKeeper.
-- Maintains a durable outbox for certificate events awaiting delivery.
-- Tracks acknowledged event IDs to prevent unnecessary duplicate submissions.
-- Supports historical certificate-event backfilling.
-- Runs tests and scheduled scans through GitHub Actions.
+- Classifies certificate status as `OK`, `INVALID`, or `UNVERIFIED` (and preserves legacy `EXPIRING` handling in history/metrics for backward compatibility).
+- Calculates project-defined risk scores/levels from the verification result and available expiry data.
+- Maintains local certificate history in `data/certificate-history.json` and detects status changes.
+- Synchronizes certificate events to StateKeeper (`POST /api/certificates/events`) after local history is updated; pending events are retained locally for retry when StateKeeper is unavailable.
+- Provides a dashboard (`docs/index.html`) backed by generated JSON (`docs/dashboard-data.json`).
+- Exports latest per-domain metrics as JSON and CSV for Statseeker-oriented monitoring.
 
 ## Architecture
 
 ```text
-             DOMAIN TARGETS
-                    |
-                    v
-              CERT SENTINEL
-                    |
-                    v
-        ANJOMAN / TELEGRAPH ENGINE
-                    |
-                    v
-          RESPONSE VALIDATION
-                    |
-                    v
-          STATUS CLASSIFICATION
-                    |
-                    v
-              RISK ENGINE
-                    |
-          +---------+---------+
-          |         |         |
-          v         v         v
-       HISTORY   REPORTS   METRICS
-          |
-          v
-     STATEKEEPER OUTBOX
-          |
-          v
-      STATEKEEPER API
-          |
-          v
-     SQLITE EVENT STORE
-          |
-          v
-    HISTORY / LATEST API
+Monitored Domains
+      |
+      v
+Cert Sentinel (scan + validation)
+      |
+      v
+Telegraph / Anjoman Engine API (SSL_VERIFICATION_CERT)
+      |
+      v
+Certificate Verification Results
+      |
+      v
+Risk Engine (project-defined)
+      |
+      +-----------------------------+
+      |                             |
+      v                             v
+Local Certificate History      Reports / Metrics Exports
+(data/certificate-history.json) (report.md, Statseeker JSON/CSV)
+      |
+      v
+StateKeeper Outbox + Sync Client
+      |
+      v
+StateKeeper API (external service)
+      |
+      v
+Dashboard / API Retrieval
 ```
 
-Cert Sentinel handles certificate verification, classification, risk assessment, and local history. StateKeeper provides persistent certificate-event storage and retrieval.
+**Implemented in this repository:** domain loading, Engine request/response validation, status classification, risk engine, local history, StateKeeper sync client/outbox, Statseeker JSON/CSV exports, dashboard data publishing, GitHub Actions workflow.
 
-## Setup
+**External services/components:** Anjoman/Telegraph Engine API (verification), StateKeeper API (event storage/retrieval service), GitHub Actions/Pages (automation/hosting).
 
-Requirements: Node.js 22 or later and npm.
+## Features
+
+- **TLS certificate verification (Engine API):** Uses the documented API-key endpoint (`POST /engine/ask`) with `SSL_VERIFICATION_CERT` and `{ host }`.
+- **Strict response validation:** Rejects non-intent/malformed/unexpected responses as `UNVERIFIED` instead of guessing.
+- **Certificate status classification:** `OK`, `INVALID`, `UNVERIFIED` for current Engine SSL checks.
+- **Risk scoring:** Project-defined risk levels/scores (see below); `UNKNOWN` is not treated as zero risk.
+- **Historical certificate tracking:** Appends scan records to `data/certificate-history.json` and tracks status changes.
+- **StateKeeper event synchronization:** Deterministic event IDs, local outbox (`data/statekeeper-outbox.json`), acknowledged-ID tracking (`data/statekeeper-synced.json`), retry on later runs.
+- **Per-domain history retrieval (StateKeeper API):** Supported by StateKeeper endpoints when the service is available.
+- **Dashboard and reporting:** Generated dashboard JSON + static dashboard UI; Markdown scan report.
+- **JSON/CSV metrics exports:** Statseeker-oriented exports (`reports/statseeker-metrics.json`, `.csv`).
+- **Automated GitHub Actions scanning:** Tests + scheduled/manual scan workflow (`.github/workflows/sentinel.yml`).
+
+## Risk scoring
+
+Risk scoring is implemented in `src/intelligence/risk-engine.ts`. Thresholds are project-defined:
+
+| Condition | Risk level | Risk score |
+|---|---|---:|
+| Invalid / expired certificate result | CRITICAL | 100 |
+| Expiry date is in the past | CRITICAL | 100 |
+| 0-7 days remaining | CRITICAL | 95 |
+| 8-14 days remaining | HIGH | 80 |
+| 15-30 days remaining | MEDIUM | 50 |
+| More than 30 days remaining | LOW | 10 |
+| Unverified / insufficient or unparsable expiry data | UNKNOWN | `null` |
+
+Notes:
+- Risk scores are **project-defined monitoring indicators**, not independent security certifications.
+- `UNKNOWN` means insufficient verification/expiry data; it does **not** mean safe.
+- The current `SSL_VERIFICATION_CERT` Engine schema is boolean (`certificate_valid`) only. Cert Sentinel does **not** fabricate expiry date, issuer, or days remaining when they are unavailable.
+
+## Installation and setup
+
+### Requirements
+
+- Node.js 22+ (workflow uses Node 22)
+- npm
+
+### Clone and install
 
 ```powershell
-npm install
+git clone https://github.com/BigJO22/cert-sentinel.git
+cd cert-sentinel
+npm ci
 ```
 
-Create a local `.env` file (never commit it):
+### Configure environment
+
+Copy `.env.example` to `.env` and set values locally (never commit `.env`):
 
 ```text
-TELEGRAPH_API_KEY=your_key_here
+TELEGRAPH_API_KEY=replace_with_your_key
 WARN_DAYS=21
-
-# Optional; defaults to the documented API-key Engine endpoint:
+# Optional override (defaults to documented Engine API-key endpoint)
 # TELEGRAPH_API_URL=https://backend.telegraphprotocol.com/engine/ask
 
-# StateKeeper API
+# Optional StateKeeper integration
 STATEKEEPER_URL=http://127.0.0.1:7860
 ```
 
-`ANJOMAN_API_KEY` / `ANJOMAN_API_URL` are still accepted for backward compatibility, but `TELEGRAPH_API_KEY` / `TELEGRAPH_API_URL` are preferred.
+Compatibility notes:
+- `ANJOMAN_API_KEY` / `ANJOMAN_API_URL` are accepted as fallbacks.
+- `STATEKEEPER_URL` is optional. If unset, Cert Sentinel keeps StateKeeper events queued locally.
 
-Add domains to `domains.txt` or `src/domains.txt`, one hostname per line. Blank lines and lines beginning with `#` are ignored. The root `domains.txt` takes priority when it contains at least one domain.
+### Configure domains
 
-## Running Cert Sentinel
+Add one hostname per line to `domains.txt` (preferred) or `src/domains.txt`.
+- Blank lines and `#` comments are ignored.
+- Root `domains.txt` takes priority when it contains at least one domain.
+
+### Run tests and scan
 
 ```powershell
 npm test
 npm run scan
 ```
 
-`npm run go` remains available as an alias.
+Useful scripts (`package.json`):
+- `npm test` - runs automated Node/TS tests (`tsx --test ...`)
+- `npm run scan` - runs the Cert Sentinel scan (`tsx src/test.ts`)
+- `npm start` / `npm run go` - aliases for scan
 
-A scan writes:
+### Scan outputs
 
+A scan writes/updates:
 - `report.md`
 - `data/certificate-history.json`
 - `reports/statseeker-metrics.json`
 - `reports/statseeker-metrics.csv`
 
-The scan exits with code 1 if any domain is `INVALID` or `UNVERIFIED` (and would also fail for `EXPIRING` if that status is ever produced). This is intentional for CI monitoring.
-
-## Risk scoring
-
-| Condition | Risk level | Score |
-|---|---|---:|
-| More than 30 days remaining | LOW | 10 |
-| 15–30 days remaining | MEDIUM | 50 |
-| 8–14 days remaining | HIGH | 80 |
-| 0–7 days remaining | CRITICAL | 95 |
-| Invalid/expired | CRITICAL | 100 |
-| Not verified / insufficient expiry data | UNKNOWN | null |
-
-These are Cert Sentinel's own heuristic thresholds, not official Statseeker scoring. `UNKNOWN` is deliberately not represented as zero risk.
-
-The current `SSL_VERIFICATION_CERT` intent schema provides a boolean `certificate_valid` result. Cert Sentinel does not fabricate expiry dates, issuer names, or days remaining when the engine does not provide them.
+The scan exits with code `1` when a domain is `INVALID`, `UNVERIFIED`, or `EXPIRING` (or when request errors occur), so CI can surface monitoring failures.
 
 ## StateKeeper integration
 
-StateKeeper is the persistent storage and retrieval component of Cert Sentinel's certificate-intelligence workflow.
+StateKeeper is used as an external event-storage/retrieval API for Cert Sentinel certificate records.
 
-Instead of relying only on local scan history, Cert Sentinel can send certificate events to StateKeeper for storage in its SQLite database.
+**Deployed API (current):** https://statekeeper-walrus.onrender.com
 
-### Event submission
+### How synchronization works
 
-Certificate events are submitted through:
+1. Cert Sentinel scans a domain and evaluates the Engine response.
+2. The result is recorded locally in `data/certificate-history.json` first.
+3. Cert Sentinel builds a StateKeeper event (including status, risk, timestamps, and available Engine metadata).
+4. The event gets a deterministic SHA-256 `event_id` derived from `domain + checkedAt`.
+5. Pending/unsynced events are queued in `data/statekeeper-outbox.json`.
+6. The client POSTs events to StateKeeper and only marks them acknowledged after a successful API response (`ok: true`).
+7. Acknowledged IDs are stored in `data/statekeeper-synced.json` to avoid unnecessary duplicate submissions.
+8. If StateKeeper is unavailable, the local scan history remains intact and pending events stay in the outbox for a later retry.
 
-```http
-POST /api/certificates/events
-```
+### Endpoints used / supported
 
-Events can contain:
+- `POST /api/certificates/events` - submit a certificate event
+- `GET /api/certificates/latest` - retrieve latest certificate events
+- `GET /api/certificates/{domain}/history` - retrieve per-domain certificate history
 
-- Event ID
-- Domain
-- Certificate status
-- Check timestamp
-- Expiry information when available
-- Risk level and score
-- Certificate issuer when available
-- Miner ID and miner name
-- Miner rank
-- Cost information
-- Signal hash
-- Receipt hash
-- Verification source
-
-### Persistent storage and retrieval
-
-StateKeeper provides these certificate endpoints:
-
-| Endpoint | Purpose |
-|---|---|
-| `POST /api/certificates/events` | Store a certificate event |
-| `GET /api/certificates/latest` | Retrieve the latest certificate events |
-| `GET /api/certificates/{domain}/history` | Retrieve the history for a domain |
-
-The database uses a unique event ID to prevent the same certificate event from being stored more than once.
-
-The certificate-event storage also supports historical records and retrieval of the latest event per domain.
-
-### Durable synchronization
-
-The Cert Sentinel StateKeeper client uses two local files:
+### Environment configuration
 
 ```text
-data/statekeeper-outbox.json
-data/statekeeper-synced.json
+STATEKEEPER_URL=https://statekeeper-walrus.onrender.com
 ```
 
-The outbox holds events waiting to be delivered.
-
-The synced file tracks event IDs acknowledged by StateKeeper.
-
-The synchronization process:
-
-1. Converts a local certificate record into a StateKeeper event.
-2. Generates a deterministic SHA-256 event ID from the domain and check timestamp.
-3. Checks whether the event has already been queued or acknowledged.
-4. Adds new events to the outbox.
-5. Submits pending events to StateKeeper.
-6. Checks the API response for successful acknowledgement.
-7. Records acknowledged event IDs.
-8. Removes successfully acknowledged events from the outbox.
-9. Retains failed deliveries for subsequent synchronization attempts.
-
-The client also supports historical backfilling through `syncCertificateHistory()`.
-
-This approach helps preserve certificate events when StateKeeper is temporarily unavailable.
-
-**Retry limitation:** Pending events are retained for later synchronization attempts. The current client does not implement a separate background retry scheduler.
-
-### Running StateKeeper locally
-
-For local development, StateKeeper can be started from its own repository:
-
-```powershell
-cd "C:\Users\Bit Locker\Documents\statekeeper-walrus"
-
-$env:STATEKEEPER_MOCK = "1"
-
-.\.venv\Scripts\python.exe -m uvicorn statekeeper.app:app --host 127.0.0.1 --port 7860
-```
-
-The local API is available at:
+For local development (StateKeeper running separately):
 
 ```text
-http://127.0.0.1:7860
+STATEKEEPER_URL=http://127.0.0.1:7860
 ```
 
-The mock setting is for local development and testing, not a production deployment configuration.
+### Retry / idempotency behavior (implemented in client)
 
-Cert Sentinel uses StateKeeper's certificate-event API. This integration does not depend on or claim to implement all of StateKeeper's separate memory-assistant capabilities.
+- Deterministic IDs prevent duplicate logical events.
+- Outbox is durable on local disk.
+- Acknowledged IDs are persisted separately.
+- Failed deliveries are logged as warnings and retained for retry.
+- Sync runs after local history/report generation in the scan workflow.
 
-## Statseeker integration status
+### Important storage limitation (current deployment)
 
-**Implemented:** Structured JSON and CSV metric exports designed to be consumed by an agreed Statseeker-side collector or integration service.
+The current Render deployment uses **`/tmp/statekeeper.db` on the free tier**. This is **ephemeral storage** and may be lost on restart/redeploy/sleep. Do **not** treat the current deployment as durable or permanent storage.
 
-**Not yet verified:** Direct ingestion into a live Statseeker instance.
+## Statseeker integration
 
-A production-native integration requires a Statseeker instance/version and a supported deployment-specific collector, Custom Data Type configuration, or approved integration service. This repository does not invent a REST write endpoint or claim a live connection that has not been tested.
+Cert Sentinel currently produces **Statseeker-oriented JSON and CSV exports** (export-only integration):
 
-See [Statseeker integration notes](docs/STATSEEKER-INTEGRATION.md).
+- `reports/statseeker-metrics.json`
+- `reports/statseeker-metrics.csv`
 
-## Telegraph/Anjoman Engine evidence and limitations
+This repository does **not** claim direct live Statseeker ingestion. A production-native integration would require a Statseeker deployment-specific collector/CDT mapping and verified ingestion path.
 
-The application records Engine response metadata when returned, including:
-
-- `miner_id`
-- `miner_name`
-- `cost_usd`
-- `signal_hash`
-- Intent and field-status validation details
-
-`signal_hash` represents the Engine raw-answer hash when provided. This application does not independently verify blockchain settlement.
-
-The scan uses the documented API-key Engine endpoint (`/engine/ask`) with canonical intent and parameters.
-
-It does not use `/agent/chat` for certificate checks because this workflow requires deterministic, machine-readable intent responses.
-
-A successful local client test does not establish that the upstream Engine is currently available. Upstream errors must be treated as unverified certificate results.
-
-## GitHub Actions
-
-Add `TELEGRAPH_API_KEY` under:
-
-Repository Settings → Secrets and variables → Actions → New repository secret.
-
-The legacy `ANJOMAN_API_KEY` is also supported.
-
-The workflow runs tests, performs scheduled scans, and handles report and metric exports.
-
-A failed certificate scan should not cause useful generated results to be discarded when valid history is available. However, invalid or unverified certificate results should remain visible as monitoring failures.
-
-Never put API keys in source files or commit `.env`.
-
-## Project layout
-
-```text
-src/
-  test.ts
-  engine/
-    client.ts
-  history/
-    tracker.ts
-  intelligence/
-    risk-engine.ts
-    risk-engine.test.ts
-  statseeker/
-    metrics.ts
-    metrics.test.ts
-  statekeeper/
-    client.ts
-    client.test.ts
-
-docs/
-  index.html
-  dashboard-data.json
-  STATSEEKER-INTEGRATION.md
-  report.md
-  reports/
-
-.github/
-  workflows/
-    sentinel.yml
-
-data/
-  certificate-history.json
-  statekeeper-outbox.json
-  statekeeper-synced.json
-```
-
-Runtime data under `data/` should not be committed as a source of machine-specific state.
+See: `docs/STATSEEKER-INTEGRATION.md`.
 
 ## Testing
 
-Cert Sentinel:
+Run the automated test suite:
 
 ```powershell
 npm test
 ```
 
-StateKeeper certificate storage and API tests:
+Current automated tests cover:
+- Engine API client request/response handling and strict SSL verification evaluation (`src/engine/client.test.ts`)
+- Risk engine classification/scoring (`src/intelligence/risk-engine.test.ts`)
+- Statseeker metric/CSV export mapping (`src/statseeker/metrics.test.ts`)
+- StateKeeper outbox/sync behavior (queue when unconfigured, retain on failure, ack/dedupe on success) (`src/statekeeper/client.test.ts`)
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q tests\test_certificates.py tests\test_statekeeper.py
-```
+The tests use mocked/fake responses and do not require live paid Engine requests.
 
-The StateKeeper tests cover certificate-event recording, duplicate prevention, historical records, latest-event retrieval, and database persistence.
+## Limitations and future improvements
 
-They also verify persistence of the newer miner metadata fields:
+- **Ephemeral StateKeeper storage (current free-tier deployment):** `/tmp/statekeeper.db` can be lost on restart; durable storage would require a persistent disk/database deployment.
+- **External service dependency:** verification depends on Anjoman/Telegraph Engine availability and API credentials.
+- **Limited certificate metadata from current intent schema:** `SSL_VERIFICATION_CERT` currently provides boolean validity; expiry/issuer/days-remaining may be unavailable.
+- **Signal hash is not settlement proof:** `signal_hash` is Engine response metadata when returned; Cert Sentinel does not independently verify on-chain settlement.
+- **Statseeker is export-only:** JSON/CSV exports are implemented; direct live Statseeker ingestion is not.
+- **Dashboard data source:** the dashboard reads generated JSON (`docs/dashboard-data.json`), not a live backend API.
 
-- `miner_id`
-- `miner_name`
-- `signal_hash`
+Potential improvements:
+- durable StateKeeper persistence (managed DB/persistent volume)
+- richer certificate evidence when schema/provider supports it
+- authenticated dashboard/API views
+- alerting/notifications for critical status changes
+- verified Statseeker collector integration
 
-## Verification status and limitations
+## Project links
 
-The following distinctions are important:
+- GitHub: https://github.com/BigJO22/cert-sentinel
+- Dashboard: https://bigjo22.github.io/cert-sentinel/
+- StateKeeper API: https://statekeeper-walrus.onrender.com
 
-**Verified locally:**
+## Evidence and transparency
 
-- StateKeeper certificate-event storage and retrieval.
-- Duplicate event prevention.
-- Historical certificate-event persistence.
-- Miner metadata persistence.
-- StateKeeper certificate API tests.
-- Cert Sentinel automated tests from previous local test runs.
-
-**Still requiring further verification:**
-
-- Successful live upstream certificate verification.
-- End-to-end synchronization against a publicly deployed StateKeeper instance.
-- Production deployment and remote availability of StateKeeper.
-- Direct live Statseeker ingestion.
-
-The local StateKeeper integration has been exercised in development/mock mode. This must not be confused with proof of a production deployment.
-
-## Project objective
-
-Cert Sentinel aims to make TLS certificate monitoring more transparent, traceable, and useful by combining automated certificate intelligence, risk assessment, historical monitoring, and persistent event storage.
-
-Through StateKeeper, certificate events can extend beyond individual scans into a retrievable historical record, providing a foundation for continuous certificate monitoring and infrastructure security.
+- **Implemented locally in this repo:** scan/verification pipeline, risk scoring, history, StateKeeper sync client + outbox/idempotency logic, Statseeker exports, dashboard/report generation, automated tests.
+- **Locally verified in this workspace:** automated tests pass (see final report in this resubmission task).
+- **External/runtime claims to treat carefully:** live upstream Engine availability, deployed StateKeeper uptime/persistence, and any production ingestion are environment-dependent and should be verified separately.

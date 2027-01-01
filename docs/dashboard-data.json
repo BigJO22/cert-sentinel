@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-20T03:52:50.052Z",
+  "generatedAt": "2027-01-01T02:27:20.682Z",
   "historyAvailable": true,
+  "source": "Generated from local Cert Sentinel history snapshot (not a live API)",
+  "statekeeper": {
+    "configuredInEnvironment": false,
+    "targetApi": "https://statekeeper-walrus.onrender.com",
+    "note": "Current deployed StateKeeper uses ephemeral /tmp storage on free tier; data may be lost on restart. Dashboard shows local snapshot metadata only.",
+    "localOutboxPending": 0,
+    "localAcknowledgedEventIds": 16
+  },
   "summary": {
     "total": 8,
     "OK": 7,
@@ -8,7 +16,10 @@
     "INVALID": 1,
     "UNVERIFIED": 0,
     "CRITICAL": 1,
-    "HIGH": 0
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0,
+    "UNKNOWN": 7
   },
   "domains": [
     {
@@ -19,8 +30,13 @@
       "daysRemaining": null,
       "validTo": null,
       "issuer": "",
-      "verificationSource": "telegraph-specialist",
-      "message": "Certificate verified as valid."
+      "verificationSource": "engine-intent",
+      "minerId": "6278",
+      "minerName": "TLS Certificate Check (live handshake)",
+      "signalHash": "0x6dc7e961a07b84a84fbc5899cd9330b82de2fa1bd7e941b06e1fab1aec4fa259",
+      "costUsd": 0.01,
+      "checkedAt": "2026-12-29T02:09:47.380Z",
+      "message": "Certificate verified as valid by Engine intent response."
     },
     {
       "domain": "expired.badssl.com",
@@ -30,8 +46,13 @@
       "daysRemaining": null,
       "validTo": null,
       "issuer": "",
-      "verificationSource": "telegraph-specialist",
-      "message": "Certificate reported invalid or expired."
+      "verificationSource": "engine-intent",
+      "minerId": "6278",
+      "minerName": "TLS Certificate Check (live handshake)",
+      "signalHash": "0xfac080895fede6a917fad239a4222e2b52e820d6d2b105a1a5eb0a1a7e9e8257",
+      "costUsd": 0.01,
+      "checkedAt": "2026-12-29T02:09:58.790Z",
+      "message": "Certificate reported invalid or untrusted by Engine intent response."
     },
     {
       "domain": "google.com",
@@ -41,8 +62,13 @@
       "daysRemaining": null,
       "validTo": null,
       "issuer": "",
-      "verificationSource": "telegraph-specialist",
-      "message": "Certificate verified as valid."
+      "verificationSource": "engine-intent",
+      "minerId": "6278",
+      "minerName": "TLS Certificate Check (live handshake)",
+      "signalHash": "0xab20fe501a85b6976b5528e506d222db0294cf0f5b105d22c395d9dc3befa123",
+      "costUsd": 0.01,
+      "checkedAt": "2026-12-29T02:10:09.067Z",
+      "message": "Certificate verified as valid by Engine intent response."
     },
     {
       "domain": "cloudflare.com",
@@ -52,8 +78,13 @@
       "daysRemaining": null,
       "validTo": null,
       "issuer": "",
-      "verificationSource": "telegraph-specialist",
-      "message": "Certificate verified as valid."
+      "verificationSource": "engine-intent",
+      "minerId": "6278",
+      "minerName": "TLS Certificate Check (live handshake)",
+      "signalHash": "0xab2d40cd617aa869a44459087f602b76560cef5f4514eebb7630a086848fff87",
+      "costUsd": 0.01,
+      "checkedAt": "2026-12-29T02:10:21.418Z",
+      "message": "Certificate verified as valid by Engine intent response."
     },
     {
       "domain": "microsoft.com",
@@ -63,8 +94,13 @@
       "daysRemaining": null,
       "validTo": null,
       "issuer": "",
-      "verificationSource": "telegraph-specialist",
-      "message": "Certificate verified as valid."
+      "verificationSource": "engine-intent",
+      "minerId": "6278",
+      "minerName": "TLS Certificate Check (live handshake)",
+      "signalHash": "0xc4f55e7862401a1eeee62601e8932265cb285d4b746e9482a4d96e36c3ee2e63",
+      "costUsd": 0.01,
+      "checkedAt": "2026-12-29T02:10:28.677Z",
+      "message": "Certificate verified as valid by Engine intent response."
     },
     {
       "domain": "amazon.com",
@@ -74,8 +110,13 @@
       "daysRemaining": null,
       "validTo": null,
       "issuer": "",
-      "verificationSource": "telegraph-specialist",
-      "message": "Certificate verified as valid."
+      "verificationSource": "engine-intent",
+      "minerId": "6278",
+      "minerName": "TLS Certificate Check (live handshake)",
+      "signalHash": "0x43bb8f9e75b192fb47af7f9bcd2b9e93fa1286db5b1f00b44d0acbd82453ff93",
+      "costUsd": 0.01,
+      "checkedAt": "2026-12-29T02:10:35.609Z",
+      "message": "Certificate verified as valid by Engine intent response."
     },
     {
       "domain": "binance.com",
@@ -85,8 +126,13 @@
       "daysRemaining": null,
       "validTo": null,
       "issuer": "",
-      "verificationSource": "telegraph-specialist",
-      "message": "Certificate verified as valid."
+      "verificationSource": "engine-intent",
+      "minerId": "6278",
+      "minerName": "TLS Certificate Check (live handshake)",
+      "signalHash": "0x9ace192e544780b7a828278cdb9f63070704581583eda3ae04aad40bc3c9e0e6",
+      "costUsd": 0.01,
+      "checkedAt": "2026-12-29T02:10:42.932Z",
+      "message": "Certificate verified as valid by Engine intent response."
     },
     {
       "domain": "ethereum.org",
@@ -96,8 +142,173 @@
       "daysRemaining": null,
       "validTo": null,
       "issuer": "",
-      "verificationSource": "telegraph-specialist",
-      "message": "Certificate verified as valid."
+      "verificationSource": "engine-intent",
+      "minerId": "6278",
+      "minerName": "TLS Certificate Check (live handshake)",
+      "signalHash": "0x45ac55a241cd4b2efb7ccb7acdf2a3d00b005b9bbdc21ec681debb9c600d1ade",
+      "costUsd": 0.01,
+      "checkedAt": "2026-12-29T02:10:50.312Z",
+      "message": "Certificate verified as valid by Engine intent response."
+    }
+  ],
+  "recentChanges": [
+    {
+      "domain": "ethereum.org",
+      "from": "UNVERIFIED",
+      "to": "OK",
+      "checkedAt": "2026-12-29T02:10:50.312Z"
+    },
+    {
+      "domain": "binance.com",
+      "from": "UNVERIFIED",
+      "to": "OK",
+      "checkedAt": "2026-12-29T02:10:42.932Z"
+    },
+    {
+      "domain": "amazon.com",
+      "from": "UNVERIFIED",
+      "to": "OK",
+      "checkedAt": "2026-12-29T02:10:35.609Z"
+    },
+    {
+      "domain": "microsoft.com",
+      "from": "UNVERIFIED",
+      "to": "OK",
+      "checkedAt": "2026-12-29T02:10:28.677Z"
+    },
+    {
+      "domain": "cloudflare.com",
+      "from": "UNVERIFIED",
+      "to": "OK",
+      "checkedAt": "2026-12-29T02:10:21.418Z"
+    },
+    {
+      "domain": "google.com",
+      "from": "UNVERIFIED",
+      "to": "OK",
+      "checkedAt": "2026-12-29T02:10:09.067Z"
+    },
+    {
+      "domain": "expired.badssl.com",
+      "from": "UNVERIFIED",
+      "to": "INVALID",
+      "checkedAt": "2026-12-29T02:09:58.790Z"
+    },
+    {
+      "domain": "github.com",
+      "from": "UNVERIFIED",
+      "to": "OK",
+      "checkedAt": "2026-12-29T02:09:47.380Z"
+    }
+  ],
+  "recentChecks": [
+    {
+      "domain": "ethereum.org",
+      "status": "OK",
+      "checkedAt": "2026-12-29T02:10:50.312Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "engine-intent",
+      "previousStatus": null
+    },
+    {
+      "domain": "binance.com",
+      "status": "OK",
+      "checkedAt": "2026-12-29T02:10:42.932Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "engine-intent",
+      "previousStatus": null
+    },
+    {
+      "domain": "amazon.com",
+      "status": "OK",
+      "checkedAt": "2026-12-29T02:10:35.609Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "engine-intent",
+      "previousStatus": null
+    },
+    {
+      "domain": "microsoft.com",
+      "status": "OK",
+      "checkedAt": "2026-12-29T02:10:28.677Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "engine-intent",
+      "previousStatus": null
+    },
+    {
+      "domain": "cloudflare.com",
+      "status": "OK",
+      "checkedAt": "2026-12-29T02:10:21.418Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "engine-intent",
+      "previousStatus": null
+    },
+    {
+      "domain": "google.com",
+      "status": "OK",
+      "checkedAt": "2026-12-29T02:10:09.067Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "engine-intent",
+      "previousStatus": null
+    },
+    {
+      "domain": "expired.badssl.com",
+      "status": "INVALID",
+      "checkedAt": "2026-12-29T02:09:58.790Z",
+      "riskLevel": "CRITICAL",
+      "riskScore": 100,
+      "verificationSource": "engine-intent",
+      "previousStatus": null
+    },
+    {
+      "domain": "github.com",
+      "status": "OK",
+      "checkedAt": "2026-12-29T02:09:47.380Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "engine-intent",
+      "previousStatus": null
+    },
+    {
+      "domain": "ethereum.org",
+      "status": "UNVERIFIED",
+      "checkedAt": "2026-12-22T13:19:46.923Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "request-error",
+      "previousStatus": null
+    },
+    {
+      "domain": "binance.com",
+      "status": "UNVERIFIED",
+      "checkedAt": "2026-12-22T13:19:43.642Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "request-error",
+      "previousStatus": null
+    },
+    {
+      "domain": "amazon.com",
+      "status": "UNVERIFIED",
+      "checkedAt": "2026-12-22T13:18:54.737Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "request-error",
+      "previousStatus": null
+    },
+    {
+      "domain": "microsoft.com",
+      "status": "UNVERIFIED",
+      "checkedAt": "2026-12-22T13:18:51.551Z",
+      "riskLevel": "UNKNOWN",
+      "riskScore": null,
+      "verificationSource": "request-error",
+      "previousStatus": null
     }
   ]
 }

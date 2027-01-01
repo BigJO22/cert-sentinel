@@ -37,6 +37,8 @@ jobs:
           ANJOMAN_API_KEY: ${{ secrets.ANJOMAN_API_KEY }}
           ANJOMAN_API_URL: ${{ vars.ANJOMAN_API_URL }}
           WARN_DAYS: ${{ vars.WARN_DAYS || '21' }}
+          # Optional: configure as repository variable/secret when a StateKeeper endpoint is available.
+          STATEKEEPER_URL: ${{ vars.STATEKEEPER_URL || secrets.STATEKEEPER_URL || '' }}
 
       - name: Generate dashboard data
         id: dashboard
@@ -47,49 +49,46 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
 
-          const history = JSON.parse(
-            fs.readFileSync('data/certificate-history.json', 'utf8')
-          );
-
+          const history = JSON.parse(fs.readFileSync('data/certificate-history.json', 'utf8'));
           if (!Array.isArray(history) || history.length === 0) {
             throw new Error('No usable certificate history. Existing dashboard preserved.');
           }
 
           const latest = new Map();
-
-          for (const record of history) {
-            latest.set(record.domain, record);
-          }
-
+          for (const record of history) latest.set(record.domain, record);
           const domains = [...latest.values()];
 
-          const summary = {
-            total: domains.length,
-            OK: 0,
-            EXPIRING: 0,
-            INVALID: 0,
-            UNVERIFIED: 0,
-            CRITICAL: 0,
-            HIGH: 0
-          };
-
+          const summary = { total: domains.length, OK: 0, EXPIRING: 0, INVALID: 0, UNVERIFIED: 0, CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0, UNKNOWN: 0 };
           for (const domain of domains) {
-            if (summary[domain.status] !== undefined) {
-              summary[domain.status]++;
-            }
+            if (summary[domain.status] !== undefined) summary[domain.status]++;
+            if (summary[domain.riskLevel] !== undefined) summary[domain.riskLevel]++;
+          }
 
-            if (domain.riskLevel === 'CRITICAL') {
-              summary.CRITICAL++;
-            }
+          let syncedIds = [];
+          let outbox = [];
+          try { syncedIds = JSON.parse(fs.readFileSync('data/statekeeper-synced.json', 'utf8')); } catch {}
+          try { outbox = JSON.parse(fs.readFileSync('data/statekeeper-outbox.json', 'utf8')); } catch {}
 
-            if (domain.riskLevel === 'HIGH') {
-              summary.HIGH++;
+          const changes = [];
+          for (let i = 0; i < history.length; i++) {
+            const record = history[i];
+            const prev = [...history.slice(0, i)].reverse().find(x => x.domain === record.domain);
+            if (prev && prev.status !== record.status) {
+              changes.push({ domain: record.domain, from: prev.status, to: record.status, checkedAt: record.checkedAt });
             }
           }
 
           const dashboard = {
             generatedAt: new Date().toISOString(),
             historyAvailable: true,
+            source: 'Generated from Cert Sentinel history during GitHub Actions run',
+            statekeeper: {
+              configuredInEnvironment: !!(process.env.STATEKEEPER_URL && process.env.STATEKEEPER_URL.trim()),
+              targetApi: (process.env.STATEKEEPER_URL && process.env.STATEKEEPER_URL.trim()) || 'https://statekeeper-walrus.onrender.com',
+              note: 'Current deployed StateKeeper uses ephemeral /tmp storage on free tier; data may be lost on restart. Sync failures do not fail the scan.',
+              localOutboxPending: Array.isArray(outbox) ? outbox.length : 0,
+              localAcknowledgedEventIds: Array.isArray(syncedIds) ? syncedIds.length : 0
+            },
             summary,
             domains: domains.map(domain => ({
               domain: domain.domain,
@@ -100,21 +99,26 @@ jobs:
               validTo: domain.validTo ?? null,
               issuer: domain.issuer ?? '',
               verificationSource: domain.verificationSource,
+              minerId: domain.minerId ?? (domain.minerRank === undefined ? null : String(domain.minerRank)),
+              minerName: domain.minerName ?? '',
+              signalHash: domain.signalHash ?? domain.receiptHash ?? '',
+              costUsd: domain.costUsd ?? null,
+              checkedAt: domain.checkedAt,
               message: domain.status === 'INVALID'
-                ? 'Certificate reported invalid or expired.'
+                ? 'Certificate reported invalid or untrusted by Engine intent response.'
                 : domain.status === 'UNVERIFIED'
                 ? 'Certificate could not be fully verified.'
                 : domain.status === 'EXPIRING'
                 ? 'Certificate is approaching expiry.'
-                : 'Certificate verified as valid.'
+                : 'Certificate verified as valid by Engine intent response.'
+            })),
+            recentChanges: changes.slice(-10).reverse(),
+            recentChecks: [...history].slice(-12).reverse().map(r => ({
+              domain: r.domain, status: r.status, checkedAt: r.checkedAt, riskLevel: r.riskLevel, riskScore: r.riskScore, verificationSource: r.verificationSource
             }))
           };
 
-          fs.writeFileSync(
-            'docs/dashboard-data.json',
-            JSON.stringify(dashboard, null, 2) + '\n'
-          );
-
+          fs.writeFileSync('docs/dashboard-data.json', JSON.stringify(dashboard, null, 2) + '\n');
           console.log('Dashboard data generated for', domains.length, 'domains.');
           NODE
 

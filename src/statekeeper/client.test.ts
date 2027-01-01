@@ -87,3 +87,44 @@ test('keeps events in the outbox when delivery fails', async () => {
     rmSync(tempDir, { recursive: true, force: true });
   }
 });
+
+test('delivers pending events, records acknowledgements, and avoids duplicate queueing', async () => {
+  const previousCwd = process.cwd();
+  const previousUrl = process.env.STATEKEEPER_URL;
+  const originalFetch = globalThis.fetch;
+  const tempDir = mkdtempSync(path.join(tmpdir(), 'cert-sentinel-statekeeper-'));
+  const calls: Array<{ url: string; body: string }> = [];
+
+  try {
+    process.chdir(tempDir);
+    process.env.STATEKEEPER_URL = 'http://127.0.0.1:7860/';
+
+    globalThis.fetch = async (input, init) => {
+      calls.push({ url: String(input), body: String(init?.body ?? '') });
+      return new Response(JSON.stringify({ ok: true, created: true }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    };
+
+    await syncCertificateEvent(sampleRecord());
+    await syncCertificateEvent(sampleRecord()); // same deterministic event_id; should not resend
+
+    const outbox = JSON.parse(readFileSync(path.join(tempDir, 'data', 'statekeeper-outbox.json'), 'utf8')) as unknown[];
+    const synced = JSON.parse(readFileSync(path.join(tempDir, 'data', 'statekeeper-synced.json'), 'utf8')) as string[];
+
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, 'http://127.0.0.1:7860/api/certificates/events');
+    assert.deepEqual(outbox, []);
+    assert.equal(synced.length, 1);
+    assert.match(synced[0], /^[a-f0-9]{64}$/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    process.chdir(previousCwd);
+
+    if (previousUrl === undefined) delete process.env.STATEKEEPER_URL;
+    else process.env.STATEKEEPER_URL = previousUrl;
+
+    rmSync(tempDir, { recursive: true, force: true });
+  }
+});

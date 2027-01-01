@@ -1,6 +1,6 @@
 # Cert Sentinel - Infrastructure Certificate Intelligence
 
-Generated: 2026-12-20T03:52:49.988Z
+Generated: 2027-01-01T03:10:41.162Z
 
 ## Current scan summary
 
@@ -13,16 +13,16 @@ Generated: 2026-12-20T03:52:49.988Z
 
 ## Domain results
 
-| Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Telegraph receipt |
+| Domain | Certificate status | Risk | Risk score | Days remaining | Details | Issuer | Engine signal hash / miner |
 |---|---|---|---:|---:|---|---|---|
-| github.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xb5c3c678dcc1885ff50e8afea0017812c1f04f0af16e6f1ed7769b43d3116a71 |
-| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | not valid |  | 0x5007d155ef6efd57f822149b1621ae79a6a2c588edabb500849f9c2507e1ff55 |
-| google.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xc84eba3020c64b4f8aa45668f45169bc98de59b3e6c81f24f6f27175ce715a1f |
-| cloudflare.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x06763e472001028bc56f0c90823dc72210b8d2a5be8f9049fbe5edbe95f0bee7 |
-| microsoft.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x1a0f3df6285758dfb3f0e0a4c7d8a8cb541ab79749b66c5d2305a63fa7feb0df |
-| amazon.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0xe1fb52a6c6714f976148f7d2b5662903ce8d0692a103bf0a3cbcebbb48bd7fd0 |
-| binance.com | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x3a17960bbedd4dd0898ec33dd8b0fbfbaee9c71d7fe3190c1ca50d1ce9a476e1 |
-| ethereum.org | OK | UNKNOWN | N/A | N/A | Verifier reports certificate valid; expiry date was not supplied. |  | 0x7a824a71425c29c2ae71b21d284ad6eff5877ea8400016ceeb652585c06c9a47 |
+| github.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x60bc0055ba6684c2ac3c2657fe12305ed538bf2714e9d7307b0fa34b46d6e789 |
+| expired.badssl.com | INVALID | CRITICAL | 100 | N/A | Certificate reported invalid or untrusted by Engine intent response. | Unavailable (intent schema) | 0x1fa97f3c1dd4097eb7213d66d2a1de78feb5b9e2d14e8d3084cfaeb15dd45f46 |
+| google.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x5b37fb3e34322cec0700c90bb0472fcfbf7a3b352387a43efce8e6ac966742b4 |
+| cloudflare.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x9ce9efa2a4221e22599f144f0681dea37ac3b78863ef524fe6aff95267c48e4d |
+| microsoft.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x095310d8bff340358a41576ab4804a4fa7f336e5412519e026507dca2cf02dc1 |
+| amazon.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x2dc3712b70d0d3f7950a9579599fe284f08ce685db00dbea3a1a810f67a72f8f |
+| binance.com | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x4354b8ecee8a8e9913df695b472e737786eaa67394c1e22c589e992bdb2fdb2f |
+| ethereum.org | OK | UNKNOWN | N/A | N/A | Certificate reported valid and trusted by Engine intent response. | Unavailable (intent schema) | 0x2b0db63ad57552200378f00269c8db5c33e0e3548d828069f965d0a839154f13 |
 
 ## Integration outputs
 
@@ -32,4 +32,5 @@ Generated: 2026-12-20T03:52:49.988Z
 
 Risk scores are Cert Sentinel heuristics, not official Statseeker scores.
 UNKNOWN means insufficient verification data, not zero risk.
-Receipt hashes are included only when returned by Telegraph.
+Expiry date, issuer and days remaining are unavailable for the current SSL_VERIFICATION_CERT intent schema (boolean validity only).
+signal_hash is the Engine raw-answer hash (when returned); this app does not independently verify on-chain settlement.

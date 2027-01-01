@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T03:52:49.988Z",
+  "generatedAt": "2027-01-01T03:10:41.162Z",
   "source": "Cert Sentinel",
   "integrationStatus": "export-only",
   "metrics": [
@@ -11,9 +11,9 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-20T03:51:24.498Z",
+      "certificate_last_checked": "2027-01-01T03:09:12.594Z",
       "certificate_issuer": "",
-      "verification_source": "telegraph-specialist"
+      "verification_source": "engine-intent"
     },
     {
       "domain": "expired.badssl.com",
@@ -23,9 +23,9 @@
       "certificate_risk_score": 100,
       "certificate_risk_level": "CRITICAL",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-20T03:51:34.392Z",
+      "certificate_last_checked": "2027-01-01T03:09:25.582Z",
       "certificate_issuer": "",
-      "verification_source": "telegraph-specialist"
+      "verification_source": "engine-intent"
     },
     {
       "domain": "google.com",
@@ -35,9 +35,9 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-20T03:51:45.863Z",
+      "certificate_last_checked": "2027-01-01T03:09:36.898Z",
       "certificate_issuer": "",
-      "verification_source": "telegraph-specialist"
+      "verification_source": "engine-intent"
     },
     {
       "domain": "cloudflare.com",
@@ -47,9 +47,9 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-20T03:51:53.224Z",
+      "certificate_last_checked": "2027-01-01T03:09:48.023Z",
       "certificate_issuer": "",
-      "verification_source": "telegraph-specialist"
+      "verification_source": "engine-intent"
     },
     {
       "domain": "microsoft.com",
@@ -59,9 +59,9 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-20T03:52:00.280Z",
+      "certificate_last_checked": "2027-01-01T03:09:58.879Z",
       "certificate_issuer": "",
-      "verification_source": "telegraph-specialist"
+      "verification_source": "engine-intent"
     },
     {
       "domain": "amazon.com",
@@ -71,9 +71,9 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-20T03:52:07.554Z",
+      "certificate_last_checked": "2027-01-01T03:10:09.210Z",
       "certificate_issuer": "",
-      "verification_source": "telegraph-specialist"
+      "verification_source": "engine-intent"
     },
     {
       "domain": "binance.com",
@@ -83,9 +83,9 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-20T03:52:34.973Z",
+      "certificate_last_checked": "2027-01-01T03:10:20.286Z",
       "certificate_issuer": "",
-      "verification_source": "telegraph-specialist"
+      "verification_source": "engine-intent"
     },
     {
       "domain": "ethereum.org",
@@ -95,9 +95,9 @@
       "certificate_risk_score": null,
       "certificate_risk_level": "UNKNOWN",
       "certificate_expiry_timestamp": null,
-      "certificate_last_checked": "2026-12-20T03:52:43.018Z",
+      "certificate_last_checked": "2027-01-01T03:10:30.810Z",
       "certificate_issuer": "",
-      "verification_source": "telegraph-specialist"
+      "verification_source": "engine-intent"
     }
   ]
 }

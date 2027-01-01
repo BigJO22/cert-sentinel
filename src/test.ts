@@ -84,6 +84,12 @@ function markdownCell(value: unknown): string {
   return String(value ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 }
 
+export function getScanExitCode(requestErrors: number): number {
+  // Certificate findings are reported but do not fail a completed scan.
+  // Exit code 1 is reserved for actual request/execution failures.
+  return requestErrors > 0 ? 1 : 0;
+}
+
 async function main(): Promise<void> {
   loadDotEnv();
 
@@ -219,11 +225,12 @@ async function main(): Promise<void> {
 
   console.log('Reports generated successfully.');
 
-  if (requestErrors > 0 || summary.UNVERIFIED > 0 || summary.INVALID > 0 || summary.EXPIRING > 0) {
-    if (requestErrors > 0) {
-      console.error(`SCAN WARNING: ${requestErrors} domain request(s) failed.`);
-    }
-    process.exitCode = 1;
+  const findings = summary.INVALID + summary.EXPIRING + summary.UNVERIFIED;
+  process.exitCode = getScanExitCode(requestErrors);
+  if (requestErrors > 0) {
+    console.error(`SCAN WARNING: ${requestErrors} domain request(s) failed. Scan completed with findings.`);
+  } else if (findings > 0) {
+    console.log(`SCAN COMPLETE WITH FINDINGS: ${findings} domain(s) reported INVALID/EXPIRING/UNVERIFIED. No request errors.`);
   } else {
     console.log('SCAN EXECUTION SUCCESSFUL.');
   }

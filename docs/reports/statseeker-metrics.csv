@@ -1,9 +1,9 @@
 domain,certificate_status,certificate_valid,certificate_days_remaining,certificate_risk_score,certificate_risk_level,certificate_expiry_timestamp,certificate_last_checked,certificate_issuer,verification_source
-github.com,OK,1,,,UNKNOWN,,2027-01-01T03:38:10.039Z,,engine-intent
-expired.badssl.com,INVALID,0,,100,CRITICAL,,2027-01-01T03:38:22.666Z,,engine-intent
-google.com,OK,1,,,UNKNOWN,,2027-01-01T03:38:36.650Z,,engine-intent
-cloudflare.com,OK,1,,,UNKNOWN,,2027-01-01T03:38:48.049Z,,engine-intent
-microsoft.com,OK,1,,,UNKNOWN,,2027-01-01T03:38:59.229Z,,engine-intent
-amazon.com,OK,1,,,UNKNOWN,,2027-01-01T03:39:09.721Z,,engine-intent
-binance.com,OK,1,,,UNKNOWN,,2027-01-01T03:39:19.848Z,,engine-intent
-ethereum.org,OK,1,,,UNKNOWN,,2027-01-01T03:39:31.010Z,,engine-intent
+github.com,OK,1,,,UNKNOWN,,2027-01-01T03:54:50.180Z,,engine-intent
+expired.badssl.com,INVALID,0,,100,CRITICAL,,2027-01-01T03:55:02.704Z,,engine-intent
+google.com,OK,1,,,UNKNOWN,,2027-01-01T03:55:18.201Z,,engine-intent
+cloudflare.com,OK,1,,,UNKNOWN,,2027-01-01T03:55:28.674Z,,engine-intent
+microsoft.com,OK,1,,,UNKNOWN,,2027-01-01T03:55:39.815Z,,engine-intent
+amazon.com,OK,1,,,UNKNOWN,,2027-01-01T03:55:50.990Z,,engine-intent
+binance.com,OK,1,,,UNKNOWN,,2027-01-01T03:56:01.186Z,,engine-intent
+ethereum.org,OK,1,,,UNKNOWN,,2027-01-01T03:56:11.819Z,,engine-intent

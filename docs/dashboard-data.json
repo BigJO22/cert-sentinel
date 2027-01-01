@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T03:39:41.885Z",
+  "generatedAt": "2027-01-01T03:56:21.103Z",
   "historyAvailable": true,
   "source": "Generated from Cert Sentinel history during GitHub Actions run",
   "statekeeper": {
@@ -33,9 +33,9 @@
       "verificationSource": "engine-intent",
       "minerId": "6292",
       "minerName": "TLS certificate validity from a direct handshake",
-      "signalHash": "0xf45315d88718a46e3e3b60763af5a41c37e5ba63f25ae01332283242388ec0e2",
+      "signalHash": "0x822c10fb66ddc5ebb881b8a306f025b18229512bf72b7570c313dcbd6a53dbd1",
       "costUsd": 0.01,
-      "checkedAt": "2027-01-01T03:38:10.039Z",
+      "checkedAt": "2027-01-01T03:54:50.180Z",
       "message": "Certificate verified as valid by Engine intent response."
     },
     {
@@ -49,9 +49,9 @@
       "verificationSource": "engine-intent",
       "minerId": "6292",
       "minerName": "TLS certificate validity from a direct handshake",
-      "signalHash": "0xc37228508e9aee2f8537ecf1c254752492d1dca5fcc7db3cdab571fe3b516408",
+      "signalHash": "0xf4451f7ff8cad4b151072d25d532ba70a75686725545ec307decc5671f9e8b12",
       "costUsd": 0.01,
-      "checkedAt": "2027-01-01T03:38:22.666Z",
+      "checkedAt": "2027-01-01T03:55:02.704Z",
       "message": "Certificate reported invalid or untrusted by Engine intent response."
     },
     {
@@ -65,9 +65,9 @@
       "verificationSource": "engine-intent",
       "minerId": "6292",
       "minerName": "TLS certificate validity from a direct handshake",
-      "signalHash": "0xc2b864b9617b7505f919c39a1aa56862b9a68601ba14eb7fbed3dc8e8e412079",
+      "signalHash": "0x4500c964cd94e888fdb98211b22d191b29345660af61dc19ea5239d5a5531f61",
       "costUsd": 0.01,
-      "checkedAt": "2027-01-01T03:38:36.650Z",
+      "checkedAt": "2027-01-01T03:55:18.201Z",
       "message": "Certificate verified as valid by Engine intent response."
     },
     {
@@ -81,9 +81,9 @@
       "verificationSource": "engine-intent",
       "minerId": "6292",
       "minerName": "TLS certificate validity from a direct handshake",
-      "signalHash": "0x580e52beab179f932362b8afa6a9496f2b1422a58c5ff52d192cf0acfd813a8c",
+      "signalHash": "0xf74bbbe0f349d0d7fd75a41373b0dade56ea6dcde9f4ba21981a21754193f172",
       "costUsd": 0.01,
-      "checkedAt": "2027-01-01T03:38:48.049Z",
+      "checkedAt": "2027-01-01T03:55:28.674Z",
       "message": "Certificate verified as valid by Engine intent response."
     },
     {
@@ -97,9 +97,9 @@
       "verificationSource": "engine-intent",
       "minerId": "6292",
       "minerName": "TLS certificate validity from a direct handshake",
-      "signalHash": "0x56c8cc6e1f8dff7c15d39cdaa748136d23b44f77323a7c73a6605075320d954c",
+      "signalHash": "0xb4dbebd9b05153378c50f769fd69a8fc115cd299e6ba9c0650ebba6a90184bce",
       "costUsd": 0.01,
-      "checkedAt": "2027-01-01T03:38:59.229Z",
+      "checkedAt": "2027-01-01T03:55:39.815Z",
       "message": "Certificate verified as valid by Engine intent response."
     },
     {
@@ -113,9 +113,9 @@
       "verificationSource": "engine-intent",
       "minerId": "6292",
       "minerName": "TLS certificate validity from a direct handshake",
-      "signalHash": "0x7d7d3e17194d3d76df0ea46366a0ca19de5f21999bd6e8fb0f80bbeb76dd2285",
+      "signalHash": "0xa81fa42e1dc0cda10bdbac066da5403e1722590e961f0d7586c1ec226e501481",
       "costUsd": 0.01,
-      "checkedAt": "2027-01-01T03:39:09.721Z",
+      "checkedAt": "2027-01-01T03:55:50.990Z",
       "message": "Certificate verified as valid by Engine intent response."
     },
     {
@@ -129,9 +129,9 @@
       "verificationSource": "engine-intent",
       "minerId": "6292",
       "minerName": "TLS certificate validity from a direct handshake",
-      "signalHash": "0x6a614c55fec1ae4b5b6f1a525693c395e2d63a1ee57ffc09f2e4736708e78f87",
+      "signalHash": "0x6daefd6407df70a386dcc336fecfbb7cbcb183f044fcc5741f6210eb75716a1c",
       "costUsd": 0.01,
-      "checkedAt": "2027-01-01T03:39:19.848Z",
+      "checkedAt": "2027-01-01T03:56:01.186Z",
       "message": "Certificate verified as valid by Engine intent response."
     },
     {
@@ -145,9 +145,9 @@
       "verificationSource": "engine-intent",
       "minerId": "6292",
       "minerName": "TLS certificate validity from a direct handshake",
-      "signalHash": "0x87d4ba55feff7d1831f21cd19e66b252c3bd5179f91830ee8d8aa1abbc06ecba",
+      "signalHash": "0x12f26501f97fe7a5e3328ac342bf1adba8536a82822f88175febe57a0d7d208f",
       "costUsd": 0.01,
-      "checkedAt": "2027-01-01T03:39:31.010Z",
+      "checkedAt": "2027-01-01T03:56:11.819Z",
       "message": "Certificate verified as valid by Engine intent response."
     }
   ],
@@ -156,7 +156,7 @@
     {
       "domain": "ethereum.org",
       "status": "OK",
-      "checkedAt": "2027-01-01T03:39:31.010Z",
+      "checkedAt": "2027-01-01T03:56:11.819Z",
       "riskLevel": "UNKNOWN",
       "riskScore": null,
       "verificationSource": "engine-intent"
@@ -164,7 +164,7 @@
     {
       "domain": "binance.com",
       "status": "OK",
-      "checkedAt": "2027-01-01T03:39:19.848Z",
+      "checkedAt": "2027-01-01T03:56:01.186Z",
       "riskLevel": "UNKNOWN",
       "riskScore": null,
       "verificationSource": "engine-intent"
@@ -172,7 +172,7 @@
     {
       "domain": "amazon.com",
       "status": "OK",
-      "checkedAt": "2027-01-01T03:39:09.721Z",
+      "checkedAt": "2027-01-01T03:55:50.990Z",
       "riskLevel": "UNKNOWN",
       "riskScore": null,
       "verificationSource": "engine-intent"
@@ -180,7 +180,7 @@
     {
       "domain": "microsoft.com",
       "status": "OK",
-      "checkedAt": "2027-01-01T03:38:59.229Z",
+      "checkedAt": "2027-01-01T03:55:39.815Z",
       "riskLevel": "UNKNOWN",
       "riskScore": null,
       "verificationSource": "engine-intent"
@@ -188,7 +188,7 @@
     {
       "domain": "cloudflare.com",
       "status": "OK",
-      "checkedAt": "2027-01-01T03:38:48.049Z",
+      "checkedAt": "2027-01-01T03:55:28.674Z",
       "riskLevel": "UNKNOWN",
       "riskScore": null,
       "verificationSource": "engine-intent"
@@ -196,7 +196,7 @@
     {
       "domain": "google.com",
       "status": "OK",
-      "checkedAt": "2027-01-01T03:38:36.650Z",
+      "checkedAt": "2027-01-01T03:55:18.201Z",
       "riskLevel": "UNKNOWN",
       "riskScore": null,
       "verificationSource": "engine-intent"
@@ -204,7 +204,7 @@
     {
       "domain": "expired.badssl.com",
       "status": "INVALID",
-      "checkedAt": "2027-01-01T03:38:22.666Z",
+      "checkedAt": "2027-01-01T03:55:02.704Z",
       "riskLevel": "CRITICAL",
       "riskScore": 100,
       "verificationSource": "engine-intent"
@@ -212,7 +212,7 @@
     {
       "domain": "github.com",
       "status": "OK",
-      "checkedAt": "2027-01-01T03:38:10.039Z",
+      "checkedAt": "2027-01-01T03:54:50.180Z",
       "riskLevel": "UNKNOWN",
       "riskScore": null,
       "verificationSource": "engine-intent"
